@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Révisions ST2S</title>
-<meta name="description" content="Révisions de BPH et STSS pour la première et la terminale ST2S : cours, cartes et QCM.">
+<meta name="description" content="Révisions de biologie et physiopathologie humaines (BPH) pour la première et la terminale ST2S : cours, cartes et QCM.">
 <meta name="theme-color" content="#1f5e74">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -178,7 +178,7 @@ textarea{width:100%;min-height:90px;resize:vertical;font-family:var(--font-mono)
   <section id="home" class="wrap" style="gap:20px">
     <div class="top">
       <div>
-        <div class="eyebrow">ST2S · première et terminale</div>
+        <div class="eyebrow">BPH · première et terminale ST2S</div>
         <h1>Révisions du jour</h1>
       </div>
       <div class="stats">
@@ -248,7 +248,7 @@ textarea{width:100%;min-height:90px;resize:vertical;font-family:var(--font-mono)
         </span>
       </div>
       <p id="backup-msg" class="hint" style="margin-top:8px"></p>
-      <p class="hint" style="margin-top:12px">Les cartes suivent le programme officiel de BPH et de STSS. Si tu repères une erreur, signale-la à ton professeur.</p>
+      <p class="hint" style="margin-top:12px">Les cartes suivent le programme officiel de BPH. Si tu repères une erreur, signale-la à ton professeur.</p>
       <p class="hint" style="margin-top:8px">L'appli envoie seulement un signal anonyme à la première ouverture et à l'installation, pour compter les appareils. Aucun nom, aucune réponse ni progression ne quitte ce téléphone, sauf le code que tu choisis de partager.</p>
     </details>
     <div class="foot"><button id="btn-prof" class="linkbtn">Espace professeur</button></div>
@@ -799,14 +799,12 @@ textarea{width:100%;min-height:90px;resize:vertical;font-family:var(--font-mono)
 
 </template>
 <script>
-/* ===================== THÈMES (programme officiel ST2S 2019) ===================== */
+/* ===================== THÈMES (programme officiel de BPH, ST2S 2019) ===================== */
 /* Ne jamais changer l'id d'un thème ni d'une carte déjà publiés : la progression des élèves y est rattachée.
    Un thème sans cartes ni cours s'affiche « à venir ». Un cours = un fichier cours/<id>.html. */
 const GROUPS = [
   {id:"bphT", col:"sv",  name:"Biologie (BPH), terminale"},
-  {id:"bph1", col:"sv",  name:"Biologie (BPH), première"},
-  {id:"stssT",col:"stu", name:"STSS, terminale"},
-  {id:"stss1",col:"stu", name:"STSS, première"}
+  {id:"bph1", col:"sv",  name:"Biologie (BPH), première"}
 ];
 const THEMES = [
   {id:"pat",  g:"bphT", name:"Agents pathogènes : bactéries et virus"},
@@ -821,13 +819,7 @@ const THEMES = [
   {id:"loc",  g:"bph1", name:"Appareil locomoteur et motricité"},
   {id:"dig",  g:"bph1", name:"Appareil digestif et nutrition"},
   {id:"car",  g:"bph1", name:"Appareil cardiovasculaire"},
-  {id:"res",  g:"bph1", name:"Appareil respiratoire"},
-  {id:"psp",  g:"stssT",name:"Politiques et dispositifs de santé publique"},
-  {id:"pas",  g:"stssT",name:"Politiques sociales et action sociale"},
-  {id:"prj",  g:"stssT",name:"Méthodologie : la démarche de projet"},
-  {id:"sbc",  g:"stss1",name:"Santé, bien-être et cohésion sociale"},
-  {id:"pso",  g:"stss1",name:"Protection sociale"},
-  {id:"mis",  g:"stss1",name:"Modes d'intervention en santé et action sociale"}
+  {id:"res",  g:"bph1", name:"Appareil respiratoire"}
 ];
 
 /* ===================== CARTES ===================== */

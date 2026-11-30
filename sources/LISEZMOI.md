@@ -1,6 +1,6 @@
 # Appli « Révisions ST2S » : sources
 
-- `data.js` : groupes, thèmes (calés sur les programmes officiels BPH et STSS 2019), cartes (`CARDS`) et test diagnostique (`DIAG`, 3 QCM par thème).
+- `data.js` : groupes, thèmes (calés sur les programmes officiels BPH 2019), cartes (`CARDS`) et test diagnostique (`DIAG`, 3 QCM par thème).
 - `cours/<id du thème>.html` : un cours par thème (fragment HTML, schémas SVG faits main). Un fichier présent = cours visible.
 - `app.js`, `app.css`, `body.html` : l'appli (reprise de l'appli agrég de Chloé).
 - `build.py` : assemble `dist/artifact.html` (aperçu claude.ai, https://claude.ai/artifact/5TydboAZtc419C9nY83wFC) et `dist/site/` (version installable : index.html, sw.js, manifest, icônes).

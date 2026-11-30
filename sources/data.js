@@ -1,11 +1,9 @@
-/* ===================== THÈMES (programme officiel ST2S 2019) ===================== */
+/* ===================== THÈMES (programme officiel de BPH, ST2S 2019) ===================== */
 /* Ne jamais changer l'id d'un thème ni d'une carte déjà publiés : la progression des élèves y est rattachée.
    Un thème sans cartes ni cours s'affiche « à venir ». Un cours = un fichier cours/<id>.html. */
 const GROUPS = [
   {id:"bphT", col:"sv",  name:"Biologie (BPH), terminale"},
-  {id:"bph1", col:"sv",  name:"Biologie (BPH), première"},
-  {id:"stssT",col:"stu", name:"STSS, terminale"},
-  {id:"stss1",col:"stu", name:"STSS, première"}
+  {id:"bph1", col:"sv",  name:"Biologie (BPH), première"}
 ];
 const THEMES = [
   {id:"pat",  g:"bphT", name:"Agents pathogènes : bactéries et virus"},
@@ -20,13 +18,7 @@ const THEMES = [
   {id:"loc",  g:"bph1", name:"Appareil locomoteur et motricité"},
   {id:"dig",  g:"bph1", name:"Appareil digestif et nutrition"},
   {id:"car",  g:"bph1", name:"Appareil cardiovasculaire"},
-  {id:"res",  g:"bph1", name:"Appareil respiratoire"},
-  {id:"psp",  g:"stssT",name:"Politiques et dispositifs de santé publique"},
-  {id:"pas",  g:"stssT",name:"Politiques sociales et action sociale"},
-  {id:"prj",  g:"stssT",name:"Méthodologie : la démarche de projet"},
-  {id:"sbc",  g:"stss1",name:"Santé, bien-être et cohésion sociale"},
-  {id:"pso",  g:"stss1",name:"Protection sociale"},
-  {id:"mis",  g:"stss1",name:"Modes d'intervention en santé et action sociale"}
+  {id:"res",  g:"bph1", name:"Appareil respiratoire"}
 ];
 
 /* ===================== CARTES ===================== */

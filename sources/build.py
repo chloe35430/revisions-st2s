@@ -31,7 +31,7 @@ head = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Révisions ST2S</title>
-<meta name="description" content="Révisions de BPH et STSS pour la première et la terminale ST2S : cours, cartes et QCM.">
+<meta name="description" content="Révisions de biologie et physiopathologie humaines (BPH) pour la première et la terminale ST2S : cours, cartes et QCM.">
 <meta name="theme-color" content="#1f5e74">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
