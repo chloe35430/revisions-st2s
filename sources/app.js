@@ -521,6 +521,20 @@ adopt(lsRead());
 show("home");
 // Demande au navigateur de ne pas effacer les données de l'appli
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+// Décompte anonyme (GoatCounter, sans cookie ni donnée personnelle) : un seul signal par appareil
+// à la première ouverture, et un autre la première fois que l'appli est lancée depuis l'écran d'accueil.
+const GC_CODE = "revisions-st2s"; // code du compte GoatCounter de la professeure ; vide = aucun décompte
+function countOnce(flag, path, title){
+  try{
+    if(!GC_CODE || !/github\.io$/.test(location.hostname) || localStorage.getItem(flag)) return;
+    const img = new Image();
+    img.onload = ()=>{ try{ localStorage.setItem(flag, today()); }catch(e){} }; // hors ligne : nouvel essai à la prochaine ouverture
+    img.src = "https://"+GC_CODE+".goatcounter.com/count?e=true&p="+encodeURIComponent(path)+"&t="+encodeURIComponent(title)+"&rnd="+Math.random().toString(36).slice(2);
+  }catch(e){}
+}
+const standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+countOnce("st2s-count-open", "premiere-ouverture", "Première ouverture sur un appareil");
+if(standalone) countOnce("st2s-count-install", "installation", "Lancée depuis l'écran d'accueil");
 // Version installée (hors ligne) : le service worker n'existe que sur le site d'hébergement
 try{ if("serviceWorker" in navigator && location.protocol==="https:" && !/claude/.test(location.hostname)) navigator.serviceWorker.register("sw.js"); }catch(e){}
 }
