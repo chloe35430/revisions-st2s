@@ -1,0 +1,160 @@
+<div class="wrap">
+  <nav class="tabs" id="tabs" aria-label="Navigation">
+    <button id="tab-home" aria-current="page">S'entraîner</button>
+    <button id="tab-courses">Apprendre</button>
+  </nav>
+
+  <!-- ACCUEIL / S'ENTRAÎNER -->
+  <section id="home" class="wrap" style="gap:20px">
+    <div class="top">
+      <div>
+        <div class="eyebrow">ST2S · première et terminale</div>
+        <h1>Révisions du jour</h1>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="st-countdown" class="num">–</b><span>avant le bac</span></div>
+        <div class="stat"><b id="st-streak" class="num">0</b><span>jours d'affilée</span></div>
+      </div>
+    </div>
+
+    <div class="today">
+      <h2 id="today-title">Ta session du jour</h2>
+      <p id="today-desc">Chargement…</p>
+      <div id="today-done" class="done-msg" hidden>Session du jour terminée. Reviens demain, ou fais une session ciblée sur un thème.</div>
+      <button id="btn-start" class="btn btn-primary big" disabled>Commencer</button>
+      <span id="save-state" class="save-state"></span>
+    </div>
+
+    <div class="today diag-card" id="diag-box" hidden>
+      <h2 id="diag-title">Commence par le test diagnostique</h2>
+      <p id="diag-desc"></p>
+      <button id="btn-diag" class="btn btn-primary big">Faire le test diagnostique</button>
+    </div>
+
+    <div class="themes" id="themes"></div>
+    <div class="legend">
+      <span><i style="background:var(--accent)"></i>Maîtrisées</span>
+      <span><i style="background:var(--accent-soft);outline:1px solid var(--accent)"></i>En cours</span>
+      <span><i style="background:var(--line)"></i>Pas encore vues</span>
+    </div>
+
+    <details class="settings" id="share">
+      <summary>Partager mes progrès avec mon professeur</summary>
+      <p class="hint" style="margin-top:10px">Ta progression reste dans ce téléphone. Si tu le souhaites, génère un code et envoie-le à ton professeur (messagerie de l'ENT par exemple). Le code contient ton prénom, ta classe, ton test diagnostique et ton avancement par thème, rien d'autre.</p>
+      <div class="field">
+        <label for="set-name">Prénom et nom</label>
+        <input type="text" id="set-name" autocomplete="name" maxlength="40">
+      </div>
+      <div class="field">
+        <label for="set-class">Classe</label>
+        <input type="text" id="set-class" maxlength="20" placeholder="TST2S 2">
+      </div>
+      <div class="row"><button id="btn-code" class="btn btn-primary btn-sm">Générer mon code</button></div>
+      <div id="code-box" hidden>
+        <div id="code-out" class="code-out"></div>
+        <div class="row"><button id="btn-copy" class="btn btn-ghost btn-sm">Copier le code</button><span id="copy-msg" class="hint" style="align-self:center"></span></div>
+      </div>
+    </details>
+
+    <details class="settings" id="settings">
+      <summary>Réglages et sauvegarde</summary>
+      <div class="field">
+        <label for="set-new">Nouvelles cartes par jour</label>
+        <select id="set-new"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select>
+      </div>
+      <div class="field">
+        <label for="set-exam">Date de l'épreuve de BPH</label>
+        <input type="date" id="set-exam">
+      </div>
+      <div class="field">
+        <span>Test diagnostique</span>
+        <button id="btn-rediag" class="btn btn-ghost btn-sm">Refaire le test</button>
+      </div>
+      <div class="field">
+        <span>Sauvegarde (changement de téléphone)</span>
+        <span class="row" style="margin:0;flex:0 1 auto">
+          <button id="btn-export" class="btn btn-ghost btn-sm">Télécharger</button>
+          <label class="btn btn-ghost btn-sm" style="flex:none;cursor:pointer">Restaurer<input type="file" id="file-import" accept=".json,application/json" hidden></label>
+        </span>
+      </div>
+      <p id="backup-msg" class="hint" style="margin-top:8px"></p>
+      <p class="hint" style="margin-top:12px">Les cartes suivent le programme officiel de BPH et de STSS. Si tu repères une erreur, signale-la à ton professeur.</p>
+    </details>
+    <div class="foot"><button id="btn-prof" class="linkbtn">Espace professeur</button></div>
+  </section>
+
+  <!-- SESSION -->
+  <section id="session" class="wrap" hidden style="gap:16px">
+    <div class="sess-head">
+      <button id="btn-quit" class="linkbtn" style="align-self:center">Quitter</button>
+      <div class="progress"><i id="prog" style="width:0%"></i></div>
+      <span id="prog-txt" class="num" style="font-size:.85rem;color:var(--muted)"></span>
+    </div>
+    <article class="card" id="card">
+      <span id="c-tag" class="tag"></span>
+      <div id="c-q" class="q"></div>
+      <p id="c-think" class="hint" hidden>Formule ta réponse dans ta tête (ou sur papier), puis appuie sur « Voir la réponse ».</p>
+      <div id="c-opts" class="opts" hidden></div>
+      <button id="btn-idk" class="idk" hidden>Je ne sais pas</button>
+      <div id="c-verdict" class="verdict" hidden></div>
+      <div id="c-a" class="a" hidden></div>
+    </article>
+    <button id="btn-reveal" class="btn btn-primary big">Voir la réponse</button>
+    <div id="grades" class="grades" hidden>
+      <button class="grade g0" data-g="0">À revoir<small></small></button>
+      <button class="grade g1" data-g="1">Difficile<small></small></button>
+      <button class="grade g2" data-g="2">Bien<small></small></button>
+      <button class="grade g3" data-g="3">Facile<small></small></button>
+    </div>
+    <button id="btn-next" class="btn btn-primary big" hidden>Continuer</button>
+    <p class="hint" id="kbd-hint">Clavier : Espace pour retourner, 1 à 4 pour noter.</p>
+  </section>
+
+  <!-- LISTE DES COURS -->
+  <section id="courses" class="wrap" hidden style="gap:16px">
+    <div>
+      <div class="eyebrow">Apprendre</div>
+      <h1>Lire avant de réviser</h1>
+    </div>
+    <p class="hint">Un cours de synthèse par thème, à lire avant les cartes du même thème. Si tu as fait le test diagnostique, tes thèmes les plus fragiles sont en tête.</p>
+    <div class="themes" id="course-list"></div>
+  </section>
+
+  <!-- LECTURE D'UN COURS -->
+  <section id="course" class="wrap" hidden style="gap:16px">
+    <button id="btn-course-back" class="linkbtn">← Tous les cours</button>
+    <span id="course-tag" class="tag"></span>
+    <h1 id="course-title"></h1>
+    <article id="course-body" class="course"></article>
+    <button id="btn-course-study" class="btn btn-primary big">Réviser ce thème</button>
+  </section>
+
+  <!-- BILAN -->
+  <section id="end" class="wrap summary" hidden>
+    <div class="eyebrow">Session terminée</div>
+    <h1 id="end-title">Bravo</h1>
+    <p id="end-desc" style="margin:0"></p>
+    <div id="end-res" class="res" hidden></div>
+    <button id="btn-home" class="btn btn-primary big">Retour à l'accueil</button>
+  </section>
+
+  <!-- ESPACE PROFESSEUR -->
+  <section id="prof" class="wrap" hidden style="gap:16px">
+    <button id="btn-prof-back" class="linkbtn">← Retour à l'appli</button>
+    <div>
+      <div class="eyebrow">Espace professeur</div>
+      <h1>Progrès de la classe</h1>
+    </div>
+    <p class="hint">Colle ici les codes envoyés par les élèves (un ou plusieurs à la fois, même au milieu d'un message). Ils restent enregistrés sur cet appareil ; un nouveau code d'un même élève remplace l'ancien.</p>
+    <textarea id="prof-in" placeholder="ST2S-…"></textarea>
+    <div class="row" style="margin:0">
+      <button id="btn-prof-add" class="btn btn-primary btn-sm">Ajouter les codes</button>
+      <button id="btn-prof-csv" class="btn btn-ghost btn-sm">Exporter pour Excel</button>
+      <button id="btn-prof-copy" class="btn btn-ghost btn-sm">Copier le tableau</button>
+    </div>
+    <div id="prof-msg" class="msg" hidden></div>
+    <div id="prof-sum" class="prof-sum"></div>
+    <div id="prof-list" class="themes"></div>
+    <div class="row" style="margin:0"><button id="btn-prof-clear" class="btn btn-danger btn-sm">Effacer tous les élèves</button></div>
+  </section>
+</div>
