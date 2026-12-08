@@ -17,6 +17,12 @@
       </div>
     </div>
 
+    <div class="today diag-card" id="level-box" hidden>
+      <h2>Tu es en quelle classe ?</h2>
+      <p>L'appli te proposera les cartes et le test de ton année. Tu pourras changer dans les réglages.</p>
+      <div class="row"><button class="btn btn-primary" data-level="bph1">Première</button><button class="btn btn-primary" data-level="bphT">Terminale</button></div>
+    </div>
+
     <div class="today">
       <h2 id="today-title">Ta session du jour</h2>
       <p id="today-desc">Chargement…</p>
@@ -66,6 +72,10 @@
       <div class="field">
         <label for="set-new">Nouvelles cartes par jour</label>
         <select id="set-new"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select>
+      </div>
+      <div class="field">
+        <label for="set-level">Ma classe</label>
+        <select id="set-level"><option value="bph1">Première</option><option value="bphT">Terminale</option><option value="all">Les deux</option></select>
       </div>
       <div class="field">
         <label for="set-exam">Date de l'épreuve de BPH</label>

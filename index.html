@@ -216,6 +216,12 @@ textarea{width:100%;min-height:90px;resize:vertical;font-family:var(--font-mono)
       </div>
     </div>
 
+    <div class="today diag-card" id="level-box" hidden>
+      <h2>Tu es en quelle classe ?</h2>
+      <p>L'appli te proposera les cartes et le test de ton année. Tu pourras changer dans les réglages.</p>
+      <div class="row"><button class="btn btn-primary" data-level="bph1">Première</button><button class="btn btn-primary" data-level="bphT">Terminale</button></div>
+    </div>
+
     <div class="today">
       <h2 id="today-title">Ta session du jour</h2>
       <p id="today-desc">Chargement…</p>
@@ -265,6 +271,10 @@ textarea{width:100%;min-height:90px;resize:vertical;font-family:var(--font-mono)
       <div class="field">
         <label for="set-new">Nouvelles cartes par jour</label>
         <select id="set-new"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select>
+      </div>
+      <div class="field">
+        <label for="set-level">Ma classe</label>
+        <select id="set-level"><option value="bph1">Première</option><option value="bphT">Terminale</option><option value="all">Les deux</option></select>
       </div>
       <div class="field">
         <label for="set-exam">Date de l'épreuve de BPH</label>
@@ -365,7 +375,65 @@ textarea{width:100%;min-height:90px;resize:vertical;font-family:var(--font-mono)
   </section>
 </div>
 
-<template id="cours-atb">
+<template id="cours-ali">
+<h3>1. Aliments et nutriments</h3>
+<div class="key"><b>Aliment</b> : substance consommée, d'origine animale, végétale ou minérale (pain, lait, viande…).<br><b>Nutriment</b> : molécule issue de la digestion des aliments (ou directement présente), qui peut être <b>absorbée</b> par l'intestin et utilisée par les cellules : glucose, acides aminés, acides gras, glycérol, eau, ions, vitamines.</div>
+<p>L'<b>eau</b> représente environ <b>60 %</b> de la masse d'un adulte (davantage chez le nourrisson, moins chez la personne âgée). Les deux tiers sont dans les cellules (liquide intracellulaire), un tiers hors des cellules (liquide interstitiel et plasma). Elle sert de solvant, de moyen de transport, et régule la température. Besoin : environ 2,5 L par jour, dont 1,5 L de boissons.</p>
+
+<h3>2. Les biomolécules</h3>
+<p>Quatre familles : <b>glucides</b>, <b>lipides</b>, <b>protides</b> et <b>acides nucléiques</b>.</p>
+<div class="key"><b>Monomère</b> : petite molécule élémentaire (unité).<br><b>Dimère</b> : molécule formée de deux monomères.<br><b>Polymère</b> : grosse molécule (macromolécule) formée d'un enchaînement de nombreux monomères.</div>
+<div class="tbl"><table>
+<tr><th>Famille</th><th>Monomère</th><th>Dimères</th><th>Polymères</th></tr>
+<tr><td><b>Glucides</b></td><td>Oses : glucose, fructose, galactose</td><td>Saccharose (glucose + fructose), lactose (glucose + galactose), maltose (glucose + glucose)</td><td>Amidon (végétal), glycogène (animal) : polymères de glucose</td></tr>
+<tr><td><b>Protides</b></td><td>Acides aminés (20 sortes)</td><td>Dipeptide</td><td>Peptides, puis <b>protéines</b> (plus de 100 acides aminés environ)</td></tr>
+<tr><td><b>Acides nucléiques</b></td><td>Nucléotides</td><td></td><td>ADN, ARN</td></tr>
+</table></div>
+<p>Les <b>lipides</b> ne sont pas des polymères. Ils sont <b>hydrophobes</b> (insolubles dans l'eau). Le principal lipide alimentaire et de réserve est le <b>triglycéride</b> : une molécule de <b>glycérol</b> liée à <b>trois acides gras</b>.</p>
+<figure class="fig">
+<svg viewBox="0 0 600 170" role="img" aria-label="Schéma d'un triglycéride">
+<rect class="boxsv" x="60" y="20" width="90" height="130" rx="10"/>
+<text class="ink" x="105" y="90" text-anchor="middle" font-weight="700">Glycérol</text>
+<g class="lnacc" stroke-width="4"><path d="M150 40 H190"/><path d="M150 85 H190"/><path d="M150 130 H190"/></g>
+<g class="ln2" stroke-width="5" fill="none"><path d="M190 40 l20 -10 l20 10 l20 -10 l20 10 l20 -10 l20 10 l20 -10 l20 10 l20 -10 l20 10"/><path d="M190 85 l20 -10 l20 10 l20 -10 l20 10 l20 -10 l20 10 l20 -10 l20 10 l20 -10 l20 10"/><path d="M190 130 l20 -10 l20 10 l20 -10 l20 10 l20 -10 l20 10 l20 -10 l20 10 l20 -10 l20 10"/></g>
+<g class="ink" font-weight="700"><text x="420" y="44">Acide gras</text><text x="420" y="89">Acide gras</text><text x="420" y="134">Acide gras</text></g>
+<text class="mut" x="170" y="164" text-anchor="middle">liaisons ester</text>
+</svg>
+<figcaption>Un triglycéride : glycérol estérifié par trois acides gras. Les longues chaînes d'acides gras le rendent hydrophobe.</figcaption>
+</figure>
+
+<h3>3. Vitamines et minéraux</h3>
+<ul>
+<li>Les <b>vitamines</b> sont des molécules organiques indispensables en <b>petites quantités</b>, que l'organisme ne sait pas fabriquer (ou pas assez) : elles doivent être apportées par l'alimentation. Elles n'apportent pas d'énergie. Hydrosolubles (B, C) ou liposolubles (A, D, E, K).</li>
+<li>Les <b>macroéléments</b> sont des minéraux nécessaires en quantité importante (de l'ordre du gramme par jour) : calcium, phosphore, sodium, potassium, magnésium, chlore.</li>
+<li>Les <b>oligoéléments</b> sont des minéraux nécessaires à l'état de <b>traces</b> (milligramme ou microgramme par jour) : fer, iode, zinc, fluor, cuivre, sélénium.</li>
+</ul>
+
+<h3>4. L'équilibre alimentaire</h3>
+<div class="tbl"><table>
+<tr><th>Besoins</th><th>Ce qu'il faut</th></tr>
+<tr><td><b>Quantitatifs</b> (énergétiques)</td><td>Apporter autant d'énergie que l'organisme en dépense : environ 2 000 kcal/j pour une femme, 2 500 kcal/j pour un homme (variable). 1 g de glucides ou de protides apporte 4 kcal, 1 g de lipides 9 kcal.</td></tr>
+<tr><td><b>Qualitatifs</b></td><td>Apporter tous les nutriments indispensables dans de bonnes proportions : environ 50 à 55 % de l'énergie par les glucides (surtout complexes), 35 à 40 % par les lipides, 10 à 20 % par les protides ; plus eau, fibres, vitamines, minéraux, acides aminés et acides gras <b>essentiels</b>.</td></tr>
+</table></div>
+<p>On les satisfait par une alimentation <b>variée</b> (tous les groupes d'aliments) et répartie en 3 ou 4 repas. Les besoins augmentent pendant la <b>croissance</b>, la <b>grossesse</b> et l'allaitement (protides, fer, calcium, folates), avec l'<b>activité physique</b> ; ils diminuent chez la personne âgée sédentaire (mais pas les besoins en protides ni en calcium).</p>
+
+<div class="key"><b>Bilan énergétique</b> = apports − dépenses.<br>Dépenses : métabolisme de base (fonctionnement des organes au repos, environ 60 à 70 %), activité physique, digestion, croissance.<br>Bilan <b>positif</b> durablement : prise de poids (stockage en graisses). Bilan <b>négatif</b> : perte de poids.<br>Exemple : un repas de 60 g de glucides, 30 g de lipides et 25 g de protides apporte 60×4 + 30×9 + 25×4 = 240 + 270 + 100 = <b>610 kcal</b>.</div>
+
+<h3>5. Les troubles nutritionnels : malnutrition par excès ou par carence</h3>
+<div class="key"><b>IMC</b> (indice de masse corporelle) = masse (kg) ÷ taille² (m²).<br>Exemple : 80 kg et 1,75 m → 80 ÷ 3,06 ≈ 26,1 kg/m².<br>Maigreur : moins de 18,5 · normal : 18,5 à 25 · surpoids : 25 à 30 · <b>obésité : 30 ou plus</b>.</div>
+<ul>
+<li><b>Obésité</b> : excès de masse grasse. Origines : apports énergétiques supérieurs aux dépenses (alimentation trop riche, sédentarité), facteurs génétiques, hormonaux, psychologiques, médicaments, sommeil insuffisant.</li>
+<li><b>Conséquences</b> : diabète de type 2, hypertension artérielle, maladies cardiovasculaires, hypercholestérolémie, arthrose, apnée du sommeil, certains cancers, souffrance psychologique.</li>
+<li><b>Prise en charge</b> : mesures hygiéno-diététiques (alimentation équilibrée et moins calorique, activité physique régulière), suivi psychologique, médicaments parfois, chirurgie bariatrique (anneau, sleeve, bypass) pour les obésités sévères.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Carence</th><th>Exemples de conséquences</th></tr>
+<tr><td><b>Globale</b> (apport énergétique et protéique insuffisant : famine, anorexie)</td><td>Amaigrissement, fonte des muscles, <b>cachexie</b>, retard de croissance, baisse des défenses immunitaires. Chez l'enfant : marasme, kwashiorkor (carence en protéines : œdèmes).</td></tr>
+<tr><td><b>Spécifique</b></td><td>Fer : anémie ; vitamine D ou calcium : rachitisme (enfant), ostéoporose ; vitamine C : scorbut ; iode : goitre ; vitamine A : troubles de la vision.</td></tr>
+</table></div>
+<p class="vocab">Racines : adip(o) graisse, lip(o) graisse, glyc(o) sucre. Anorexie : perte d'appétit ; polyphagie : faim excessive ; cachexie : maigreur extrême avec altération de l'état général.</p>
+
+</template><template id="cours-atb">
 <h3>1. Qu'est-ce qu'un antibiotique ?</h3>
 <p>Un <b>antibiotique</b> est une molécule, naturelle (produite par un micro-organisme, comme la pénicilline découverte par Fleming en 1928) ou de synthèse, qui agit sur les <b>bactéries</b> à des doses non toxiques pour l'être humain.</p>
 <ul>
@@ -432,6 +500,273 @@ textarea{width:100%;min-height:90px;resize:vertical;font-family:var(--font-mono)
 <li><b>Vaccination</b> : moins d'infections, donc moins d'antibiotiques ;</li>
 <li>Approche « <b>Une seule santé</b> » : limiter aussi les antibiotiques chez les animaux d'élevage.</li>
 </ul>
+
+</template><template id="cours-car">
+<h3>1. Anatomie du cœur</h3>
+<p>Le cœur est un muscle creux (le <b>myocarde</b>), situé dans la cavité thoracique, entre les deux poumons, pointe orientée vers le bas et à gauche. Il est enveloppé par le <b>péricarde</b> et nourri par ses propres artères, les <b>artères coronaires</b>.</p>
+<figure class="fig">
+<svg viewBox="0 0 600 330" role="img" aria-label="Coupe frontale schématique du cœur">
+<path class="boxacc" d="M170 120 h110 v130 c0 30 -30 60 -55 60 c-30 0 -55 -30 -55 -60z"/>
+<path class="boxbad" d="M290 120 h120 v130 c0 30 -40 70 -90 70 c-20 0 -30 -10 -30 -20z"/>
+<rect class="boxacc" x="170" y="56" width="110" height="60" rx="18"/>
+<rect class="boxbad" x="290" y="56" width="120" height="60" rx="18"/>
+<path class="lnm" stroke-width="3" d="M285 56 V300"/>
+<g class="lnacc" stroke-width="4"><path d="M190 116 L215 132 M260 116 L235 132"/></g>
+<g class="lnbad" stroke-width="4"><path d="M310 116 L335 132 M390 116 L365 132"/></g>
+<rect class="boxacc" x="186" y="14" width="24" height="44"/>
+<path class="faccs" stroke="var(--accent)" stroke-width="1.5" d="M254 130 V34 c0 -16 -10 -22 -40 -22 v-10 c36 0 64 6 64 32 v96z"/>
+<path class="fbads" stroke="var(--bad)" stroke-width="1.5" d="M294 130 V30 c0 -30 70 -30 70 0 v26 h-20 v-24 c0 -12 -30 -12 -30 0 v98z"/>
+<g class="lnm"><path d="M150 86 H175"/><path d="M150 200 H185"/><path d="M430 86 H405"/><path d="M430 200 H395"/><path d="M186 26 H150"/><path d="M366 14 H430"/><path d="M220 8 H150"/><path d="M200 128 H150"/><path d="M286 284 H430"/></g>
+<g class="ink" font-weight="700"><text x="144" y="90" text-anchor="end">Oreillette droite</text><text x="144" y="204" text-anchor="end">Ventricule droit</text><text x="436" y="90">Oreillette gauche</text><text x="436" y="204">Ventricule gauche</text><text x="144" y="30" text-anchor="end">Veine cave</text><text x="436" y="18">Aorte</text><text x="144" y="12" text-anchor="end">Artère pulmonaire</text></g>
+<g class="mut"><text x="144" y="126" text-anchor="end">valvule</text><text x="144" y="142" text-anchor="end">auriculo-ventriculaire</text><text x="436" y="288">septum (cloison)</text></g>
+</svg>
+<figcaption>Cœur en coupe frontale, vu de face : la droite du patient est à gauche du schéma. En bleu, le sang pauvre en O₂ ; en rouge, le sang riche en O₂.</figcaption>
+</figure>
+<ul>
+<li>Quatre cavités : deux <b>oreillettes</b> (en haut) qui reçoivent le sang des veines, deux <b>ventricules</b> (en bas) qui l'éjectent dans les artères. Le <b>septum</b> sépare le cœur droit du cœur gauche : les deux sangs ne se mélangent pas.</li>
+<li>Les <b>valvules auriculo-ventriculaires</b> (tricuspide à droite, mitrale à gauche) et les <b>valvules sigmoïdes</b> (à la sortie des ventricules, vers l'aorte et l'artère pulmonaire) imposent un <b>sens unique</b> au sang.</li>
+<li>La paroi du ventricule gauche est la plus <b>épaisse</b> : il propulse le sang dans tout le corps, à haute pression.</li>
+</ul>
+
+<h3>2. La révolution cardiaque</h3>
+<p>Un battement (environ 0,8 s au repos) comprend trois phases :</p>
+<ol>
+<li><b>Systole auriculaire</b> (0,1 s) : les oreillettes se contractent et finissent de remplir les ventricules.</li>
+<li><b>Systole ventriculaire</b> (0,3 s) : les ventricules se contractent ; les valvules auriculo-ventriculaires se ferment (1<sup>er</sup> bruit), les sigmoïdes s'ouvrent : le sang est <b>éjecté</b> dans les artères.</li>
+<li><b>Diastole générale</b> (0,4 s) : relâchement ; les sigmoïdes se ferment (2<sup>e</sup> bruit), le sang des veines remplit les oreillettes et les ventricules.</li>
+</ol>
+<div class="key"><b>Fréquence cardiaque</b> (fC) : nombre de battements par minute, environ 70 au repos.<br><b>Volume d'éjection systolique</b> (VES) : volume éjecté par un ventricule à chaque systole, environ 70 mL. VES = volume en fin de diastole − volume en fin de systole.<br><b>Débit cardiaque</b> : DC = fC × VES. Exemple : 70 × 70 mL = 4 900 mL/min, soit environ <b>5 L/min</b>.</div>
+
+<h3>3. L'automatisme cardiaque</h3>
+<p>Le cœur bat seul, même isolé du corps (cœur greffé) : il est <b>automatique</b>. Le rythme naît dans le <b>tissu nodal</b>, fait de cellules musculaires spécialisées :</p>
+<ul>
+<li>le <b>nœud sinusal</b> (dans l'oreillette droite), le « pacemaker » naturel, qui donne le rythme ;</li>
+<li>le <b>nœud auriculo-ventriculaire</b>, qui transmet l'excitation aux ventricules avec un léger retard ;</li>
+<li>le <b>faisceau de His</b> et le <b>réseau de Purkinje</b>, qui distribuent l'excitation dans les ventricules.</li>
+</ul>
+
+<h3>4. La circulation sanguine</h3>
+<p>Le sang suit une <b>double circulation</b>, en circuit fermé :</p>
+<ul>
+<li><b>Petite circulation</b> (pulmonaire) : ventricule droit → artère pulmonaire → poumons (le sang se charge en O<sub>2</sub>, rejette le CO<sub>2</sub>) → veines pulmonaires → oreillette gauche.</li>
+<li><b>Grande circulation</b> (générale) : ventricule gauche → aorte → artères → capillaires des organes (échanges) → veines → veines caves → oreillette droite.</li>
+</ul>
+<p>Une <b>artère</b> part du cœur, une <b>veine</b> y revient, quelle que soit sa teneur en O<sub>2</sub> : l'artère pulmonaire transporte du sang pauvre en O<sub>2</sub>.</p>
+<div class="tbl"><table>
+<tr><th></th><th>Artères</th><th>Capillaires</th><th>Veines</th></tr>
+<tr><td>Paroi</td><td>Épaisse, <b>élastique</b> et musculaire (3 tuniques)</td><td>Une seule couche de cellules (endothélium) : <b>très fine</b></td><td>Plus fine que celle des artères, peu élastique ; <b>valvules</b> dans les membres</td></tr>
+<tr><td>Pression</td><td>Élevée</td><td>Faible</td><td>Très faible</td></tr>
+<tr><td>Rôle</td><td>Conduire le sang sous pression ; l'élasticité rend l'écoulement continu</td><td><b>Échanges</b> avec les cellules (O<sub>2</sub>, nutriments, déchets)</td><td>Retour du sang au cœur ; les valvules empêchent le reflux</td></tr>
+</table></div>
+
+<h3>5. La tension (pression) artérielle</h3>
+<p>Elle se mesure au bras avec un <b>tensiomètre</b> (brassard gonflé, puis dégonflé en écoutant ou en détectant le flux dans l'artère). On note deux valeurs, en cm ou mm de mercure :</p>
+<ul>
+<li>la <b>pression systolique</b> (maximale, pendant la systole ventriculaire), environ 12 cmHg ;</li>
+<li>la <b>pression diastolique</b> (minimale, pendant la diastole), environ 8 cmHg. On écrit 12/8 ou 120/80 mmHg.</li>
+</ul>
+<p><b>Hypertension artérielle</b> : 14/9 ou plus de façon répétée. <b>Hypotension</b> : systolique inférieure à 9 (vertiges, malaise).</p>
+
+<h3>6. La régulation : l'exemple de l'hémorragie</h3>
+<p>Après une hémorragie, le volume de sang diminue, donc la pression artérielle baisse. Un <b>arc réflexe</b> la corrige en quelques secondes :</p>
+<ol>
+<li><b>Récepteurs</b> : les <b>barorécepteurs</b> de la crosse aortique et des sinus carotidiens détectent la baisse de pression ;</li>
+<li><b>Voies afférentes</b> : nerfs sensitifs qui envoient l'information au <b>centre bulbaire</b> (dans le tronc cérébral) ;</li>
+<li><b>Centre</b> : il diminue l'activité du système parasympathique (nerf vague, freinateur) et augmente celle du système <b>orthosympathique</b> (accélérateur) ;</li>
+<li><b>Effecteurs</b> : le cœur (fréquence et force de contraction augmentent) et les vaisseaux (vasoconstriction).</li>
+</ol>
+<p>Résultat : le débit cardiaque augmente et la pression remonte. Le nerf vague ralentit le cœur, le nerf orthosympathique l'accélère.</p>
+<p class="vocab">Racines : angi(o) vaisseau, artéri(o) artère, bar(o) pression, cardi(o) cœur, coronar(o) coronaire, hém(o) sang, phléb(o) veine, valvul(o) valvule, vascul(o)/vas(o) vaisseau. Arythmie : rythme cardiaque irrégulier.</p>
+
+</template><template id="cours-cvp">
+<h3>1. Explorer le cœur et les vaisseaux</h3>
+<div class="tbl"><table>
+<tr><th>Technique</th><th>Principe</th><th>Intérêt</th></tr>
+<tr><td><b>Électrocardiogramme</b> (ECG)</td><td>Électrodes sur la peau qui enregistrent l'<b>activité électrique</b> du cœur</td><td>Rythme, fréquence, troubles de conduction, signes d'ischémie ou d'infarctus</td></tr>
+<tr><td><b>Échographie</b> (échocardiographie)</td><td>Des <b>ultrasons</b> émis par une sonde sont réfléchis par les tissus (échos) et transformés en images ; sans danger</td><td>Taille et mouvements des cavités, épaisseur des parois, valvules</td></tr>
+<tr><td><b>Doppler</b></td><td>Échographie qui mesure la <b>vitesse</b> et le sens du flux sanguin</td><td>Repérer un rétrécissement (sténose) ou un reflux, une thrombose veineuse</td></tr>
+<tr><td><b>Angiographie</b> (coronarographie pour le cœur)</td><td>Radiographie après injection d'un <b>produit de contraste iodé</b> dans les vaisseaux (par un cathéter)</td><td>Visualiser l'intérieur des vaisseaux : localiser une sténose ou une occlusion ; on peut traiter dans le même temps (angioplastie)</td></tr>
+<tr><td><b>Scintigraphie</b> (myocardique)</td><td>Injection d'un traceur faiblement <b>radioactif</b> qui se fixe sur le myocarde bien irrigué ; une gamma-caméra détecte le rayonnement</td><td>Repérer les zones mal irriguées (ischémie) ou nécrosées</td></tr>
+</table></div>
+
+<h3>2. Lire un ECG</h3>
+<figure class="fig">
+<svg viewBox="0 0 600 240" role="img" aria-label="Tracé d'un électrocardiogramme normal">
+<path class="lnm" d="M30 150 H570"/>
+<path class="lnacc" stroke-width="3" fill="none" d="M30 150 H80 C90 150 92 128 105 128 C118 128 120 150 130 150 H160 L168 162 L182 40 L196 176 L204 150 H240 C255 150 262 112 285 112 C308 112 315 150 330 150 H420 C430 150 432 128 445 128 C458 128 460 150 470 150 H500 L508 162 L522 40 L536 176 L544 150 H570"/>
+<g class="ink" font-weight="700" text-anchor="middle"><text x="105" y="118">P</text><text x="182" y="30">QRS</text><text x="285" y="102">T</text></g>
+<g class="lnm"><path d="M182 212 V202"/><path d="M522 212 V202"/><path d="M182 207 H522"/></g>
+<text class="mut" x="352" y="230" text-anchor="middle">intervalle R-R = durée d'un cycle</text>
+<g class="mut" font-size="12"><text x="105" y="176" text-anchor="middle">dépolarisation</text><text x="105" y="190" text-anchor="middle">des oreillettes</text><text x="198" y="60">dépolarisation des ventricules</text><text x="300" y="176" text-anchor="middle">repolarisation</text><text x="300" y="190" text-anchor="middle">des ventricules</text></g>
+</svg>
+<figcaption>ECG normal : l'onde P précède la systole auriculaire, le complexe QRS précède la systole ventriculaire.</figcaption>
+</figure>
+<ul>
+<li><b>Onde P</b> : dépolarisation des oreillettes, suivie de la systole auriculaire.</li>
+<li><b>Complexe QRS</b> : dépolarisation des ventricules, suivie de la systole ventriculaire.</li>
+<li><b>Onde T</b> : repolarisation des ventricules, avant leur relâchement (diastole).</li>
+</ul>
+<div class="key"><b>Calculer la fréquence cardiaque sur un ECG</b> : fC = 60 ÷ durée d'un cycle (en s), mesurée entre deux ondes R. Exemple : R-R = 0,8 s → fC = 60 ÷ 0,8 = <b>75 battements/min</b>. Sur le papier, à la vitesse standard de 25 mm/s, un grand carreau (5 mm) vaut 0,2 s.</div>
+<p>ECG anormaux : rythme irrégulier (<b>arythmie</b>, par exemple fibrillation auriculaire sans onde P nette), fréquence trop rapide (tachycardie) ou lente (bradycardie), <b>sus-décalage du segment ST</b> dans l'infarctus.</p>
+
+<h3>3. L'athérosclérose</h3>
+<p>C'est la formation, dans la paroi des artères, d'une <b>plaque d'athérome</b> (dépôt de lipides, surtout de cholestérol, recouvert d'une chape fibreuse). Étapes :</p>
+<ol>
+<li>Lésion de l'<b>endothélium</b> (tabac, hypertension…) et entrée du <b>LDL-cholestérol</b> dans la paroi, où il est oxydé.</li>
+<li>Des <b>monocytes</b> entrent, deviennent des macrophages qui se gorgent de cholestérol : <b>cellules spumeuses</b> ; une inflammation s'installe.</li>
+<li>Des cellules musculaires migrent et forment une <b>chape fibreuse</b> : la plaque grossit et rétrécit la lumière de l'artère (<b>sténose</b>) ; la paroi durcit (<b>sclérose</b>).</li>
+<li>La plaque peut se <b>rompre</b> : un caillot se forme dessus (<b>thrombose</b>) et peut boucher l'artère ou se détacher (<b>embolie</b>).</li>
+</ol>
+<p><b>Conséquences selon le vaisseau atteint</b> : artères coronaires → angor, infarctus du myocarde ; artères cérébrales ou carotides → AVC ; artères des jambes → artérite (douleurs à la marche) ; aorte → <b>anévrisme</b> (dilatation qui peut se rompre). Plus l'obstruction est importante, plus l'<b>ischémie</b> (manque d'O<sub>2</sub>) est grave, jusqu'à la <b>nécrose</b> (mort des cellules).</p>
+<p><b>Facteurs de risque</b> : tabac, hypercholestérolémie (LDL), hypertension, diabète, obésité, sédentarité, stress, âge, sexe masculin, hérédité. <b>Prévention</b> : arrêt du tabac, alimentation pauvre en graisses saturées, activité physique, contrôle de la tension, du cholestérol et de la glycémie.</p>
+
+<h3>4. Angor et infarctus du myocarde</h3>
+<div class="tbl"><table>
+<tr><th></th><th>Angor (angine de poitrine)</th><th>Infarctus du myocarde (IDM)</th></tr>
+<tr><td>Cause</td><td>Coronaire <b>rétrécie</b> : à l'effort, l'apport d'O<sub>2</sub> au myocarde devient insuffisant (ischémie transitoire)</td><td>Coronaire <b>bouchée</b> par un caillot : une zone du myocarde n'est plus irriguée et meurt (<b>nécrose</b>)</td></tr>
+<tr><td>Douleur</td><td>Thoracique, en étau, qui peut irradier dans le bras gauche et la mâchoire ; <b>à l'effort</b>, cède au <b>repos</b> et à la trinitrine en quelques minutes</td><td>Même localisation mais plus intense, <b>prolongée</b> (plus de 20 min), même au repos, <b>ne cède pas</b> à la trinitrine ; sueurs, nausées, angoisse</td></tr>
+<tr><td>Diagnostic</td><td>ECG d'effort, coronarographie</td><td><b>ECG</b> (sus-décalage ST, puis onde Q) et dosage dans le sang des <b>enzymes et marqueurs cardiaques</b> (troponine), libérés par les cellules nécrosées</td></tr>
+</table></div>
+<p><b>Traitements de l'IDM</b> (urgence : appeler le 15) : rouvrir l'artère au plus vite, par <b>angioplastie</b> (un ballonnet écrase la plaque, un <b>stent</b> maintient l'artère ouverte) ou par <b>thrombolyse</b> (médicament qui dissout le caillot) ; antiagrégants plaquettaires et anticoagulants pour éviter un nouveau caillot ; parfois <b>pontage</b> coronarien. Ensuite, réadaptation et contrôle des facteurs de risque. Pour l'angor : trinitrine (vasodilatateur), bêtabloquants.</p>
+<p>La zone nécrosée est remplacée par une cicatrice (<b>fibrose</b>) qui ne se contracte plus : risque d'insuffisance cardiaque et de troubles du rythme.</p>
+<p class="vocab">Racines : athéro (bouillie, dépôt graisseux), nécr(o) mort, thromb(o) caillot, ox(o) oxygène. Termes : arythmie (rythme irrégulier), anévrisme (dilatation d'une artère), embolie (obstruction d'un vaisseau par un caillot venu d'ailleurs), fibrose (remplacement d'un tissu par du tissu fibreux), ischémie (manque d'apport sanguin), nécrose (mort de cellules), sclérose (durcissement d'un tissu), sténose (rétrécissement), thrombose (formation d'un caillot dans un vaisseau).</p>
+
+</template><template id="cours-dig">
+<h3>1. Anatomie de l'appareil digestif</h3>
+<p>L'appareil digestif comprend le <b>tube digestif</b> et des <b>glandes annexes</b> qui y déversent leurs sécrétions.</p>
+<figure class="fig">
+<svg viewBox="0 0 600 380" role="img" aria-label="Schéma de l'appareil digestif">
+<path class="box" d="M268 10 c-30 0 -44 20 -44 44 c0 20 12 34 30 40 h28 c18 -6 30 -20 30 -40 c0 -24 -14 -44 -44 -44z"/>
+<path class="boxsv" d="M270 70 h18 v20 h-18z"/>
+<path class="lnsv" stroke-width="10" d="M279 90 V170"/>
+<path class="boxsv" d="M282 166 c30 -10 80 -6 84 26 c4 32 -30 52 -66 48 c-14 -2 -18 -12 -10 -20 c14 -12 20 -26 -8 -38z"/>
+<path class="boxacc" d="M190 160 c20 -16 90 -14 100 4 c6 14 -14 36 -46 40 c-40 4 -70 -26 -54 -44z"/>
+<ellipse class="facc" cx="266" cy="206" rx="10" ry="7"/>
+<path class="boxstu" d="M296 232 c30 6 60 2 74 -6 l4 12 c-20 12 -50 14 -78 8z"/>
+<path class="lnsv" stroke-width="10" fill="none" d="M300 240 c-10 16 -40 14 -48 2"/>
+<path class="lnsv" stroke-width="10" fill="none" d="M262 262 c30 -6 60 -4 70 6 c10 10 -10 18 -40 18 c-30 0 -50 10 -30 20 c20 10 60 4 64 14 c4 10 -20 16 -50 14"/>
+<path class="lnbad" stroke-width="18" fill="none" stroke-opacity=".5" d="M220 330 V250 c0 -14 10 -20 24 -20 h120 c16 0 24 8 24 22 V330"/>
+<path class="lnbad" stroke-width="14" stroke-opacity=".5" d="M388 330 c0 16 -20 22 -60 22 h-34 V370"/>
+<g class="lnm"><path d="M220 50 H150"/><path d="M279 130 H150"/><path d="M200 175 H150"/><path d="M266 206 L150 210"/><path d="M220 290 H150"/><path d="M294 362 L150 360"/><path d="M360 186 H440"/><path d="M370 232 H440"/><path d="M330 280 H440"/><path d="M394 300 H440"/></g>
+<g class="ink" font-weight="700" text-anchor="end"><text x="144" y="46">Bouche, pharynx</text><text x="144" y="134">Œsophage</text><text x="144" y="172">Foie</text><text x="144" y="214">Vésicule biliaire</text><text x="144" y="294">Côlon (gros intestin)</text><text x="144" y="364">Rectum, anus</text></g>
+<g class="ink" font-weight="700"><text x="446" y="190">Estomac</text><text x="446" y="236">Pancréas</text><text x="446" y="284">Intestin grêle</text></g>
+<g class="mut"><text x="446" y="300">duodénum, jéjunum, iléon</text><text x="144" y="62" text-anchor="end">glandes salivaires</text></g>
+</svg>
+<figcaption>Tube digestif et glandes annexes (glandes salivaires, foie, pancréas). Schéma simplifié.</figcaption>
+</figure>
+<p>Trajet des aliments : <b>bouche → pharynx → œsophage → estomac → intestin grêle</b> (duodénum, jéjunum, iléon) <b>→ côlon → rectum → anus</b>. Le foie produit la <b>bile</b>, stockée dans la vésicule biliaire et déversée dans le duodénum ; le pancréas y déverse le <b>suc pancréatique</b>.</p>
+
+<h3>2. La paroi du tube digestif</h3>
+<p>Au microscope, la paroi présente <b>quatre tuniques</b>, de l'intérieur (lumière) vers l'extérieur :</p>
+<ol>
+<li><b>Muqueuse</b> : épithélium au contact des aliments (sécrétion, absorption) et tissu conjonctif.</li>
+<li><b>Sous-muqueuse</b> : tissu conjonctif riche en vaisseaux sanguins, lymphatiques et nerfs.</li>
+<li><b>Musculeuse</b> : deux couches de muscle lisse (circulaire interne, longitudinale externe) qui assurent le brassage et la progression.</li>
+<li><b>Séreuse</b> (péritoine) ou adventice : enveloppe externe.</li>
+</ol>
+
+<h3>3. La fibroscopie</h3>
+<p><b>Principe</b> : on introduit par la bouche (ou par l'anus pour la coloscopie) un <b>tube souple</b> muni d'une source de lumière et d'une caméra (fibres optiques). Le médecin voit directement l'intérieur du tube digestif.</p>
+<ul>
+<li><b>Intérêts</b> : observer la muqueuse (ulcère, inflammation, polype, tumeur, hémorragie), faire des <b>biopsies</b> (prélèvement pour analyse histologique) et parfois traiter (retirer un polype, arrêter un saignement).</li>
+<li><b>Risques</b> : perforation, saignement, infection, complications de l'anesthésie ; examen désagréable. Il faut être à jeun.</li>
+</ul>
+
+<h3>4. La digestion</h3>
+<div class="key"><b>Digestion</b> : transformation des aliments en <b>nutriments</b> assez petits pour être absorbés, par des phénomènes mécaniques et chimiques.</div>
+<ul>
+<li><b>Phénomènes mécaniques</b> : mastication (dents), déglutition, brassage par l'estomac, <b>péristaltisme</b> (contractions de la musculeuse qui font progresser le bol alimentaire). Ils fragmentent et mélangent les aliments aux sucs digestifs.</li>
+<li><b>Phénomènes chimiques</b> : des <b>enzymes digestives</b> réalisent l'<b>hydrolyse</b> des macromolécules (coupure avec fixation d'eau). Chaque enzyme est spécifique d'un substrat et agit au mieux à une température (37 °C) et un pH donnés.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Biomolécule</th><th>Où ? Enzymes</th><th>Produits finaux</th></tr>
+<tr><td><b>Amidon</b></td><td>Bouche (amylase salivaire), intestin (amylase pancréatique) → maltose ; maltase intestinale</td><td><b>Glucose</b></td></tr>
+<tr><td>Saccharose, lactose</td><td>Intestin : saccharase, <b>lactase</b></td><td>Glucose + fructose ; glucose + galactose</td></tr>
+<tr><td><b>Protéines</b></td><td>Estomac (pepsine, en milieu acide), intestin (trypsine du pancréas, peptidases)</td><td><b>Acides aminés</b></td></tr>
+<tr><td><b>Triglycérides</b></td><td>Intestin : la <b>bile</b> (sans enzyme) émulsionne les graisses, la <b>lipase</b> pancréatique les hydrolyse</td><td><b>Acides gras + glycérol</b> (et monoglycérides)</td></tr>
+</table></div>
+
+<h3>5. L'absorption</h3>
+<div class="key"><b>Absorption</b> : passage des nutriments de la lumière intestinale vers le <b>milieu intérieur</b> (sang ou lymphe), à travers la paroi de l'intestin grêle.</div>
+<p>L'intestin grêle a une <b>très grande surface d'échange</b> (de l'ordre de 200 m² en comptant les replis) grâce aux <b>plis</b>, aux <b>villosités</b> et aux <b>microvillosités</b> des entérocytes. La paroi est <b>fine</b> (une seule couche de cellules) et très <b>vascularisée</b> (capillaires sanguins et chylifère lymphatique dans chaque villosité).</p>
+<ul>
+<li><b>Voie sanguine</b> : glucose et autres oses, acides aminés, eau, ions, vitamines hydrosolubles. Ils gagnent le foie par la <b>veine porte</b>.</li>
+<li><b>Voie lymphatique</b> : les lipides (reconstitués en triglycérides dans les entérocytes) et les vitamines liposolubles passent dans le <b>chylifère</b>, puis rejoignent le sang.</li>
+<li>L'<b>eau</b> est absorbée par <b>osmose</b> : elle passe du milieu le moins concentré (lumière) vers le plus concentré (cellules, sang), entraînée par l'absorption des nutriments et des ions. Le côlon réabsorbe ensuite une grande partie de l'eau restante.</li>
+</ul>
+<p>Les <b>compartiments liquidiens</b> : liquide intracellulaire, et milieu intérieur (liquide interstitiel autour des cellules, plasma, lymphe).</p>
+
+<h3>6. Un exemple de malabsorption : l'intolérance au lactose</h3>
+<p>Une <b>malabsorption</b> est un défaut d'absorption intestinale d'un ou plusieurs nutriments. Elle peut venir d'un défaut de digestion (enzyme absente) ou d'une atteinte de la muqueuse (comme dans la maladie cœliaque, où le gluten détruit les villosités chez les personnes intolérantes).</p>
+<p>Dans l'intolérance au lactose (<b>alactasie</b>), la <b>lactase</b> manque : le lactose du lait n'est pas hydrolysé et n'est donc pas absorbé.</p>
+<ul>
+<li>Le lactose resté dans la lumière intestinale augmente la concentration (pression osmotique) du contenu : il <b>retient l'eau</b>, qui n'est plus absorbée, voire attire de l'eau. Résultat : <b>diarrhée</b>.</li>
+<li>Dans le côlon, les bactéries fermentent le lactose : <b>gaz</b>, ballonnements, douleurs abdominales.</li>
+<li>Prise en charge : limiter le lait, privilégier les produits pauvres en lactose (fromages affinés, yaourts) ou délactosés ; lactase en comprimés.</li>
+</ul>
+<p class="vocab">Racines : adip(o) graisse, appendic(o) appendice, bucc(o)/stomat(o) bouche, cholé bile, cholécyst(o) vésicule biliaire, col(o) côlon, duodén(o), entér(o) intestin, gastr(o) estomac, gloss(o) langue, hépat(o) foie, iléo, jéjuno, odont(o) dent, œsophag(o), pharyng(o), proct(o)/rect(o) rectum. Dysphagie : difficulté à avaler ; dyspepsie : digestion difficile ; gastralgie : douleur d'estomac ; hématémèse : vomissement de sang ; méléna : sang digéré (noir) dans les selles ; rectorragie : sang rouge par l'anus ; stéatorrhée : excès de graisses dans les selles ; appendicectomie : ablation de l'appendice ; polype : excroissance de la muqueuse ; ulcère : perte de substance de la muqueuse.</p>
+
+</template><template id="cours-gly">
+<h3>1. La glycémie est régulée</h3>
+<p>La <b>glycémie</b> est la concentration de glucose dans le plasma. À jeun, elle reste entre <b>0,7 et 1,1 g/L</b> environ. Après un repas riche en glucides (<b>glycémie post-prandiale</b>), elle monte un peu (jusqu'à 1,4 g/L environ) puis revient à sa valeur de référence en 2 heures environ. Pendant un jeûne ou un effort, elle reste stable : l'organisme libère du glucose à partir de ses réserves.</p>
+<p>Le glucose est le carburant de toutes les cellules, et le seul du cerveau dans les conditions habituelles : une <b>hypoglycémie</b> est dangereuse (malaise, coma). Une <b>hyperglycémie</b> durable abîme les vaisseaux.</p>
+<p>Expériences historiques : l'ablation du <b>pancréas</b> chez un chien provoque une hyperglycémie permanente et du glucose dans les urines ; une greffe de pancréas, sans connexion à l'intestin, corrige les troubles. Le pancréas agit donc par voie <b>sanguine</b>, grâce à des hormones.</p>
+
+<h3>2. Les acteurs de la régulation</h3>
+<div class="key"><b>Glande endocrine</b> : glande qui sécrète des hormones directement dans le sang.<br><b>Hormone</b> : messager chimique sécrété par une glande endocrine, transporté par le sang, qui agit à faible dose sur des cellules cibles.<br><b>Récepteur spécifique</b> : protéine de la cellule cible sur laquelle l'hormone se fixe (comme une clé dans une serrure).<br><b>Cellule cible</b> : cellule qui possède le récepteur de l'hormone et répond à celle-ci.</div>
+<p>Le pancréas est une glande <b>mixte</b> : exocrine (suc pancréatique digestif) et endocrine grâce aux <b>îlots de Langerhans</b>, qui contiennent :</p>
+<ul>
+<li>les <b>cellules β (bêta)</b>, qui sécrètent l'<b>insuline</b>, hormone <b>hypoglycémiante</b> ;</li>
+<li>les <b>cellules α (alpha)</b>, qui sécrètent le <b>glucagon</b>, hormone <b>hyperglycémiante</b>.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th></th><th>Insuline</th><th>Glucagon</th></tr>
+<tr><td>Sécrétée quand</td><td>La glycémie <b>augmente</b> (après un repas)</td><td>La glycémie <b>baisse</b> (jeûne, effort)</td></tr>
+<tr><td>Cellules cibles</td><td>Foie, muscles, tissu adipeux (presque toutes les cellules)</td><td>Surtout le <b>foie</b></td></tr>
+<tr><td>Effets</td><td>Entrée du glucose dans les cellules ; stockage : <b>glycogénogenèse</b> (glucose → glycogène) dans le foie et les muscles ; synthèse de triglycérides dans le tissu adipeux (lipogenèse)</td><td>Libération de glucose par le foie : <b>glycogénolyse</b> (glycogène → glucose) et <b>néoglucogenèse</b> (fabrication de glucose à partir d'autres molécules) ; <b>lipolyse</b></td></tr>
+</table></div>
+<figure class="fig">
+<svg viewBox="0 0 600 300" role="img" aria-label="Schéma de la régulation de la glycémie">
+<rect class="boxsv" x="215" y="120" width="170" height="60" rx="30"/>
+<text class="ink" x="300" y="146" text-anchor="middle" font-weight="700">Glycémie</text><text class="mut" x="300" y="164" text-anchor="middle">≈ 1 g/L</text>
+<rect class="boxbad" x="215" y="10" width="170" height="44" rx="10"/><text class="ink" x="300" y="37" text-anchor="middle" font-weight="700">Hyperglycémie (repas)</text>
+<rect class="boxacc" x="215" y="246" width="170" height="44" rx="10"/><text class="ink" x="300" y="273" text-anchor="middle" font-weight="700">Hypoglycémie (jeûne)</text>
+<rect class="box" x="10" y="20" width="160" height="56" rx="10"/><text class="ink" x="90" y="44" text-anchor="middle" font-weight="700">Pancréas : cellules β</text><text class="tbad" x="90" y="64" text-anchor="middle">insuline</text>
+<rect class="box" x="10" y="224" width="160" height="56" rx="10"/><text class="ink" x="90" y="248" text-anchor="middle" font-weight="700">Pancréas : cellules α</text><text class="acc" x="90" y="268" text-anchor="middle">glucagon</text>
+<rect class="box" x="430" y="14" width="160" height="70" rx="10"/><text class="ink" x="510" y="36" text-anchor="middle" font-weight="700">Foie, muscles,</text><text class="ink" x="510" y="54" text-anchor="middle" font-weight="700">tissu adipeux</text><text class="mut" x="510" y="74" text-anchor="middle">stockage du glucose</text>
+<rect class="box" x="430" y="216" width="160" height="70" rx="10"/><text class="ink" x="510" y="240" text-anchor="middle" font-weight="700">Foie</text><text class="mut" x="510" y="258" text-anchor="middle">libération du glucose</text><text class="mut" x="510" y="274" text-anchor="middle">(glycogénolyse)</text>
+<g class="lnbad" stroke-width="2"><path d="M215 32 H176"/><path d="M170 48 C300 96 360 96 424 50"/><path d="M510 84 C510 110 420 140 390 146"/></g>
+<g class="lnacc" stroke-width="2"><path d="M215 268 H176"/><path d="M170 252 C300 204 360 204 424 250"/><path d="M510 216 C510 190 420 160 390 156"/></g>
+<g class="lnm"><path d="M300 54 V114"/><path d="M300 186 V240"/></g>
+<g class="fbad"><path d="M176 27 l-8 5 l8 5z"/><path d="M424 45 l8 4 l-8 6z"/><path d="M390 140 l-8 7 l10 3z"/></g>
+<g class="facc"><path d="M176 263 l-8 5 l8 5z"/><path d="M424 245 l8 6 l-8 4z"/><path d="M390 162 l-8 -7 l10 -3z"/></g>
+<text class="tbad" x="440" y="124">la glycémie baisse</text><text class="acc" x="440" y="186">la glycémie remonte</text>
+</svg>
+<figcaption>Une boucle de régulation : capteurs et organe de commande (pancréas), messagers (hormones), effecteurs (foie, muscles, tissu adipeux).</figcaption>
+</figure>
+
+<h3>3. Les diabètes sucrés</h3>
+<p>Le <b>diabète</b> se définit par une glycémie à jeun ≥ <b>1,26 g/L</b> à deux reprises (ou ≥ 2 g/L à n'importe quel moment avec des signes cliniques).</p>
+<div class="key"><b>Enchaînement des signes</b> : <b>hyperglycémie</b> → au-delà d'environ 1,8 g/L, le rein ne réabsorbe plus tout le glucose : <b>glycosurie</b> (glucose dans l'urine) → le glucose entraîne de l'eau : <b>polyurie</b> (urines abondantes) → déshydratation et soif intense : <b>polydipsie</b>.</div>
+<div class="tbl"><table>
+<tr><th></th><th>Diabète de type 1</th><th>Diabète de type 2</th></tr>
+<tr><td>Fréquence</td><td>Environ 10 % des diabètes</td><td>Environ 90 % des diabètes</td></tr>
+<tr><td>Âge de début</td><td>Enfant, adolescent, jeune adulte</td><td>Adulte, souvent après 40 ans (de plus en plus jeune)</td></tr>
+<tr><td>Cause</td><td><b>Maladie auto-immune</b> : le système immunitaire (lymphocytes T) détruit les <b>cellules β</b>. Les coupes montrent des îlots infiltrés de lymphocytes puis vidés de cellules β.</td><td><b>Insulinorésistance</b> : les cellules cibles répondent mal à l'insuline, puis le pancréas s'épuise. Favorisée par l'apport excessif de glucides et de lipides, le surpoids, la sédentarité, l'hérédité.</td></tr>
+<tr><td>Insulinémie</td><td><b>Effondrée</b> (hypoinsulinémie) : insulinodépendant</td><td>Normale ou élevée au début, mais inefficace</td></tr>
+<tr><td>Début</td><td>Brutal : polyurie, polydipsie, amaigrissement, fatigue ; risque d'acidocétose</td><td>Progressif, longtemps silencieux : souvent découvert par une prise de sang</td></tr>
+<tr><td>Traitement</td><td><b>Insuline</b> à vie (injections, stylo ou pompe) ; autosurveillance de la glycémie</td><td><b>Mesures hygiéno-diététiques</b> (alimentation équilibrée, activité physique, perte de poids), puis antidiabétiques oraux (metformine…), puis insuline si besoin</td></tr>
+</table></div>
+<p>Deux causes différentes, un même résultat : dans les deux cas, le glucose n'entre plus assez dans les cellules et reste dans le sang : <b>hyperglycémie</b>.</p>
+
+<h3>4. Complications et prévention</h3>
+<ul>
+<li><b>Complications aiguës</b> : hypoglycémie (excès d'insuline ou de traitement, repas sauté), acidocétose (type 1), coma hyperosmolaire.</li>
+<li><b>Complications chroniques</b> : l'hyperglycémie abîme les vaisseaux. Petits vaisseaux : <b>rétinopathie</b> (cécité), <b>néphropathie</b> (insuffisance rénale), <b>neuropathie</b> (perte de sensibilité). Gros vaisseaux : infarctus, AVC, artérite. Pied diabétique (plaies, amputation).</li>
+<li><b>Suivi</b> : l'<b>hémoglobine glyquée</b> (HbA1c) reflète la glycémie moyenne des 3 derniers mois (objectif courant : environ 7 % ou moins).</li>
+<li><b>Prévention du type 2</b> : <b>hygiène alimentaire</b> (limiter sucres rapides et graisses, privilégier fibres, fruits et légumes), activité physique régulière, maintien d'un poids normal, dépistage chez les personnes à risque. Le type 1 ne se prévient pas.</li>
+</ul>
+<p class="vocab">Racines : glyc(o) sucre, insulin(o), -urie (dans l'urine), poly- (beaucoup), -dipsie (soif). Diurèse : volume d'urine émis ; anurie : absence d'urine ; hématurie : sang dans l'urine. Glycogénogenèse : synthèse de glycogène ; glycogénolyse : dégradation du glycogène ; néoglucogenèse : synthèse de glucose à partir de molécules non glucidiques ; lipolyse : dégradation des graisses.</p>
 
 </template><template id="cours-grac">
 <h3>1. L'immunité adaptative : vue d'ensemble</h3>
@@ -638,6 +973,281 @@ textarea{width:100%;min-height:90px;resize:vertical;font-family:var(--font-mono)
 </ol>
 <div class="key">Les macrophages et les <b>cellules dendritiques</b> ne font pas que détruire : ils présentent des fragments de l'antigène sur leurs molécules de <b>CMH II</b> et migrent vers les ganglions, où ils déclenchent l'<b>immunité adaptative</b>. On les appelle <b>cellules présentatrices de l'antigène</b> (CPA).</div>
 
+</template><template id="cours-loc">
+<h3>1. Le squelette</h3>
+<p>Le squelette adulte compte environ <b>206 os</b>. Il soutient le corps, protège les organes, sert de point d'attache aux muscles et contient la moelle osseuse rouge (production des cellules sanguines) ; c'est aussi une réserve de calcium.</p>
+<div class="tbl"><table>
+<tr><th></th><th>Composition</th></tr>
+<tr><td><b>Squelette axial</b></td><td>Crâne, colonne vertébrale (rachis), côtes et sternum (cage thoracique)</td></tr>
+<tr><td><b>Squelette appendiculaire</b></td><td>Membres et ceintures qui les rattachent au tronc : ceinture scapulaire (clavicule, scapula), ceinture pelvienne (os coxaux)</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>Région</th><th>Os principaux</th></tr>
+<tr><td>Colonne vertébrale</td><td>7 vertèbres cervicales, 12 thoraciques (dorsales), 5 lombaires, sacrum, coccyx</td></tr>
+<tr><td>Membre supérieur</td><td>Humérus (bras) ; radius et ulna, ou cubitus (avant-bras) ; carpe, métacarpe, phalanges</td></tr>
+<tr><td>Membre inférieur</td><td>Fémur (cuisse) ; patella, ou rotule ; tibia et fibula, ou péroné (jambe) ; tarse, métatarse, phalanges</td></tr>
+</table></div>
+
+<h3>2. Une articulation mobile</h3>
+<figure class="fig">
+<svg viewBox="0 0 600 300" role="img" aria-label="Schéma d'une articulation mobile">
+<path class="box" d="M200 10 h80 v100 c0 30 -18 46 -40 46 c-22 0 -40 -16 -40 -46z"/>
+<path class="box" d="M196 290 v-90 c0 -18 20 -28 44 -28 c24 0 44 10 44 28 v90z"/>
+<path class="faccs" d="M188 120 c4 44 26 52 52 52 c26 0 48 -8 52 -52 l10 0 c0 40 -4 70 -10 80 c-10 -18 -30 -28 -52 -28 c-22 0 -42 10 -52 28 c-6 -10 -10 -40 -10 -80z" opacity=".7"/>
+<path class="boxsv" d="M200 112 c2 30 18 44 40 44 c22 0 38 -14 40 -44 c4 28 -10 52 -40 52 c-30 0 -44 -24 -40 -52z"/>
+<path class="boxsv" d="M198 196 c4 -16 20 -24 42 -24 c22 0 38 8 42 24 c-8 -10 -22 -14 -42 -14 c-20 0 -34 4 -42 14z"/>
+<path class="ln2" stroke-width="3" fill="none" d="M196 100 c-16 30 -16 90 0 120 M284 100 c16 30 16 90 0 120"/>
+<path class="lnbad" stroke-width="6" d="M178 104 c-14 34 -14 82 0 116"/>
+<g class="lnm"><path d="M282 50 H380"/><path d="M272 150 H380"/><path d="M262 172 L380 180"/><path d="M296 160 L380 212"/><path d="M174 160 H120"/><path d="M284 260 H380"/></g>
+<g class="ink" font-weight="700"><text x="386" y="54">Os (épiphyse)</text><text x="386" y="150">Cartilage articulaire</text><text x="386" y="182">Cavité et liquide synovial</text><text x="386" y="214">Capsule et membrane synoviale</text><text x="114" y="164" text-anchor="end">Ligament</text><text x="386" y="264">Os</text></g>
+</svg>
+<figcaption>Articulation mobile (synoviale), schéma simplifié en coupe.</figcaption>
+</figure>
+<ul>
+<li>Le <b>cartilage articulaire</b>, lisse, recouvre les extrémités osseuses et amortit les chocs.</li>
+<li>La <b>capsule articulaire</b>, tapissée par la <b>membrane synoviale</b>, délimite la cavité qui contient le <b>liquide synovial</b> (lubrifiant).</li>
+<li>Les <b>ligaments</b> relient les os entre eux et stabilisent l'articulation. Les <b>tendons</b>, eux, relient les muscles aux os.</li>
+</ul>
+
+<h3>3. La radiographie conventionnelle</h3>
+<p><b>Principe</b> : un faisceau de <b>rayons X</b> traverse le corps et impressionne un détecteur placé derrière. Les tissus <b>denses</b> (os, riches en calcium) absorbent beaucoup les rayons X : ils apparaissent <b>blancs</b> (radio-opaques). Les tissus peu denses (air des poumons, graisse) les laissent passer : ils apparaissent <b>noirs</b> ou gris (radio-transparents).</p>
+<div class="tbl"><table>
+<tr><th>Intérêts</th><th>Dangers et contre-indications</th></tr>
+<tr><td>Examen rapide, peu coûteux, très disponible. Montre bien les os : fractures, luxations, arthrose, mais aussi poumons (pneumonie).</td><td>Les rayons X sont <b>ionisants</b> : ils peuvent léser l'ADN (risque de cancer, effets cumulatifs). On limite le nombre de clichés, on protège le personnel (tablier plombé). Contre-indiquée chez la <b>femme enceinte</b> (sauf nécessité), car l'embryon est très sensible.</td></tr>
+</table></div>
+<p>Sur un cliché, une <b>fracture</b> se repère par un trait sombre interrompant le contour blanc de l'os, parfois un déplacement des fragments.</p>
+
+<h3>4. La coxarthrose</h3>
+<p>C'est l'<b>arthrose de la hanche</b> (articulation coxo-fémorale). L'arthrose est une <b>maladie dégénérative</b> : une maladie qui entraîne une détérioration progressive et irréversible d'un tissu ou d'un organe, ici le cartilage articulaire.</p>
+<ul>
+<li><b>Signes</b> : douleurs à l'aine de type mécanique (à la marche, calmées par le repos), raideur, boiterie.</li>
+<li><b>Diagnostic</b> : examen clinique et radiographie, qui montre un <b>pincement de l'interligne articulaire</b> (le cartilage s'amincit), une condensation de l'os sous le cartilage et des <b>ostéophytes</b> (excroissances osseuses).</li>
+<li><b>Facteurs de risque</b> : âge, surpoids, malformation de la hanche, sollicitations excessives, hérédité.</li>
+<li><b>Traitements</b> : perte de poids, activité physique adaptée, kinésithérapie, antalgiques et anti-inflammatoires, infiltrations ; aux stades avancés, <b>prothèse totale de hanche</b> (arthroplastie).</li>
+</ul>
+
+<h3>5. Les troubles musculo-squelettiques (TMS)</h3>
+<p>Les TMS sont des atteintes des tissus mous autour des articulations (muscles, tendons, nerfs), dues à une <b>hyper-sollicitation</b>. Ce sont les premières maladies professionnelles reconnues en France.</p>
+<ul>
+<li><b>Exemples</b> : syndrome du canal carpien (compression du nerf médian au poignet : fourmillements, engourdissement des doigts), tendinite de l'épaule, lombalgie.</li>
+<li><b>Facteurs de risque</b> : gestes répétitifs, postures contraignantes, efforts, vibrations, stress, manque de récupération.</li>
+<li><b>Traitements et prévention</b> : repos, antalgiques, kinésithérapie, attelle, chirurgie parfois ; aménagement du poste de travail (ergonomie), pauses, alternance des tâches.</li>
+</ul>
+<p class="vocab">Racines : arthr(o) articulation, chondr(o) cartilage, cost(o) côte, cox(o) hanche, dactyl(o) doigt, gon(o) genou, osté(o) os, rachi/rachid(o) colonne vertébrale, spondyl(o) vertèbre, tendin(o) tendon. Arthrite : inflammation d'une articulation ; arthrose : usure dégénérative ; arthroplastie : chirurgie de l'articulation (pose de prothèse) ; lombalgie : douleur lombaire.</p>
+
+</template><template id="cours-nerf">
+<h3>1. Système nerveux central et périphérique</h3>
+<div class="tbl"><table>
+<tr><th></th><th>Éléments</th><th>Protection</th></tr>
+<tr><td><b>Système nerveux central</b> (SNC)</td><td><b>Encéphale</b> : cerveau (2 hémisphères), cervelet (équilibre, coordination), tronc cérébral (fonctions vitales : respiration, rythme cardiaque).<br><b>Moelle épinière</b> : dans le canal vertébral, du tronc cérébral jusqu'à la 2<sup>e</sup> vertèbre lombaire environ.</td><td>Os (crâne, vertèbres), <b>méninges</b> et liquide cérébrospinal (céphalorachidien)</td></tr>
+<tr><td><b>Système nerveux périphérique</b> (SNP)</td><td><b>Nerfs</b> crâniens (12 paires) et rachidiens (31 paires), et ganglions nerveux</td><td>Gaines de tissu conjonctif</td></tr>
+</table></div>
+<p>Le cortex cérébral (substance grise en surface) contient des aires spécialisées : <b>aire motrice</b> (commande des mouvements volontaires), aires sensitives, aires du langage, etc. Chaque hémisphère commande la moitié <b>opposée</b> du corps (les voies motrices se croisent).</p>
+<p>Dans la moelle épinière, la <b>substance grise</b> (corps cellulaires des neurones) est au centre, en forme de papillon ; la <b>substance blanche</b> (fibres nerveuses myélinisées) est autour. Dans l'encéphale, c'est l'inverse : substance grise en surface.</p>
+
+<h3>2. Le neurone</h3>
+<figure class="fig">
+<svg viewBox="0 0 600 220" role="img" aria-label="Schéma d'un neurone">
+<g class="lnsv" stroke-width="3"><path d="M90 110 L40 70 M90 110 L36 118 M90 110 L50 160 M70 94 L52 60 M64 140 L34 150"/></g>
+<path class="boxsv" d="M80 110 c0 -26 18 -40 40 -40 c26 0 36 20 36 40 c0 22 -14 40 -38 40 c-24 0 -38 -16 -38 -40z"/>
+<circle class="fsv" cx="118" cy="110" r="12" opacity=".7"/>
+<path class="ln" stroke-width="3" d="M156 110 H500"/>
+<g class="boxacc"><rect x="190" y="98" width="60" height="24" rx="12"/><rect x="262" y="98" width="60" height="24" rx="12"/><rect x="334" y="98" width="60" height="24" rx="12"/><rect x="406" y="98" width="60" height="24" rx="12"/></g>
+<g class="lnsv" stroke-width="3"><path d="M500 110 L540 80 M500 110 L548 110 M500 110 L540 140"/></g>
+<g class="fsv"><circle cx="542" cy="78" r="6"/><circle cx="551" cy="110" r="6"/><circle cx="542" cy="142" r="6"/></g>
+<path class="lnacc" stroke-width="2" d="M200 170 H440"/><path class="facc" d="M440 164 L452 170 L440 176z"/>
+<g class="lnm"><path d="M52 60 V40"/><path d="M118 98 V40"/><path d="M220 98 V60"/><path d="M256 110 V170"/><path d="M542 72 V40"/></g>
+<g class="ink" font-weight="700" text-anchor="middle"><text x="52" y="34">Dendrites</text><text x="130" y="28">Corps cellulaire</text><text x="236" y="54">Gaine de myéline</text><text x="542" y="34">Terminaisons</text></g>
+<g class="mut" text-anchor="middle"><text x="130" y="44">(noyau)</text><text x="542" y="50">synaptiques</text><text x="320" y="194">Axone : sens de propagation du message</text><text x="268" y="160" text-anchor="start">nœud de Ranvier</text></g>
+</svg>
+<figcaption>Le message nerveux va des dendrites vers le corps cellulaire, puis le long de l'axone jusqu'aux terminaisons.</figcaption>
+</figure>
+<p>Le <b>neurone</b> est la cellule nerveuse : il reçoit, conduit et transmet le message nerveux. La <b>gaine de myéline</b>, isolante, est interrompue par les <b>nœuds de Ranvier</b> ; elle accélère la conduction.</p>
+
+<h3>3. Le nerf</h3>
+<p>Un <b>nerf</b> est un ensemble de <b>fibres nerveuses</b> (axones, myélinisés ou non), regroupées en <b>faisceaux</b> entourés de tissu conjonctif et parcourus de vaisseaux sanguins. Les corps cellulaires ne sont pas dans le nerf : ils sont dans le SNC ou dans les ganglions.</p>
+<ul>
+<li>Fibres <b>sensitives</b> (afférentes) : de la périphérie vers le SNC (toucher, douleur…).</li>
+<li>Fibres <b>motrices</b> (efférentes) : du SNC vers les muscles. Un nerf rachidien est <b>mixte</b> : il contient les deux.</li>
+</ul>
+
+<h3>4. Scanner et IRM</h3>
+<div class="tbl"><table>
+<tr><th></th><th>Tomodensitométrie (TDM, scanner)</th><th>IRM (imagerie par résonance magnétique)</th></tr>
+<tr><td>Principe</td><td>Un tube à <b>rayons X</b> tourne autour du patient ; un ordinateur reconstruit des <b>coupes</b> (axiales) à partir des mesures d'absorption.</td><td>Un <b>champ magnétique</b> intense et des ondes radio font « résonner » les noyaux d'<b>hydrogène</b> (eau des tissus) ; le signal émis est transformé en images.</td></tr>
+<tr><td>Intérêts</td><td>Coupes sans superposition des organes, meilleure distinction des tissus mous qu'en radiographie ; rapide : idéal en urgence (traumatisme crânien, AVC hémorragique).</td><td>Excellente visualisation des tissus mous et du système nerveux (cerveau, moelle, disques) ; <b>pas de rayonnement ionisant</b>. Examen de choix en neurologie : sclérose en plaques, tumeurs, AVC, atteintes de la moelle.</td></tr>
+<tr><td>Limites</td><td>Irradiant (plus qu'une radiographie) ; produit de contraste iodé parfois (allergie, rein).</td><td>Long, bruyant, coûteux. Contre-indiqué en cas de <b>pacemaker</b> ou d'objet métallique (clip, éclat) ; claustrophobie.</td></tr>
+</table></div>
+<p>Par rapport à la radiographie, le scanner donne des images en <b>coupes</b> (sans superposition) et distingue mieux les tissus mous.</p>
+
+<h3>5. Section de la moelle épinière</h3>
+<p>Une fracture de la colonne vertébrale peut <b>sectionner la moelle épinière</b>. Les messages nerveux ne passent plus entre l'encéphale et la partie du corps située <b>sous la lésion</b> : <b>paralysie</b> (perte de la motricité) et perte de la sensibilité, souvent troubles urinaires et digestifs. Les neurones du SNC ne se régénèrent pas : les séquelles sont en général définitives.</p>
+<ul>
+<li>Lésion au niveau <b>dorsal ou lombaire</b> : paralysie des membres inférieurs, <b>paraplégie</b>.</li>
+<li>Lésion au niveau <b>cervical</b> : paralysie des quatre membres, <b>tétraplégie</b> (avec atteinte respiratoire si la lésion est haute).</li>
+<li>À distinguer de l'<b>hémiplégie</b> : paralysie d'une moitié du corps, due en général à une lésion cérébrale (AVC) du côté opposé.</li>
+</ul>
+<h3>6. L'accident vasculaire cérébral (AVC)</h3>
+<p>Un AVC est l'arrêt brutal de la circulation sanguine dans une partie de l'encéphale : les neurones privés de dioxygène et de glucose meurent en quelques minutes.</p>
+<ul>
+<li><b>AVC ischémique</b> (environ 80 %) : une artère cérébrale est bouchée par un caillot (thrombose ou embolie).</li>
+<li><b>AVC hémorragique</b> : une artère se rompt (hypertension, anévrisme) et saigne dans le cerveau.</li>
+</ul>
+<p>Les <b>conséquences dépendent de la zone atteinte</b>, et l'atteinte est du côté <b>opposé</b> à la lésion pour la motricité et la sensibilité :</p>
+<div class="tbl"><table>
+<tr><th>Zone atteinte</th><th>Conséquence</th></tr>
+<tr><td>Aire motrice</td><td><b>Hémiplégie</b> (paralysie d'une moitié du corps, du côté opposé)</td></tr>
+<tr><td>Aire sensitive</td><td>Perte de sensibilité ou <b>paresthésies</b> (fourmillements) du côté opposé</td></tr>
+<tr><td>Aires du langage (le plus souvent hémisphère gauche)</td><td><b>Aphasie</b> : trouble du langage</td></tr>
+<tr><td>Hippocampe, zones de la mémoire</td><td><b>Amnésie</b></td></tr>
+<tr><td>Aire visuelle (lobe occipital)</td><td>Perte d'une partie du champ visuel</td></tr>
+</table></div>
+<p><b>Signes d'alerte</b> (« VITE ») : <b>V</b>isage paralysé, <b>I</b>nertie d'un membre, <b>T</b>rouble de la parole, <b>E</b>n urgence : appeler le 15. Le <b>scanner</b> ou l'IRM, faits en urgence, distinguent ischémie et hémorragie : c'est indispensable avant le traitement.</p>
+<p><b>Traitements</b> : pour l'AVC ischémique, dissoudre le caillot (<b>thrombolyse</b>, dans les 4 h 30) ou le retirer (<b>thrombectomie</b>) ; jamais de thrombolyse en cas d'hémorragie. Puis rééducation (kinésithérapie, orthophonie) et prévention des récidives (contrôle de la tension, antiagrégants plaquettaires, arrêt du tabac). Facteurs de risque : hypertension, tabac, diabète, cholestérol, fibrillation auriculaire.</p>
+<p class="vocab">Racines : cérébr(o) cerveau, cervic(o) cou, médull(o) moelle, myél(o) moelle (épinière ou osseuse), névr(o)/neur(o) nerf, rachi(d) colonne vertébrale, thorac(o) thorax. Paresthésie : sensation anormale (fourmillements, picotements) ; aphasie : trouble du langage ; amnésie : perte de mémoire. Hernie discale : saillie d'un disque intervertébral qui peut comprimer une racine nerveuse (sciatique).</p>
+
+</template><template id="cours-neu">
+<h3>1. Le message nerveux le long d'un axone</h3>
+<p>On enregistre la différence de potentiel entre l'intérieur et l'extérieur de l'axone avec deux électrodes reliées à un oscilloscope.</p>
+<ul>
+<li>Au repos, l'intérieur est <b>négatif</b> par rapport à l'extérieur : c'est le <b>potentiel de repos</b>, environ <b>−70 mV</b>.</li>
+<li>Une stimulation suffisante (au moins égale au <b>seuil</b>) déclenche un <b>potentiel d'action</b> (PA) : brève inversion de polarité (jusqu'à +30 mV environ), en 1 à 2 ms, puis retour au repos.</li>
+</ul>
+<figure class="fig">
+<svg viewBox="0 0 600 240" role="img" aria-label="Potentiel d'action enregistré sur un axone">
+<path class="lnm" d="M70 20 V210 H560"/>
+<g class="mut" text-anchor="end"><text x="64" y="44">+30</text><text x="64" y="104">0</text><text x="64" y="174">−70</text></g>
+<text class="mut" x="70" y="14">mV</text><text class="mut" x="556" y="230" text-anchor="end">temps (ms)</text>
+<path class="lnm dash" d="M70 100 H560"/>
+<path class="lnacc" stroke-width="3" d="M70 170 H200 L206 160 C214 130 218 60 226 40 C234 60 240 150 250 182 C258 196 270 178 290 170 H560"/>
+<path class="lnbad" stroke-width="2" d="M200 212 V196"/><path class="fbad" d="M195 196 L200 186 L205 196z"/>
+<g class="lnm"><path d="M120 170 V140"/><path d="M226 40 H300"/><path d="M214 80 L150 80"/><path d="M236 80 L320 80"/><path d="M260 186 L330 200"/></g>
+<g class="ink"><text x="120" y="134" text-anchor="middle">potentiel de repos</text><text x="306" y="44">potentiel d'action</text><text x="146" y="84" text-anchor="end">dépolarisation</text><text x="326" y="84">repolarisation</text><text x="336" y="204">hyperpolarisation</text><text class="tbad" x="200" y="230" text-anchor="middle">stimulation</text></g>
+</svg>
+<figcaption>Un potentiel d'action enregistré en un point de l'axone.</figcaption>
+</figure>
+<div class="key"><b>Propriétés du message nerveux sur un axone</b><br>Loi du <b>tout ou rien</b> : sous le seuil, pas de PA ; au-dessus, le PA a toujours la <b>même amplitude</b>.<br>L'intensité de la stimulation est codée par la <b>fréquence</b> des PA (codage en fréquence), pas par leur amplitude.<br>Le PA se <b>propage</b> le long de l'axone sans s'affaiblir, plus vite sur une fibre myélinisée (conduction de nœud en nœud) et de gros diamètre.</div>
+
+<h3>2. Le message nerveux dans un nerf</h3>
+<p>Un nerf contient des fibres de <b>seuils différents</b>. Quand on augmente l'intensité de stimulation, on <b>recrute</b> de plus en plus de fibres : l'amplitude de la réponse globale du nerf (potentiel global) <b>augmente progressivement</b>, jusqu'à un maximum quand toutes les fibres sont recrutées.</p>
+<p>Le nerf ne suit donc pas la loi du tout ou rien, contrairement à un axone isolé : sa réponse est <b>graduable</b>.</p>
+
+<h3>3. Du muscle à la myofibrille</h3>
+<p>Organisation hiérarchisée : <b>muscle</b> (entouré d'un fascia, attaché aux os par des tendons) → <b>faisceaux</b> → <b>fibres musculaires</b> (cellules très longues, à plusieurs noyaux) → <b>myofibrilles</b> → <b>sarcomères</b> → myofilaments d'<b>actine</b> (fins) et de <b>myosine</b> (épais).</p>
+<figure class="fig">
+<svg viewBox="0 0 600 250" role="img" aria-label="Sarcomère au repos et contracté">
+<g class="mut"><text x="20" y="64">Repos</text><text x="20" y="184">Contracté</text></g>
+<g class="lnbad" stroke-width="4"><path d="M110 20 V110"/><path d="M510 20 V110"/><path d="M160 140 V230"/><path d="M460 140 V230"/></g>
+<g class="lnacc" stroke-width="3"><path d="M110 40 H270"/><path d="M110 65 H270"/><path d="M110 90 H270"/><path d="M510 40 H350"/><path d="M510 65 H350"/><path d="M510 90 H350"/>
+<path d="M160 160 H306"/><path d="M160 185 H306"/><path d="M160 210 H306"/><path d="M460 160 H314"/><path d="M460 185 H314"/><path d="M460 210 H314"/></g>
+<g class="ln2" stroke-width="8"><path d="M200 52 H420"/><path d="M200 78 H420"/><path d="M200 172 H420"/><path d="M200 198 H420"/></g>
+<g class="lnm"><path d="M510 20 L540 14"/><path d="M420 52 L540 40"/><path d="M350 90 L540 90"/></g>
+<g class="ink"><text x="546" y="18" class="tbad" font-weight="700">Strie Z</text><text x="546" y="44" class="acc2" font-weight="700">Myosine</text><text x="546" y="94" class="acc" font-weight="700">Actine</text></g>
+<path class="lnm" d="M110 122 H510"/><text class="mut" x="310" y="134" text-anchor="middle">un sarcomère</text>
+</svg>
+<figcaption>Lors de la contraction, les filaments d'actine glissent entre ceux de myosine : le sarcomère raccourcit, la longueur des filaments ne change pas.</figcaption>
+</figure>
+<p><b>Mécanisme simplifié</b> : les têtes de myosine se fixent sur l'actine, pivotent et tirent les filaments d'actine vers le centre du sarcomère, puis se détachent et recommencent. Cela nécessite des ions <b>calcium</b> (Ca<sup>2+</sup>, libérés dans la fibre après la stimulation) et de l'énergie sous forme d'<b>ATP</b>.</p>
+
+<h3>4. La jonction neuromusculaire</h3>
+<p>La <b>synapse neuromusculaire</b> (plaque motrice) relie la terminaison d'un motoneurone à une fibre musculaire. Chronologie :</p>
+<ol>
+<li>Un potentiel d'action arrive à la terminaison de l'axone (élément présynaptique).</li>
+<li>Des vésicules libèrent par exocytose un <b>neurotransmetteur</b>, l'<b>acétylcholine</b>, dans la fente synaptique.</li>
+<li>L'acétylcholine se fixe sur des <b>récepteurs</b> spécifiques de la membrane de la fibre musculaire (élément postsynaptique).</li>
+<li>Cela déclenche un potentiel d'action musculaire, qui se propage et provoque la libération de calcium dans la fibre : c'est le <b>couplage excitation-contraction</b>, la fibre se contracte.</li>
+<li>L'acétylcholine est rapidement dégradée par une enzyme, l'<b>acétylcholinestérase</b> : le message s'arrête.</li>
+</ol>
+<p>La transmission est <b>chimique</b> et à sens unique : elle introduit un petit <b>délai synaptique</b>.</p>
+
+<p class="vocab">Racines : my(o) muscle, neur(o)/névr(o) nerf, myél(o) moelle, tendin(o) tendon. Myalgie : douleur musculaire ; myopathie : maladie du muscle.</p>
+
+</template><template id="cours-org">
+<h3>1. Les cavités du corps et leurs organes</h3>
+<p>Les organes sont logés dans des <b>cavités</b> protégées par le squelette et séparées par des cloisons. Le <b>diaphragme</b>, muscle respiratoire, sépare la cavité thoracique de la cavité abdominale.</p>
+<figure class="fig">
+<svg viewBox="0 0 600 330" role="img" aria-label="Les cavités du corps en coupe sagittale">
+<circle class="box" cx="200" cy="52" r="40"/>
+<rect class="box" x="186" y="88" width="28" height="22"/>
+<rect class="box" x="130" y="106" width="140" height="210" rx="26"/>
+<ellipse class="boxacc" cx="196" cy="52" rx="30" ry="26"/>
+<rect class="boxacc" x="146" y="96" width="14" height="210" rx="7"/>
+<path class="boxsv" d="M172 124 h76 c8 0 12 6 12 12 v62 h-88z"/>
+<path class="lnbad" stroke-width="3" d="M172 198 q44 -16 88 0"/>
+<rect class="boxstu" x="172" y="204" width="88" height="56"/>
+<rect class="faccs" x="172" y="264" width="88" height="40" stroke="var(--accent)" stroke-width="1.5"/>
+<g class="lnm"><path d="M226 42 H330"/><path d="M153 150 H100"/><path d="M230 160 H330"/><path d="M250 194 H330"/><path d="M230 232 H330"/><path d="M230 284 H330"/></g>
+<g class="ink" font-weight="700"><text x="336" y="40">Cavité crânienne</text><text x="94" y="148" text-anchor="end">Cavité</text><text x="94" y="164" text-anchor="end">rachidienne</text><text x="336" y="158">Cavité thoracique</text><text x="336" y="230">Cavité abdominale</text><text x="336" y="282">Cavité pelvienne</text></g>
+<g class="mut"><text x="336" y="56">encéphale</text><text x="94" y="180" text-anchor="end">moelle épinière</text><text x="336" y="174">cœur, poumons</text><text x="336" y="198" class="tbad">diaphragme</text><text x="336" y="246">estomac, foie, intestins…</text><text x="336" y="298">vessie, rectum, utérus…</text></g>
+<g class="mut" font-size="11"><text x="150" y="326" text-anchor="middle">dos</text><text x="250" y="326" text-anchor="middle">ventre</text></g>
+</svg>
+<figcaption>Coupe sagittale schématique : cavités dorsales (crânienne, rachidienne) et ventrales (thoracique, abdominale, pelvienne).</figcaption>
+</figure>
+<p>Les organes qui concourent à une même grande fonction forment un <b>appareil</b> (ou un <b>système</b>) : appareil digestif, respiratoire, cardiovasculaire, urinaire, reproducteur, locomoteur ; systèmes nerveux, endocrinien, immunitaire.</p>
+
+<h3>2. S'orienter dans le corps</h3>
+<p>On décrit toujours le corps en <b>position anatomique</b> : debout, face à l'observateur, bras le long du corps, paumes vers l'avant. La gauche du patient est donc à droite de l'observateur.</p>
+<div class="tbl"><table>
+<tr><th>Termes</th><th>Sens</th></tr>
+<tr><td>Supérieur (crânial) / inférieur (caudal)</td><td>Vers la tête / vers les pieds</td></tr>
+<tr><td>Antérieur (ventral) / postérieur (dorsal)</td><td>Vers l'avant / vers l'arrière</td></tr>
+<tr><td>Médial / latéral</td><td>Vers le plan médian du corps / vers l'extérieur</td></tr>
+<tr><td>Proximal / distal</td><td>Proche / éloigné de la racine d'un membre</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>Plan de coupe</th><th>Il sépare</th></tr>
+<tr><td><b>Sagittal</b></td><td>La droite et la gauche (plan vertical, d'avant en arrière). Le plan sagittal médian coupe le corps en deux moitiés symétriques.</td></tr>
+<tr><td><b>Frontal</b> (coronal)</td><td>L'avant et l'arrière (plan vertical, parallèle au front)</td></tr>
+<tr><td><b>Transversal</b> (axial, horizontal)</td><td>Le haut et le bas. C'est le plan des coupes de scanner.</td></tr>
+</table></div>
+
+<h3>3. Un fonctionnement intégré</h3>
+<p>L'organisme <b>échange</b> en permanence avec son environnement : il prélève du dioxygène (appareil respiratoire), des nutriments (appareil digestif), et rejette du dioxyde de carbone, des déchets (urine par l'appareil urinaire) et de la chaleur.</p>
+<ul>
+<li>Une <b>circulation de matière</b> relie les appareils : le sang (appareil cardiovasculaire) apporte O<sub>2</sub> et nutriments à toutes les cellules et emporte leurs déchets.</li>
+<li>Une <b>circulation d'information</b> coordonne les organes : messages nerveux (système nerveux, rapides) et hormones (système endocrinien, transportées par le sang).</li>
+</ul>
+
+<h3>4. De l'organe à la molécule</h3>
+<p>L'être humain a une organisation <b>hiérarchisée</b> : organisme → appareil → organe → tissu → cellule → organites → molécules. À chaque niveau, la <b>structure</b> est adaptée à la <b>fonction</b>.</p>
+<div class="key"><b>Tissu</b> : ensemble de cellules semblables, de même origine, qui assurent une même fonction (tissu épithélial, conjonctif, musculaire, nerveux). Un organe associe plusieurs tissus.</div>
+<div class="tbl"><table>
+<tr><th></th><th>Tissu épithélial</th><th>Tissu conjonctif</th></tr>
+<tr><td>Organisation</td><td>Cellules <b>jointives</b>, serrées les unes contre les autres, peu ou pas de matrice entre elles ; reposent sur une lame basale ; <b>pas de vaisseaux</b></td><td>Cellules <b>dispersées</b> dans une abondante <b>matrice extracellulaire</b> (fibres de collagène, substance fondamentale) ; souvent <b>vascularisé</b></td></tr>
+<tr><td>Rôles</td><td><b>Revêtement</b> (peau, paroi des organes creux), protection, échanges ; <b>sécrétion</b> (épithéliums glandulaires)</td><td><b>Soutien</b>, liaison entre les tissus, nutrition, réserve (tissu adipeux), défense</td></tr>
+<tr><td>Exemples</td><td>Épiderme, muqueuse intestinale, alvéoles pulmonaires</td><td>Derme, tendons, cartilage, os, tissu adipeux, sang</td></tr>
+</table></div>
+<p>On observe les tissus et les cellules au <b>microscope optique</b> (grossissement jusqu'à ×1000 environ) et les ultrastructures au <b>microscope électronique</b> (grossissement bien plus fort).</p>
+<figure class="fig">
+<svg viewBox="0 0 600 270" role="img" aria-label="Ultrastructure d'une cellule animale">
+<ellipse class="box" cx="250" cy="135" rx="200" ry="115"/>
+<circle class="boxsv" cx="235" cy="135" r="48"/><circle class="fsv" cx="245" cy="128" r="12" opacity=".6"/>
+<path class="lnacc" stroke-width="3" d="M300 95 q30 10 20 30 q-10 20 20 30 M308 82 q40 14 28 40 q-10 22 26 34"/>
+<g class="faccs" stroke="var(--accent)" stroke-width="1.5"><ellipse cx="110" cy="105" rx="30" ry="14"/><ellipse cx="150" cy="200" rx="28" ry="13"/></g>
+<g class="lnacc" stroke-width="1.5"><path d="M86 105 q8 -8 12 0 q4 8 10 0 q6 -8 10 0 q4 8 12 0"/><path d="M128 200 q8 -8 12 0 q4 8 10 0 q6 -8 12 0"/></g>
+<g class="ln2" stroke-width="3"><path d="M370 165 q22 -10 44 0"/><path d="M366 178 q26 -12 52 0"/><path d="M372 191 q20 -8 40 0"/></g>
+<g class="fstu"><circle cx="330" cy="70" r="3"/><circle cx="160" cy="70" r="3"/><circle cx="380" cy="120" r="3"/><circle cx="300" cy="210" r="3"/><circle cx="200" cy="215" r="3"/></g>
+<g class="lnm"><path d="M440 60 L410 80"/><path d="M490 100 H340"/><path d="M490 140 H272"/><path d="M490 180 H418"/><path d="M490 220 H302"/><path d="M70 28 L100 92"/></g>
+<g class="ink" font-weight="700"><text x="444" y="56">Membrane plasmique</text><text x="496" y="104">Réticulum</text><text x="496" y="144">Noyau</text><text x="496" y="184">Appareil de Golgi</text><text x="496" y="224">Ribosomes</text><text x="40" y="22">Mitochondrie</text></g>
+<g class="mut"><text x="496" y="120">endoplasmique</text><text x="496" y="160">(ADN, nucléole)</text></g>
+</svg>
+<figcaption>Cellule animale vue au microscope électronique (schéma simplifié).</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>Ultrastructure</th><th>Rôle</th></tr>
+<tr><td><b>Membrane plasmique</b></td><td>Limite la cellule, contrôle les échanges (bicouche de phospholipides et protéines)</td></tr>
+<tr><td><b>Noyau</b></td><td>Contient l'ADN (information génétique) ; le nucléole fabrique les ribosomes</td></tr>
+<tr><td><b>Ribosomes</b> et <b>réticulum endoplasmique</b> granuleux</td><td>Synthèse des protéines</td></tr>
+<tr><td><b>Appareil de Golgi</b></td><td>Modifie, trie et exporte les protéines (sécrétion)</td></tr>
+<tr><td><b>Mitochondries</b></td><td>Respiration cellulaire : produisent l'énergie (ATP)</td></tr>
+<tr><td><b>Lysosomes</b></td><td>Digestion intracellulaire (enzymes)</td></tr>
+</table></div>
+<p>Ces structures sont construites à partir de <b>molécules</b> : phospholipides (membranes), protéines (enzymes, récepteurs, cytosquelette), acides nucléiques (ADN, ARN), glucides. Une cellule contient aussi environ 70 % d'eau.</p>
+<h3>5. Explorer l'organisme</h3>
+<p>Chaque niveau d'organisation a ses techniques d'exploration : l'<b>imagerie médicale</b> pour les organes (radiographie, scanner, IRM, échographie), la <b>microscopie</b> pour les tissus et les cellules (biopsie puis examen histologique), les <b>analyses biochimiques</b> pour les molécules (dosages dans le sang ou l'urine).</p>
+
+<p class="vocab">Racines : cyt(o) cellule, hist(o) tissu, cardi(o) cœur, caryo noyau, cérébr(o) cerveau, cervic(o) cou, col(o) côlon, cyst(o) vessie, cyto cellule, entér(o) intestin, gastr(o) estomac, hépat(o) foie, histo tissu, néphr(o) rein, nucléo noyau, orchid(o) testicule, ovari(o) ovaire, pneum(o) poumon, prostat(o) prostate, rect(o) rectum, splén(o) rate, uretèr(o) uretère, urètr(o) urètre, utér(o) utérus, vagin(o) vagin.</p>
+
 </template><template id="cours-pat">
 <h3>1. Les catégories d'agents pathogènes</h3>
 <p>Un <b>agent pathogène</b> est un micro-organisme (ou agent infectieux) capable de provoquer une maladie chez l'organisme qu'il infecte, son <b>hôte</b>. On en distingue quatre grandes catégories.</p>
@@ -744,6 +1354,122 @@ textarea{width:100%;min-height:90px;resize:vertical;font-family:var(--font-mono)
 <li><b>Mycose</b> : infection due à un champignon. <b>Asthénie</b> : fatigue intense.</li>
 </ul>
 
+</template><template id="cours-res">
+<h3>1. Organisation de l'appareil respiratoire</h3>
+<p>L'air suit les <b>voies aériennes</b> : fosses nasales → pharynx → larynx → <b>trachée</b> → deux <b>bronches</b> principales → bronches de plus en plus fines → <b>bronchioles</b> → <b>alvéoles pulmonaires</b>, où ont lieu les échanges gazeux. Les deux <b>poumons</b>, dans la cavité thoracique, entourent le cœur ; chacun est enveloppé par la <b>plèvre</b>. Le <b>diaphragme</b> et les muscles intercostaux assurent la ventilation.</p>
+<p>Les poumons sont étroitement liés à l'appareil cardiovasculaire : l'<b>artère pulmonaire</b> y amène le sang pauvre en O<sub>2</sub> du ventricule droit ; les <b>veines pulmonaires</b> ramènent le sang oxygéné à l'oreillette gauche.</p>
+<div class="tbl"><table>
+<tr><th>Voie aérienne</th><th>Paroi</th><th>Rôle</th></tr>
+<tr><td><b>Trachée et bronches</b></td><td>Épithélium <b>cilié</b> avec cellules à <b>mucus</b> ; anneaux de <b>cartilage</b></td><td>Le cartilage maintient le conduit ouvert ; le mucus piège les poussières et microbes, les cils les remontent vers le pharynx (<b>escalator mucociliaire</b>)</td></tr>
+<tr><td><b>Bronchioles</b></td><td>Pas de cartilage ; <b>muscle lisse</b> abondant</td><td>Le muscle règle le diamètre (bronchoconstriction, bronchodilatation)</td></tr>
+<tr><td><b>Alvéoles</b></td><td>Paroi très fine, entourée d'un réseau de <b>capillaires</b></td><td>Échanges gazeux</td></tr>
+</table></div>
+
+<h3>2. La barrière alvéolo-capillaire</h3>
+<p>Entre l'air de l'alvéole et le sang, il n'y a que l'épithélium alvéolaire, une lame basale et l'endothélium du capillaire : moins de <b>1 µm</b> d'épaisseur. Avec une <b>surface</b> d'échange immense (environ 100 à 150 m² pour 300 millions d'alvéoles) et une riche vascularisation, cette structure favorise la diffusion des gaz.</p>
+
+<h3>3. Les échanges gazeux</h3>
+<p>Les gaz <b>diffusent</b> toujours du milieu où leur pression partielle (concentration) est la plus <b>élevée</b> vers celui où elle est la plus <b>faible</b>.</p>
+<figure class="fig">
+<svg viewBox="0 0 600 200" role="img" aria-label="Sens des échanges gazeux aux poumons et aux tissus">
+<rect class="boxsv" x="20" y="60" width="140" height="80" rx="12"/><text class="ink" x="90" y="96" text-anchor="middle" font-weight="700">Air alvéolaire</text><text class="mut" x="90" y="116" text-anchor="middle">riche en O₂</text>
+<rect class="boxbad" x="230" y="60" width="140" height="80" rx="12"/><text class="ink" x="300" y="96" text-anchor="middle" font-weight="700">Sang</text><text class="mut" x="300" y="116" text-anchor="middle">transport</text>
+<rect class="boxstu" x="440" y="60" width="140" height="80" rx="12"/><text class="ink" x="510" y="96" text-anchor="middle" font-weight="700">Cellules</text><text class="mut" x="510" y="116" text-anchor="middle">consomment O₂</text>
+<g class="lnacc" stroke-width="3"><path d="M160 84 H222"/><path d="M370 84 H432"/></g><g class="facc"><path d="M222 78 l10 6 l-10 6z"/><path d="M432 78 l10 6 l-10 6z"/></g>
+<g class="ln2" stroke-width="3"><path d="M230 120 H168"/><path d="M440 120 H378"/></g><g class="fstu"><path d="M168 114 l-10 6 l10 6z"/><path d="M378 114 l-10 6 l10 6z"/></g>
+<g class="acc" font-weight="700" text-anchor="middle"><text x="196" y="74">O₂</text><text x="406" y="74">O₂</text></g>
+<g class="acc2" font-weight="700" text-anchor="middle"><text x="196" y="140">CO₂</text><text x="406" y="140">CO₂</text></g>
+<g class="mut" text-anchor="middle"><text x="196" y="176">aux poumons</text><text x="406" y="176">aux tissus</text></g>
+</svg>
+<figcaption>Aux poumons, l'O₂ passe de l'air au sang et le CO₂ du sang à l'air ; aux tissus, c'est l'inverse.</figcaption>
+</figure>
+
+<h3>4. Le transport des gaz par le sang</h3>
+<p><b>Dioxygène</b> : très peu (environ 2 %) est dissous dans le plasma ; l'essentiel (98 %) est fixé sur l'<b>hémoglobine</b> des hématies (oxyhémoglobine). L'hémoglobine est une protéine de <b>4 chaînes</b> (globines), chacune portant un <b>hème</b> avec un atome de <b>fer</b> : chaque fer fixe une molécule d'O<sub>2</sub>, soit 4 O<sub>2</sub> par hémoglobine.</p>
+<p>La <b>courbe de saturation</b> de l'hémoglobine montre qu'aux poumons (pression d'O<sub>2</sub> élevée) elle est presque saturée (environ 97 %), et qu'aux tissus (pression faible) elle libère une partie de son O<sub>2</sub>. Son affinité pour l'O<sub>2</sub> <b>diminue</b> quand le <b>CO<sub>2</sub></b> augmente, quand le <b>pH baisse</b> (acidité) et quand la <b>température</b> s'élève : c'est exactement ce qui se passe dans un muscle en activité, qui reçoit ainsi <b>plus d'O<sub>2</sub></b>.</p>
+<p><b>Dioxyde de carbone</b> : surtout sous forme d'<b>ions hydrogénocarbonate</b> (HCO<sub>3</sub><sup>−</sup>) dans le plasma (environ 70 %), une partie fixée sur l'hémoglobine (carbaminohémoglobine, environ 20 %), le reste dissous. Contrairement à l'O<sub>2</sub>, le CO<sub>2</sub> est donc surtout transporté par le plasma.</p>
+
+<h3>5. La respiration cellulaire</h3>
+<div class="key">Dans les <b>mitochondries</b> : glucose + dioxygène → dioxyde de carbone + eau + <b>énergie (ATP)</b>.<br>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub> → 6 CO<sub>2</sub> + 6 H<sub>2</sub>O + énergie</div>
+<p>C'est pour elle que l'organisme prélève l'O<sub>2</sub> et rejette le CO<sub>2</sub> : la respiration pulmonaire alimente la respiration cellulaire.</p>
+
+<h3>6. Explorer l'appareil respiratoire</h3>
+<p>La <b>spirométrie</b> mesure les volumes d'air mobilisés : le patient souffle dans un spiromètre qui trace un <b>spirogramme</b>.</p>
+<div class="tbl"><table>
+<tr><th>Volume ou capacité</th><th>Définition</th><th>Valeur (adulte)</th></tr>
+<tr><td><b>Volume courant</b> (VC)</td><td>Air inspiré ou expiré à chaque respiration au repos</td><td>0,5 L</td></tr>
+<tr><td>Volume de réserve inspiratoire (VRI)</td><td>Air inspiré en plus lors d'une inspiration forcée</td><td>2,5 à 3 L</td></tr>
+<tr><td>Volume de réserve expiratoire (VRE)</td><td>Air expiré en plus lors d'une expiration forcée</td><td>1 à 1,5 L</td></tr>
+<tr><td>Volume résiduel (VR)</td><td>Air qui reste toujours dans les poumons (non mesurable au spiromètre)</td><td>1,2 L</td></tr>
+<tr><td><b>Capacité vitale</b> (CV)</td><td>CV = VRI + VC + VRE</td><td>4 à 5 L</td></tr>
+<tr><td><b>VEMS</b></td><td>Volume expiré maximal en 1 seconde (expiration forcée)</td><td>environ 80 % de la CV</td></tr>
+</table></div>
+<p>Le VEMS diminue quand les bronches sont rétrécies (asthme, BPCO). La <b>radiographie</b> et le <b>scanner</b> du thorax montrent les poumons (infection, tumeur) ; la <b>fibroscopie bronchique</b> permet de voir les bronches et de faire des biopsies.</p>
+
+<h3>7. L'asthme</h3>
+<ul>
+<li><b>Signes</b> : crises de <b>gêne respiratoire</b> (dyspnée), surtout à l'expiration, avec <b>sifflements</b>, toux, oppression thoracique, souvent la nuit ; entre les crises, la respiration peut être normale.</li>
+<li><b>Mécanismes</b> : <b>inflammation chronique</b> des bronches ; lors d'une crise, <b>bronchoconstriction</b> (contraction du muscle lisse des bronchioles), œdème de la muqueuse et excès de <b>mucus</b> : le calibre des bronches diminue, l'air passe mal.</li>
+<li><b>Facteurs de risque et déclenchants</b> : terrain allergique (acariens, pollens, poils d'animaux), tabac (actif et passif), pollution, infections respiratoires, effort, froid, hérédité.</li>
+<li><b>Traitements</b> : en crise, <b>bronchodilatateurs</b> inhalés à action rapide (relâchent le muscle lisse) ; en fond, <b>corticoïdes</b> inhalés (anti-inflammatoires). <b>Prévention</b> : éviter les allergènes et le tabac, plan d'action en cas de crise.</li>
+</ul>
+
+<h3>8. Le tabagisme</h3>
+<div class="tbl"><table>
+<tr><th>Constituant de la fumée</th><th>Effets</th></tr>
+<tr><td><b>Nicotine</b></td><td>Responsable de la <b>dépendance</b> ; accélère le cœur, resserre les vaisseaux (vasoconstriction)</td></tr>
+<tr><td><b>Monoxyde de carbone</b> (CO)</td><td>Se fixe sur l'hémoglobine à la place de l'O<sub>2</sub> (bien plus fortement) : moins d'O<sub>2</sub> transporté, essoufflement</td></tr>
+<tr><td><b>Goudrons</b></td><td><b>Cancérigènes</b> : cancers du poumon, de la bouche, de la gorge, de la vessie…</td></tr>
+<tr><td><b>Irritants</b></td><td>Paralysent les cils et irritent la muqueuse : toux, <b>expectorations</b>, bronchite chronique, <b>BPCO</b> (destruction des alvéoles : emphysème)</td></tr>
+</table></div>
+<p>Le tabac favorise aussi l'athérosclérose : infarctus, AVC, artérite.</p>
+<p class="vocab">Racines : bronch(o) bronche, laryng(o) larynx, nas(o)/rhin(o) nez, ox(o) oxygène, -pnée respiration (dyspnée : difficulté à respirer, apnée : arrêt de la respiration), pneum(o)/pulm(o) poumon, spir(o) respiration, traché(o) trachée. Cyanose : coloration bleue de la peau et des lèvres par manque d'O<sub>2</sub> ; expectorations : crachats ; hémoptysie : crachat de sang venant des voies respiratoires.</p>
+
+</template><template id="cours-sang">
+<h3>1. Le sang et ses analyses</h3>
+<p>Le sang (environ 5 L chez l'adulte) est formé d'un liquide, le <b>plasma</b> (environ 55 %), et d'<b>éléments figurés</b> (environ 45 %) : hématies, leucocytes, plaquettes. Après centrifugation d'un tube de sang non coagulé, les hématies se déposent au fond : leur proportion est l'<b>hématocrite</b> (environ 40 à 45 %).</p>
+<div class="tbl"><table>
+<tr><th>Examens</th><th>Ce qu'ils étudient</th></tr>
+<tr><td><b>Hématologiques</b></td><td>Les <b>éléments figurés</b> : numération formule sanguine (NFS, ou hémogramme), frottis sanguin</td></tr>
+<tr><td><b>Biochimiques</b></td><td>Les <b>constituants chimiques du plasma</b> (ou du sérum) : glucose, ions, protéines, lipides, urée, créatinine…</td></tr>
+</table></div>
+
+<h3>2. Les éléments figurés et la NFS</h3>
+<p>Sur un <b>frottis</b> coloré au May-Grünwald-Giemsa, on reconnaît les hématies (sans noyau, rose clair au centre), les <b>granulocytes</b> (noyau à plusieurs lobes ; neutrophiles, éosinophiles, basophiles), les <b>lymphocytes</b> (petits, gros noyau rond), les <b>monocytes</b> (grands, noyau en haricot) et les <b>plaquettes</b> (petits fragments).</p>
+<div class="tbl"><table>
+<tr><th>Élément</th><th>Valeurs usuelles (adulte)</th><th>Rôle</th></tr>
+<tr><td><b>Hématies</b></td><td>4 à 5,5 × 10¹² /L (un peu moins chez la femme)</td><td>Transport de l'O<sub>2</sub> grâce à l'<b>hémoglobine</b> (12 à 17 g/dL)</td></tr>
+<tr><td><b>Leucocytes</b></td><td>4 à 10 × 10⁹ /L</td><td>Défense de l'organisme</td></tr>
+<tr><td><b>Plaquettes</b> (thrombocytes)</td><td>150 à 400 × 10⁹ /L</td><td>Coagulation, arrêt des saignements</td></tr>
+</table></div>
+<p>La NFS est <b>quantitative</b> (nombre de chaque type de cellule) et <b>qualitative</b> (formule leucocytaire : pourcentage de chaque leucocyte ; taille et teneur en hémoglobine des hématies).</p>
+<div class="tbl"><table>
+<tr><th>Anomalie</th><th>Définition</th></tr>
+<tr><td><b>Anémie</b></td><td>Baisse du taux d'hémoglobine (fatigue, pâleur, essoufflement). Une baisse du nombre d'hématies est une érythropénie.</td></tr>
+<tr><td><b>Polyglobulie</b></td><td>Excès d'hématies</td></tr>
+<tr><td><b>Leucocytose</b> / <b>leucopénie</b></td><td>Excès / manque de leucocytes (leucocytose : souvent une infection)</td></tr>
+<tr><td><b>Thrombocytose</b> / <b>thrombopénie</b></td><td>Excès / manque de plaquettes (thrombopénie : risque d'hémorragie)</td></tr>
+</table></div>
+
+<h3>3. Les constituants du plasma</h3>
+<p>Le plasma contient environ <b>90 % d'eau</b>, et des substances dissoutes :</p>
+<div class="tbl"><table>
+<tr><th>Constituant</th><th>Valeur usuelle</th><th>Anomalies</th></tr>
+<tr><td>Glucose (glycémie à jeun)</td><td>0,7 à 1,1 g/L</td><td>Hyperglycémie, hypoglycémie</td></tr>
+<tr><td>Protéines (albumine, anticorps, fibrinogène…)</td><td>60 à 80 g/L</td><td>Hyperprotéinémie, hypoprotéinémie</td></tr>
+<tr><td>Sodium (natrémie)</td><td>135 à 145 mmol/L</td><td>Hypernatrémie, hyponatrémie</td></tr>
+<tr><td>Potassium (kaliémie)</td><td>3,5 à 5 mmol/L</td><td>Hyperkaliémie, hypokaliémie (troubles du rythme cardiaque)</td></tr>
+<tr><td>Calcium (calcémie)</td><td>2,2 à 2,6 mmol/L</td><td>Hypercalcémie, hypocalcémie</td></tr>
+<tr><td>Cholestérol total</td><td>moins de 2 g/L environ</td><td>Hypercholestérolémie (risque cardiovasculaire)</td></tr>
+<tr><td>Urée, créatinine</td><td>déchets éliminés par le rein</td><td>Élevées en cas d'insuffisance rénale</td></tr>
+</table></div>
+<p>Les valeurs varient un peu selon les laboratoires : on compare toujours aux <b>valeurs de référence</b> indiquées sur le compte rendu.</p>
+
+<h3>4. L'homéostasie</h3>
+<div class="key"><b>Milieu intérieur</b> : ensemble des liquides qui baignent les cellules (plasma, lymphe, liquide interstitiel).<br><b>Homéostasie</b> : maintien des paramètres du milieu intérieur (glycémie, température, pH, concentrations en ions…) dans des <b>limites étroites</b> autour d'une valeur de référence, malgré les variations de l'environnement et de l'activité. C'est un <b>équilibre dynamique</b>, assuré par des systèmes de régulation.</div>
+<p>Les analyses de sang sont des <b>témoins</b> de l'homéostasie : une valeur hors des normes signale un dérèglement, donc souvent une maladie.</p>
+<p class="vocab">Racines : calci calcium, érythr(o) rouge, glyc(o) sucre, hémat(o)/hém(o) sang, kali potassium, leuc(o) blanc, lip(o) graisse, natr(o) sodium, protéin(o) protéine, thromb(o) caillot, plaquette, ur(o) urine. Préfixes : hyper- (excès), hypo- (insuffisance), -émie (dans le sang), -cytose (excès de cellules), -pénie (manque).</p>
+
 </template><template id="cours-soi">
 <h3>1. Le soi et le non-soi</h3>
 <p>Le <b>soi</b> est l'ensemble des molécules propres à un individu, issues de l'expression de son génome. Le système immunitaire le <b>tolère</b>.</p>
@@ -847,14 +1573,20 @@ const THEMES = [
   {id:"soi",  g:"bphT", name:"Soi et non-soi, organes et cellules de l'immunité"},
   {id:"grin", g:"bphT", name:"La grippe : barrières et immunité innée"},
   {id:"grac", g:"bphT", name:"La grippe : immunité adaptative et vaccination"},
-  {id:"mil",  g:"bphT", name:"Milieu intérieur et homéostasie"},
+  {id:"sang", g:"bphT", name:"Le sang, témoin de l'homéostasie"},
+  {id:"gly",  g:"bphT", name:"Régulation de la glycémie et diabètes"},
+  {id:"mil",  g:"bphT", name:"Milieu intérieur : le rein et les compartiments liquidiens"},
   {id:"rep",  g:"bphT", name:"Appareil reproducteur et transmission de la vie"},
   {id:"gen",  g:"bphT", name:"Gènes, hérédité et cancer"},
-  {id:"org",  g:"bph1", name:"Organisation du corps humain"},
-  {id:"loc",  g:"bph1", name:"Appareil locomoteur et motricité"},
-  {id:"dig",  g:"bph1", name:"Appareil digestif et nutrition"},
-  {id:"car",  g:"bph1", name:"Appareil cardiovasculaire"},
-  {id:"res",  g:"bph1", name:"Appareil respiratoire"}
+  {id:"org",  g:"bph1", name:"Organisation du corps humain : de l'organe à la molécule"},
+  {id:"loc",  g:"bph1", name:"Squelette, articulations et radiographie"},
+  {id:"nerf", g:"bph1", name:"Système nerveux, imagerie, lésions médullaires et AVC"},
+  {id:"neu",  g:"bph1", name:"Influx nerveux et contraction musculaire"},
+  {id:"ali",  g:"bph1", name:"Aliments, biomolécules et équilibre alimentaire"},
+  {id:"dig",  g:"bph1", name:"Appareil digestif : digestion et absorption"},
+  {id:"car",  g:"bph1", name:"Cœur et circulation sanguine"},
+  {id:"cvp",  g:"bph1", name:"Explorations et pathologies cardiovasculaires"},
+  {id:"res",  g:"bph1", name:"Appareil respiratoire et échanges gazeux"}
 ];
 
 /* ===================== CARTES ===================== */
@@ -999,7 +1731,294 @@ const CARDS = [
 {id:"grac-28",t:"grac",k:"f",q:"À qui la vaccination contre la grippe est-elle particulièrement recommandée en France ?",a:"Aux personnes de <b>65 ans et plus</b>, aux <b>malades chroniques</b> (diabète, maladies cardiaques ou respiratoires…), aux <b>femmes enceintes</b>, aux personnes obèses, à l'entourage des nourrissons et des personnes fragiles, et aux <b>professionnels de santé</b>. La campagne a lieu d'octobre à janvier."},
 {id:"grac-29",t:"grac",k:"q",q:"Les anticorps anti-grippe d'un patient passent de très faibles à élevés entre deux prises de sang à 15 jours d'intervalle. Cela indique :",o:["Une infection récente","Une vaccination ancienne","Une immunité acquise il y a des années","Une erreur d'analyse"],c:0,a:"Une <b>séroconversion</b> ou une forte hausse des anticorps spécifiques entre deux prélèvements signe une infection <b>en cours ou récente</b>."},
 {id:"grac-30",t:"grac",k:"f",q:"Quels examens sanguins révèlent une infection ou une inflammation ?",a:"<ul><li><b>NFS</b> : hyperleucocytose (neutrophiles si bactérienne, lymphocytes si virale)</li><li><b>Marqueurs de l'inflammation</b> : CRP et vitesse de sédimentation augmentées</li><li><b>Sérodiagnostic</b> : anticorps spécifiques de l'agent</li></ul>"},
-{id:"grac-31",t:"grac",k:"f",q:"Qu'est-ce qu'un sérodiagnostic et une séroconversion ?",a:"<b>Sérodiagnostic</b> : recherche et dosage, dans le sérum, des anticorps spécifiques d'un agent pathogène.<br><b>Séroconversion</b> : apparition de ces anticorps chez une personne qui n'en avait pas (séronégative), signe d'une infection récente."}
+{id:"grac-31",t:"grac",k:"f",q:"Qu'est-ce qu'un sérodiagnostic et une séroconversion ?",a:"<b>Sérodiagnostic</b> : recherche et dosage, dans le sérum, des anticorps spécifiques d'un agent pathogène.<br><b>Séroconversion</b> : apparition de ces anticorps chez une personne qui n'en avait pas (séronégative), signe d'une infection récente."},
+/* ========== PREMIÈRE ========== */
+/* --- Organisation du corps humain --- */
+{id:"org-01",t:"org",k:"f",q:"Cite les cinq grandes cavités du corps et un organe de chacune.",a:"<ul><li><b>Crânienne</b> : encéphale</li><li><b>Rachidienne</b> : moelle épinière</li><li><b>Thoracique</b> : cœur, poumons</li><li><b>Abdominale</b> : estomac, foie, intestins, reins</li><li><b>Pelvienne</b> : vessie, rectum, utérus ou prostate</li></ul>"},
+{id:"org-02",t:"org",k:"q",q:"Quel muscle sépare la cavité thoracique de la cavité abdominale ?",o:["Le diaphragme","Le péritoine","Le sternum","Le pancréas"],c:0,a:"Le <b>diaphragme</b>, principal muscle de l'inspiration."},
+{id:"org-03",t:"org",k:"q",q:"La vessie se trouve dans la cavité :",o:["Pelvienne","Thoracique","Abdominale haute","Rachidienne"],c:0,a:"La vessie, le rectum, l'utérus et les ovaires ou la prostate sont dans la cavité <b>pelvienne</b> (le petit bassin)."},
+{id:"org-04",t:"org",k:"f",q:"Qu'est-ce qu'un appareil (ou un système) ?",a:"Un ensemble d'<b>organes</b> qui concourent à une même grande fonction. Ex. : appareil digestif (bouche, estomac, intestins, foie, pancréas…)."},
+{id:"org-05",t:"org",k:"f",q:"Décris la position anatomique de référence.",a:"Sujet <b>debout</b>, face à l'observateur, bras le long du corps, <b>paumes tournées vers l'avant</b>. La gauche du patient est à droite de l'observateur."},
+{id:"org-06",t:"org",k:"q",q:"Un plan de coupe qui sépare le corps en partie droite et partie gauche est un plan :",o:["Sagittal","Frontal (coronal)","Transversal (axial)","Oblique"],c:0,a:"Le plan <b>sagittal</b> est vertical, orienté d'avant en arrière. Le plan sagittal médian sépare deux moitiés symétriques."},
+{id:"org-07",t:"org",k:"q",q:"Un plan de coupe qui sépare l'avant et l'arrière du corps est un plan :",o:["Frontal (coronal)","Sagittal","Transversal","Médian"],c:0,a:"Le plan <b>frontal</b> (coronal) est vertical et parallèle au front."},
+{id:"org-08",t:"org",k:"q",q:"Les images de scanner sont le plus souvent des coupes :",o:["Axiales (transversales)","Sagittales","Frontales","Obliques"],c:0,a:"Coupes <b>axiales</b> : horizontales, elles séparent le haut et le bas."},
+{id:"org-09",t:"org",k:"f",q:"Que signifient proximal et distal ?",a:"<b>Proximal</b> : proche de la racine du membre (le coude est proximal par rapport au poignet). <b>Distal</b> : éloigné de la racine du membre."},
+{id:"org-10",t:"org",k:"f",q:"Comment l'organisme échange-t-il avec son environnement ?",a:"Il prélève O<sub>2</sub> (appareil respiratoire), nutriments et eau (appareil digestif) ; il rejette CO<sub>2</sub>, urine (appareil urinaire), selles et chaleur. L'<b>appareil cardiovasculaire</b> relie tous ces échanges aux cellules."},
+{id:"org-11",t:"org",k:"f",q:"Quels sont les deux types de circulation d'information dans l'organisme ?",a:"<ul><li><b>Nerveuse</b> : messages nerveux, rapides, le long des neurones</li><li><b>Hormonale</b> : hormones sécrétées par les glandes endocrines et transportées par le sang</li></ul>"},
+{id:"org-12",t:"org",k:"q",q:"Quel est l'ordre correct des niveaux d'organisation, du plus grand au plus petit ?",o:["Organe, tissu, cellule, organite, molécule","Tissu, organe, cellule, molécule, organite","Organe, cellule, tissu, molécule, organite","Cellule, tissu, organe, organite, molécule"],c:0,a:"Organisme → appareil → <b>organe → tissu → cellule → organite (ultrastructure) → molécule</b>."},
+{id:"org-13",t:"org",k:"f",q:"Qu'est-ce qu'un tissu ? Cite les quatre grands types.",a:"Un ensemble de <b>cellules semblables</b>, de même origine, qui assurent une même fonction. Tissus <b>épithélial, conjonctif, musculaire, nerveux</b>."},
+{id:"org-14",t:"org",k:"q",q:"Pour observer les mitochondries et les ribosomes en détail, on utilise :",o:["Le microscope électronique","Le microscope optique","La loupe binoculaire","La radiographie"],c:0,a:"Les <b>ultrastructures</b> cellulaires ne sont visibles en détail qu'au microscope <b>électronique</b>, qui grossit beaucoup plus que le microscope optique."},
+{id:"org-15",t:"org",k:"q",q:"Quel organite produit l'énergie de la cellule (ATP) ?",o:["La mitochondrie","Le ribosome","L'appareil de Golgi","Le noyau"],c:0,a:"La <b>mitochondrie</b>, siège de la respiration cellulaire."},
+{id:"org-16",t:"org",k:"q",q:"La synthèse des protéines se fait au niveau :",o:["Des ribosomes","Des lysosomes","Des mitochondries","De la membrane plasmique"],c:0,a:"Les <b>ribosomes</b>, libres ou fixés sur le réticulum endoplasmique granuleux."},
+{id:"org-17",t:"org",k:"f",q:"Quel est le rôle de l'appareil de Golgi ?",a:"Il <b>modifie, trie et emballe</b> les protéines dans des vésicules, notamment pour les <b>sécréter</b> hors de la cellule."},
+{id:"org-18",t:"org",k:"f",q:"Quels sont les rôles du noyau et de la membrane plasmique ?",a:"<b>Noyau</b> : contient l'ADN, l'information génétique, qui commande le fonctionnement de la cellule.<br><b>Membrane plasmique</b> : limite la cellule et contrôle les échanges avec le milieu."},
+{id:"org-19",t:"org",k:"f",q:"Quelles molécules construisent les structures cellulaires ? Donne un exemple pour chacune.",a:"<ul><li><b>Lipides</b> (phospholipides) : membranes</li><li><b>Protéines</b> : enzymes, récepteurs, cytosquelette</li><li><b>Acides nucléiques</b> : ADN du noyau, ARN des ribosomes</li><li><b>Eau</b> : environ 70 % de la cellule</li></ul>"},
+{id:"org-20",t:"org",k:"q",q:"Que désigne la racine « hépat(o) » ?",o:["Le foie","Le rein","L'estomac","La rate"],c:0,a:"Hépat(o) = <b>foie</b> (hépatite). Néphr(o) = rein, gastr(o) = estomac, splén(o) = rate."},
+{id:"org-21",t:"org",k:"q",q:"Que désigne la racine « néphr(o) » ?",o:["Le rein","Le nerf","Le poumon","Le cœur"],c:0,a:"Néphr(o) = <b>rein</b> (néphrologie). Le nerf, c'est neur(o)/névr(o) ; le poumon, pneum(o) ; le cœur, cardi(o)."},
+{id:"org-22",t:"org",k:"f",q:"Donne le sens de : cyst(o), entér(o), splén(o), orchid(o), caryo.",a:"Cyst(o) : <b>vessie</b> · entér(o) : <b>intestin</b> · splén(o) : <b>rate</b> · orchid(o) : <b>testicule</b> · caryo : <b>noyau</b>."},
+{id:"org-23",t:"org",k:"q",q:"Que désigne la racine « histo » ?",o:["Le tissu","La cellule","Le sang","Le noyau"],c:0,a:"Histo = <b>tissu</b> : l'histologie est l'étude des tissus. Cellule : cyto ; sang : hémat(o) ; noyau : caryo ou nucléo."},
+
+/* --- Squelette, articulations, radiographie --- */
+{id:"loc-01",t:"loc",k:"f",q:"Quels sont les rôles du squelette ?",a:"<ul><li><b>Soutien</b> du corps</li><li><b>Protection</b> des organes (crâne, cage thoracique)</li><li><b>Mouvement</b> : leviers sur lesquels s'attachent les muscles</li><li>Production des cellules sanguines (moelle osseuse rouge)</li><li>Réserve de <b>calcium</b> et de phosphore</li></ul>"},
+{id:"loc-02",t:"loc",k:"q",q:"Le squelette axial comprend :",o:["Le crâne, la colonne vertébrale, les côtes et le sternum","Les membres et leurs ceintures","Le fémur et l'humérus","Uniquement la colonne vertébrale"],c:0,a:"Squelette <b>axial</b> : crâne, rachis, cage thoracique. Squelette <b>appendiculaire</b> : membres et ceintures."},
+{id:"loc-03",t:"loc",k:"q",q:"Combien la colonne vertébrale compte-t-elle de vertèbres cervicales, thoraciques et lombaires ?",o:["7, 12 et 5","5, 12 et 7","7, 10 et 7","12, 7 et 5"],c:0,a:"<b>7 cervicales, 12 thoraciques (dorsales), 5 lombaires</b>, puis le sacrum et le coccyx."},
+{id:"loc-04",t:"loc",k:"q",q:"L'os de la cuisse est :",o:["Le fémur","Le tibia","L'humérus","La fibula"],c:0,a:"<b>Fémur</b> : cuisse. Tibia et fibula : jambe. Humérus : bras."},
+{id:"loc-05",t:"loc",k:"f",q:"Quels sont les os de l'avant-bras et de la jambe ?",a:"Avant-bras : <b>radius</b> et <b>ulna</b> (cubitus). Jambe : <b>tibia</b> et <b>fibula</b> (péroné)."},
+{id:"loc-06",t:"loc",k:"f",q:"Quels sont les constituants d'une articulation mobile ?",a:"<ul><li>Extrémités osseuses recouvertes de <b>cartilage articulaire</b></li><li><b>Capsule</b> articulaire tapissée de <b>membrane synoviale</b></li><li><b>Liquide synovial</b> dans la cavité articulaire</li><li><b>Ligaments</b></li></ul>"},
+{id:"loc-07",t:"loc",k:"q",q:"Les ligaments relient :",o:["Deux os entre eux","Un muscle à un os","Un nerf à un muscle","Deux muscles entre eux"],c:0,a:"Les <b>ligaments</b> relient les os et stabilisent l'articulation. Les <b>tendons</b> relient les muscles aux os."},
+{id:"loc-08",t:"loc",k:"q",q:"Le rôle du liquide synovial est de :",o:["Lubrifier l'articulation et nourrir le cartilage","Produire les cellules sanguines","Relier les os entre eux","Transmettre le message nerveux"],c:0,a:"Sécrété par la membrane synoviale, il <b>lubrifie</b> l'articulation et nourrit le cartilage (non vascularisé)."},
+{id:"loc-09",t:"loc",k:"f",q:"Quel est le principe de la radiographie conventionnelle ?",a:"Un faisceau de <b>rayons X</b> traverse le corps. Les tissus <b>denses</b> (os) absorbent beaucoup les rayons et apparaissent <b>blancs</b> ; les tissus peu denses (air, graisse) les laissent passer et apparaissent <b>noirs</b> ou gris."},
+{id:"loc-10",t:"loc",k:"q",q:"Sur une radiographie, les os apparaissent blancs car :",o:["Ils absorbent fortement les rayons X","Ils émettent des rayons X","Ils contiennent beaucoup d'air","Ils réfléchissent la lumière"],c:0,a:"Riches en <b>calcium</b>, ils sont <b>radio-opaques</b> : ils absorbent les rayons X, qui n'atteignent pas le détecteur."},
+{id:"loc-11",t:"loc",k:"f",q:"Quels sont les dangers de la radiographie et la principale contre-indication ?",a:"Les rayons X sont <b>ionisants</b> : ils peuvent léser l'ADN (risque de cancer, effets cumulatifs). On limite les examens et on protège le personnel. Contre-indication : la <b>grossesse</b> (sauf nécessité absolue)."},
+{id:"loc-12",t:"loc",k:"f",q:"Comment repère-t-on une fracture sur une radiographie ?",a:"Par un <b>trait sombre</b> (trait de fracture) qui interrompt le contour blanc de l'os, parfois avec un <b>déplacement</b> ou un chevauchement des fragments."},
+{id:"loc-13",t:"loc",k:"f",q:"Qu'est-ce qu'une maladie dégénérative ?",a:"Une maladie qui entraîne une <b>détérioration progressive et irréversible</b> d'un tissu ou d'un organe. Ex. : l'arthrose (cartilage), la maladie d'Alzheimer (neurones)."},
+{id:"loc-14",t:"loc",k:"q",q:"La coxarthrose est :",o:["L'arthrose de la hanche","L'arthrose du genou","Une inflammation du coude","Une fracture du col du fémur"],c:0,a:"Cox(o) = <b>hanche</b>. L'arthrose du genou est la gonarthrose."},
+{id:"loc-15",t:"loc",k:"f",q:"Quels signes radiographiques montrent une coxarthrose ?",a:"<ul><li><b>Pincement de l'interligne articulaire</b> (le cartilage s'amincit)</li><li><b>Ostéophytes</b> (excroissances osseuses)</li><li>Condensation de l'os sous le cartilage, parfois des géodes</li></ul>"},
+{id:"loc-16",t:"loc",k:"f",q:"Quels sont les facteurs de risque et les traitements de la coxarthrose ?",a:"<b>Facteurs</b> : âge, surpoids, malformation de la hanche, surmenage articulaire, hérédité.<br><b>Traitements</b> : perte de poids, activité adaptée, kinésithérapie, antalgiques, anti-inflammatoires ; à un stade avancé, <b>prothèse totale de hanche</b>."},
+{id:"loc-17",t:"loc",k:"q",q:"La douleur de l'arthrose est typiquement :",o:["Mécanique : augmentée par l'effort, calmée par le repos","Inflammatoire : surtout la nuit, avec fièvre","Permanente, sans lien avec les mouvements","Uniquement le matin, au réveil, pendant des heures"],c:0,a:"Douleur <b>mécanique</b>. L'arthrite (inflammation) donne plutôt des douleurs nocturnes et un dérouillage matinal long."},
+{id:"loc-18",t:"loc",k:"q",q:"Quelle est la différence entre arthrite et arthrose ?",o:["Arthrite : inflammation ; arthrose : usure dégénérative du cartilage","Ce sont des synonymes","Arthrite : fracture ; arthrose : luxation","Arthrite : chez la personne âgée ; arthrose : chez l'enfant"],c:0,a:"Le suffixe <b>-ite</b> signifie inflammation ; <b>-ose</b>, une affection non inflammatoire, ici dégénérative."},
+{id:"loc-19",t:"loc",k:"f",q:"Qu'est-ce qu'un trouble musculo-squelettique (TMS) ? Donne un exemple.",a:"Une atteinte des <b>tissus mous</b> autour des articulations (tendons, muscles, nerfs) due à une <b>hyper-sollicitation</b>. Ex. : <b>syndrome du canal carpien</b>, tendinite de l'épaule, lombalgie."},
+{id:"loc-20",t:"loc",k:"f",q:"Quels sont les manifestations et les facteurs de risque du syndrome du canal carpien ?",a:"<b>Manifestations</b> : fourmillements, engourdissement, douleurs des doigts (surtout la nuit), perte de force, par compression du <b>nerf médian</b> au poignet.<br><b>Facteurs</b> : gestes répétitifs du poignet, efforts, vibrations, postures contraignantes."},
+{id:"loc-21",t:"loc",k:"q",q:"Laquelle de ces mesures prévient le mieux les TMS au travail ?",o:["Aménager le poste de travail et alterner les tâches","Prendre des antibiotiques","Augmenter la cadence","Porter un tablier plombé"],c:0,a:"<b>Ergonomie</b> du poste, pauses, alternance des tâches, formation aux gestes et postures."},
+{id:"loc-22",t:"loc",k:"f",q:"Donne le sens de : chondr(o), spondyl(o), gon(o), cost(o), arthroplastie.",a:"Chondr(o) : <b>cartilage</b> · spondyl(o) : <b>vertèbre</b> · gon(o) : <b>genou</b> · cost(o) : <b>côte</b> · arthroplastie : <b>chirurgie réparatrice d'une articulation</b> (pose de prothèse)."},
+{id:"loc-23",t:"loc",k:"q",q:"Une lombalgie est :",o:["Une douleur du bas du dos","Une fracture d'une vertèbre","Une inflammation d'un tendon","Une douleur musculaire généralisée"],c:0,a:"<b>Lomb-</b> : région lombaire, <b>-algie</b> : douleur."},
+
+/* --- Système nerveux, neurone, imagerie --- */
+{id:"nerf-01",t:"nerf",k:"f",q:"Quels sont les éléments du système nerveux central et du système nerveux périphérique ?",a:"<b>SNC</b> : <b>encéphale</b> (cerveau, cervelet, tronc cérébral) et <b>moelle épinière</b>.<br><b>SNP</b> : <b>nerfs</b> (crâniens et rachidiens) et ganglions."},
+{id:"nerf-02",t:"nerf",k:"q",q:"La moelle épinière est logée :",o:["Dans le canal vertébral","Dans la boîte crânienne","Dans les os longs","Le long de l'œsophage"],c:0,a:"Dans le <b>canal vertébral</b>, protégée par les vertèbres, les méninges et le liquide cérébrospinal. Ne pas confondre avec la moelle <b>osseuse</b>."},
+{id:"nerf-03",t:"nerf",k:"q",q:"Quel est le rôle principal du cervelet ?",o:["L'équilibre et la coordination des mouvements","La mémoire","La vision","La régulation de la glycémie"],c:0,a:"Le <b>cervelet</b> coordonne les mouvements et assure l'équilibre."},
+{id:"nerf-04",t:"nerf",k:"f",q:"Quelles structures protègent le système nerveux central ?",a:"Les <b>os</b> (crâne, vertèbres), les <b>méninges</b> (trois membranes) et le <b>liquide cérébrospinal</b> (céphalorachidien) qui amortit les chocs."},
+{id:"nerf-05",t:"nerf",k:"q",q:"L'hémisphère cérébral gauche commande la motricité :",o:["De la moitié droite du corps","De la moitié gauche du corps","Des deux côtés également","Uniquement du visage"],c:0,a:"Les voies motrices <b>se croisent</b> : chaque hémisphère commande le côté opposé. Un AVC à gauche peut donner une hémiplégie droite."},
+{id:"nerf-06",t:"nerf",k:"f",q:"Où sont la substance grise et la substance blanche dans la moelle épinière ?",a:"<b>Substance grise</b> (corps cellulaires des neurones) : au <b>centre</b>, en forme de papillon. <b>Substance blanche</b> (fibres myélinisées) : en <b>périphérie</b>. C'est l'inverse dans le cerveau."},
+{id:"nerf-07",t:"nerf",k:"f",q:"Cite les parties d'un neurone.",a:"<b>Dendrites</b>, <b>corps cellulaire</b> (avec le noyau), <b>axone</b> (souvent entouré d'une <b>gaine de myéline</b> interrompue par les nœuds de Ranvier), <b>terminaisons synaptiques</b>."},
+{id:"nerf-08",t:"nerf",k:"q",q:"Dans un neurone, le message nerveux circule :",o:["Des dendrites vers le corps cellulaire puis le long de l'axone","De l'axone vers les dendrites","Dans les deux sens au hasard","Uniquement dans les dendrites"],c:0,a:"Dendrites → corps cellulaire → <b>axone</b> → terminaisons synaptiques."},
+{id:"nerf-09",t:"nerf",k:"q",q:"La gaine de myéline :",o:["Accélère la conduction du message nerveux","Produit le neurotransmetteur","Contient le noyau","Fixe le neurone à l'os"],c:0,a:"Isolante, elle oblige le message à sauter de <b>nœud de Ranvier</b> en nœud : conduction plus rapide."},
+{id:"nerf-10",t:"nerf",k:"f",q:"Comment un nerf est-il organisé ?",a:"Un ensemble de <b>fibres nerveuses</b> (axones), regroupées en <b>faisceaux</b> entourés de tissu conjonctif, avec des vaisseaux sanguins. Les corps cellulaires ne sont <b>pas</b> dans le nerf."},
+{id:"nerf-11",t:"nerf",k:"q",q:"Un nerf rachidien est dit mixte car :",o:["Il contient des fibres sensitives et des fibres motrices","Il contient des neurones et des muscles","Il est à la fois central et périphérique","Il est myélinisé et non myélinisé"],c:0,a:"Fibres <b>sensitives</b> (vers le SNC) et <b>motrices</b> (vers les muscles) cheminent dans le même nerf."},
+{id:"nerf-12",t:"nerf",k:"f",q:"Quel est le principe du scanner (tomodensitométrie) ?",a:"Un tube à <b>rayons X</b> tourne autour du patient ; des détecteurs mesurent l'absorption et un <b>ordinateur</b> reconstruit des images en <b>coupes</b>."},
+{id:"nerf-13",t:"nerf",k:"f",q:"Quels avantages le scanner a-t-il sur la radiographie conventionnelle ?",a:"Images en <b>coupes</b>, sans superposition des organes ; meilleure distinction des <b>tissus mous</b> ; reconstructions en 3D. Inconvénient : plus irradiant."},
+{id:"nerf-14",t:"nerf",k:"q",q:"L'IRM utilise :",o:["Un champ magnétique et des ondes radio","Des rayons X","Des ultrasons","Un produit radioactif"],c:0,a:"Elle fait « résonner » les noyaux d'<b>hydrogène</b> de l'eau des tissus grâce à un champ magnétique intense : <b>aucun rayonnement ionisant</b>."},
+{id:"nerf-15",t:"nerf",k:"q",q:"Quelle est une contre-indication de l'IRM ?",o:["Un pacemaker ou un objet métallique dans le corps","La grossesse au premier trimestre uniquement","Une allergie aux antibiotiques","Un diabète"],c:0,a:"Le champ magnétique peut dérégler ou déplacer un <b>objet métallique</b> : pacemaker, clip, éclat."},
+{id:"nerf-16",t:"nerf",k:"f",q:"Pourquoi l'IRM est-elle l'examen de choix en neurologie ?",a:"Elle visualise très finement les <b>tissus mous</b> : cerveau, moelle épinière, disques. Elle détecte AVC, tumeurs, lésions de sclérose en plaques, compression médullaire, sans irradiation."},
+{id:"nerf-17",t:"nerf",k:"q",q:"En urgence, après un traumatisme crânien, on fait plutôt :",o:["Un scanner, rapide et disponible","Une IRM, plus longue","Une fibroscopie","Une prise de sang seule"],c:0,a:"Le <b>scanner</b> est rapide et montre bien les saignements et les fractures du crâne."},
+{id:"nerf-18",t:"nerf",k:"f",q:"Quelles sont les conséquences d'une section de la moelle épinière ?",a:"Sous la lésion : <b>paralysie</b> et <b>perte de sensibilité</b> (les messages ne passent plus entre l'encéphale et le corps), troubles urinaires et digestifs. Les neurones du SNC ne se régénérant pas, c'est généralement <b>définitif</b>."},
+{id:"nerf-19",t:"nerf",k:"q",q:"Une section de la moelle au niveau cervical provoque :",o:["Une tétraplégie","Une paraplégie","Une hémiplégie","Une amnésie"],c:0,a:"Lésion <b>cervicale</b> : les quatre membres sont paralysés (tétraplégie)."},
+{id:"nerf-20",t:"nerf",k:"q",q:"Une paraplégie est la paralysie :",o:["Des deux membres inférieurs","Des quatre membres","D'une moitié du corps","D'un seul membre"],c:0,a:"Para- : <b>membres inférieurs</b>, par lésion dorsale ou lombaire de la moelle. Hémiplégie : une moitié du corps."},
+{id:"nerf-21",t:"nerf",k:"f",q:"Qu'est-ce qu'une hernie discale ?",a:"La saillie d'une partie d'un <b>disque intervertébral</b> qui peut comprimer une racine nerveuse : douleur, par exemple une sciatique."},
+{id:"nerf-22",t:"nerf",k:"f",q:"Donne le sens de : médull(o), myél(o), névr(o), rachi.",a:"Médull(o) : <b>moelle</b> · myél(o) : <b>moelle</b> (épinière ou osseuse) · névr(o) : <b>nerf</b> · rachi : <b>colonne vertébrale</b>."},
+
+/* --- Influx nerveux et contraction musculaire --- */
+{id:"neu-01",t:"neu",k:"q",q:"La valeur du potentiel de repos d'un axone est d'environ :",o:["−70 mV","+70 mV","0 mV","+30 mV"],c:0,a:"Au repos, l'intérieur est <b>négatif</b> par rapport à l'extérieur : environ <b>−70 mV</b>."},
+{id:"neu-02",t:"neu",k:"f",q:"Qu'est-ce qu'un potentiel d'action ?",a:"Une <b>inversion brève</b> de la polarité de la membrane (de −70 mV à environ +30 mV, puis retour), en 1 à 2 ms, déclenchée par une stimulation au moins égale au <b>seuil</b>. C'est le message nerveux élémentaire."},
+{id:"neu-03",t:"neu",k:"f",q:"Cite les phases d'un potentiel d'action.",a:"<b>Dépolarisation</b> (le potentiel devient positif), <b>repolarisation</b> (retour vers le négatif), <b>hyperpolarisation</b> (passage un peu sous le repos), puis retour au potentiel de repos."},
+{id:"neu-04",t:"neu",k:"q",q:"Sur un axone, si on double l'intensité d'une stimulation déjà supérieure au seuil, l'amplitude du potentiel d'action :",o:["Reste la même","Double","Diminue","Devient nulle"],c:0,a:"Loi du <b>tout ou rien</b> : au-dessus du seuil, le PA a toujours la même amplitude."},
+{id:"neu-05",t:"neu",k:"q",q:"Sur une fibre nerveuse, l'intensité d'une stimulation est codée par :",o:["La fréquence des potentiels d'action","L'amplitude des potentiels d'action","La durée d'un potentiel d'action","Le sens de propagation"],c:0,a:"Codage en <b>fréquence</b> : plus la stimulation est forte, plus les PA sont rapprochés."},
+{id:"neu-06",t:"neu",k:"f",q:"Qu'est-ce que le seuil d'excitation ?",a:"L'<b>intensité minimale</b> de stimulation qui déclenche un potentiel d'action. En dessous, aucun PA."},
+{id:"neu-07",t:"neu",k:"q",q:"Le message nerveux se propage le plus vite sur une fibre :",o:["Myélinisée et de gros diamètre","Non myélinisée et fine","Myélinisée et très fine","Sans nœuds de Ranvier"],c:0,a:"La <b>myéline</b> permet une conduction de nœud en nœud (saltatoire) ; un gros diamètre accélère aussi."},
+{id:"neu-08",t:"neu",k:"f",q:"Pourquoi la réponse d'un nerf augmente-t-elle progressivement avec l'intensité de stimulation ?",a:"Le nerf contient des fibres de <b>seuils différents</b>. Plus la stimulation est forte, plus on <b>recrute</b> de fibres : la réponse globale augmente, jusqu'à un maximum quand toutes sont recrutées."},
+{id:"neu-09",t:"neu",k:"q",q:"Comparé à un axone isolé, le nerf :",o:["N'obéit pas à la loi du tout ou rien : sa réponse est graduable","Obéit à la loi du tout ou rien","Ne répond jamais","Répond toujours au maximum"],c:0,a:"Le potentiel global d'un nerf est <b>graduable</b> par recrutement des fibres."},
+{id:"neu-10",t:"neu",k:"f",q:"Décris l'organisation hiérarchisée du muscle.",a:"<b>Muscle</b> → <b>faisceaux</b> → <b>fibres musculaires</b> (cellules géantes à plusieurs noyaux) → <b>myofibrilles</b> → <b>sarcomères</b> → myofilaments d'<b>actine</b> et de <b>myosine</b>."},
+{id:"neu-11",t:"neu",k:"q",q:"Le sarcomère est délimité par :",o:["Deux stries Z","Deux nœuds de Ranvier","Deux tendons","Deux noyaux"],c:0,a:"Le <b>sarcomère</b>, unité contractile, s'étend d'une <b>strie Z</b> à la suivante."},
+{id:"neu-12",t:"neu",k:"q",q:"Lors de la contraction musculaire :",o:["Les filaments d'actine glissent entre les filaments de myosine","Les filaments de myosine raccourcissent","Les filaments d'actine s'allongent","Les stries Z s'éloignent"],c:0,a:"Les filaments <b>glissent</b> sans changer de longueur : le sarcomère raccourcit, les stries Z se rapprochent."},
+{id:"neu-13",t:"neu",k:"f",q:"Que faut-il pour que la contraction ait lieu ?",a:"Des ions <b>calcium</b> (Ca<sup>2+</sup>), libérés dans la fibre après sa stimulation, et de l'énergie sous forme d'<b>ATP</b>, utilisée par les têtes de myosine."},
+{id:"neu-14",t:"neu",k:"q",q:"Le neurotransmetteur de la jonction neuromusculaire est :",o:["L'acétylcholine","L'insuline","L'adrénaline","Le glucagon"],c:0,a:"L'<b>acétylcholine</b>, libérée par la terminaison du motoneurone."},
+{id:"neu-15",t:"neu",k:"f",q:"Décris dans l'ordre le fonctionnement de la synapse neuromusculaire.",a:"<ol><li>Arrivée d'un PA à la terminaison du motoneurone</li><li>Libération d'<b>acétylcholine</b> par exocytose dans la fente synaptique</li><li>Fixation sur les <b>récepteurs</b> de la fibre musculaire</li><li>Naissance d'un PA musculaire, libération de calcium, <b>contraction</b></li><li>Dégradation de l'acétylcholine par l'<b>acétylcholinestérase</b></li></ol>"},
+{id:"neu-16",t:"neu",k:"q",q:"Le rôle de l'acétylcholinestérase est :",o:["Dégrader l'acétylcholine pour arrêter le message","Fabriquer l'acétylcholine","Fixer le calcium","Produire l'ATP"],c:0,a:"Elle hydrolyse l'acétylcholine dans la fente : chaque message reste <b>bref</b>."},
+{id:"neu-17",t:"neu",k:"f",q:"Qu'appelle-t-on couplage excitation-contraction ?",a:"L'enchaînement qui relie l'<b>excitation</b> de la fibre musculaire (PA musculaire né à la plaque motrice) à sa <b>contraction</b>, par la libération de <b>calcium</b> dans la fibre."},
+
+/* --- Aliments, biomolécules, équilibre alimentaire --- */
+{id:"ali-01",t:"ali",k:"f",q:"Quelle est la différence entre un aliment et un nutriment ?",a:"<b>Aliment</b> : ce que l'on mange (pain, lait, viande…).<br><b>Nutriment</b> : molécule issue de la digestion (ou présente telle quelle) qui peut être <b>absorbée</b> et utilisée par les cellules : glucose, acides aminés, acides gras, eau, ions, vitamines."},
+{id:"ali-02",t:"ali",k:"q",q:"Lequel est un nutriment ?",o:["Le glucose","L'amidon","Le pain","Le steak"],c:0,a:"Le <b>glucose</b> est directement absorbable. L'amidon doit d'abord être digéré en glucose."},
+{id:"ali-03",t:"ali",k:"q",q:"L'eau représente environ quelle part de la masse d'un adulte ?",o:["60 %","20 %","40 %","90 %"],c:0,a:"Environ <b>60 %</b>, dont les deux tiers dans les cellules."},
+{id:"ali-04",t:"ali",k:"f",q:"Quels sont les rôles de l'eau dans l'organisme ?",a:"<b>Solvant</b> des réactions chimiques, <b>transport</b> (sang, lymphe, urine), <b>régulation de la température</b> (sueur), constituant majeur des cellules."},
+{id:"ali-05",t:"ali",k:"f",q:"Quelles sont les quatre familles de biomolécules ?",a:"<b>Glucides, lipides, protides</b> et <b>acides nucléiques</b>."},
+{id:"ali-06",t:"ali",k:"f",q:"Définis monomère, dimère et polymère.",a:"<b>Monomère</b> : petite molécule élémentaire (ex. glucose).<br><b>Dimère</b> : deux monomères liés (ex. maltose).<br><b>Polymère</b> : enchaînement de nombreux monomères (ex. amidon, protéine)."},
+{id:"ali-07",t:"ali",k:"q",q:"L'amidon est un polymère de :",o:["Glucose","Fructose","Acides aminés","Acides gras"],c:0,a:"L'<b>amidon</b> (végétal) et le <b>glycogène</b> (animal) sont des polymères de glucose."},
+{id:"ali-08",t:"ali",k:"q",q:"Le lactose est un dimère formé de :",o:["Glucose et galactose","Glucose et fructose","Deux glucoses","Deux acides aminés"],c:0,a:"<b>Lactose</b> = glucose + galactose. Saccharose = glucose + fructose. Maltose = glucose + glucose."},
+{id:"ali-09",t:"ali",k:"q",q:"Les monomères des protéines sont :",o:["Les acides aminés","Les nucléotides","Les oses","Les acides gras"],c:0,a:"Une protéine est un polymère d'<b>acides aminés</b> (20 sortes)."},
+{id:"ali-10",t:"ali",k:"f",q:"Comment est constitué un triglycéride ?",a:"D'une molécule de <b>glycérol</b> liée à <b>trois acides gras</b> (liaisons ester)."},
+{id:"ali-11",t:"ali",k:"q",q:"Les lipides sont dits hydrophobes car :",o:["Ils sont insolubles dans l'eau","Ils attirent l'eau","Ils contiennent beaucoup d'eau","Ils sont des polymères"],c:0,a:"<b>Hydrophobe</b> : qui « craint l'eau ». D'où la nécessité de la bile pour les émulsionner pendant la digestion."},
+{id:"ali-12",t:"ali",k:"f",q:"Qu'est-ce qu'une vitamine ?",a:"Une molécule <b>organique</b>, indispensable en <b>très petite quantité</b>, que l'organisme ne sait pas fabriquer (ou pas assez) : elle doit être apportée par l'alimentation. Elle n'apporte pas d'énergie."},
+{id:"ali-13",t:"ali",k:"q",q:"Lequel est un oligoélément ?",o:["Le fer","Le calcium","Le sodium","Le potassium"],c:0,a:"<b>Oligoéléments</b> (à l'état de traces) : fer, iode, zinc, fluor, cuivre… Le calcium, le sodium et le potassium sont des <b>macroéléments</b>."},
+{id:"ali-14",t:"ali",k:"f",q:"Compare oligoéléments et macroéléments.",a:"Ce sont deux catégories de <b>minéraux</b>. <b>Macroéléments</b> : besoins de l'ordre du <b>gramme</b> par jour (Ca, P, Na, K, Mg). <b>Oligoéléments</b> : besoins en <b>traces</b>, milligramme ou microgramme par jour (Fe, I, Zn, F)."},
+{id:"ali-15",t:"ali",k:"f",q:"Définis besoins quantitatifs et besoins qualitatifs.",a:"<b>Quantitatifs</b> : quantité d'<b>énergie</b> nécessaire chaque jour (kcal), égale aux dépenses.<br><b>Qualitatifs</b> : nature des nutriments à apporter, dans de bonnes proportions (dont les nutriments <b>indispensables</b> : acides aminés et acides gras essentiels, vitamines, minéraux)."},
+{id:"ali-16",t:"ali",k:"q",q:"1 g de lipides apporte environ :",o:["9 kcal","4 kcal","2 kcal","17 kcal"],c:0,a:"Lipides : <b>9 kcal/g</b>. Glucides et protides : <b>4 kcal/g</b>."},
+{id:"ali-17",t:"ali",k:"q",q:"Dans une alimentation équilibrée, les glucides doivent apporter environ :",o:["50 à 55 % de l'énergie","10 à 15 % de l'énergie","80 % de l'énergie","25 % de l'énergie"],c:0,a:"Glucides 50 à 55 % (surtout complexes), lipides 35 à 40 %, protides 10 à 20 %."},
+{id:"ali-18",t:"ali",k:"f",q:"Comment les besoins varient-ils selon l'état physiologique ?",a:"Ils augmentent pendant la <b>croissance</b>, la <b>grossesse</b> et l'<b>allaitement</b> (protides, fer, calcium, folates) et avec l'<b>activité physique</b> (énergie). Chez la personne âgée sédentaire, les besoins énergétiques baissent mais pas ceux en protéines ni en calcium."},
+{id:"ali-19",t:"ali",k:"f",q:"Comment calcule-t-on l'IMC ? À partir de quelle valeur parle-t-on d'obésité ?",a:"<b>IMC = masse (kg) ÷ taille² (m²)</b>.<br>Normal : 18,5 à 25 · surpoids : 25 à 30 · <b>obésité : 30 ou plus</b>."},
+{id:"ali-20",t:"ali",k:"q",q:"Une personne de 90 kg mesurant 1,70 m a un IMC d'environ :",o:["31 : obésité","26 : surpoids","53 : obésité morbide","22 : corpulence normale"],c:0,a:"90 ÷ (1,70 × 1,70) = 90 ÷ 2,89 ≈ <b>31,1</b> : obésité."},
+{id:"ali-21",t:"ali",k:"f",q:"Quelles sont les conséquences pathologiques de l'obésité ?",a:"<b>Diabète de type 2</b>, hypertension artérielle, maladies cardiovasculaires, hypercholestérolémie, <b>arthrose</b>, apnée du sommeil, certains cancers, souffrance psychologique."},
+{id:"ali-22",t:"ali",k:"f",q:"Quelles sont les mesures hygiéno-diététiques contre l'obésité ?",a:"Alimentation <b>équilibrée</b> et moins calorique (limiter sucres rapides et graisses, plus de fruits et légumes), <b>activité physique</b> régulière, réduire la sédentarité (écrans), bon sommeil ; suivi psychologique si besoin."},
+{id:"ali-23",t:"ali",k:"q",q:"Une carence en fer provoque :",o:["Une anémie","Le scorbut","Le rachitisme","Un goitre"],c:0,a:"Fer → <b>anémie</b> (le fer entre dans l'hémoglobine). Vitamine C → scorbut ; vitamine D → rachitisme ; iode → goitre."},
+{id:"ali-24",t:"ali",k:"f",q:"Quelle différence entre carence globale et carence spécifique ? Donne un exemple de chaque.",a:"<b>Globale</b> : apports énergétiques et protéiques insuffisants (famine, anorexie mentale) → amaigrissement, fonte musculaire, cachexie, baisse des défenses.<br><b>Spécifique</b> : manque d'un seul nutriment → ex. vitamine D : <b>rachitisme</b>."},
+{id:"ali-25",t:"ali",k:"q",q:"La cachexie est :",o:["Une maigreur extrême avec altération de l'état général","Un excès de poids","Une faim excessive","Une perte de l'appétit"],c:0,a:"<b>Cachexie</b> : amaigrissement extrême. Polyphagie : faim excessive ; anorexie : perte d'appétit."},
+
+/* --- Appareil digestif --- */
+{id:"dig-01",t:"dig",k:"f",q:"Cite dans l'ordre les organes du tube digestif.",a:"<b>Bouche → pharynx → œsophage → estomac → intestin grêle</b> (duodénum, jéjunum, iléon) <b>→ côlon → rectum → anus</b>."},
+{id:"dig-02",t:"dig",k:"q",q:"Lequel est une glande annexe du tube digestif ?",o:["Le pancréas","L'œsophage","Le duodénum","Le côlon"],c:0,a:"Glandes annexes : <b>glandes salivaires, foie, pancréas</b>. Elles déversent leurs sécrétions dans le tube digestif."},
+{id:"dig-03",t:"dig",k:"q",q:"La bile est produite par :",o:["Le foie","La vésicule biliaire","Le pancréas","L'estomac"],c:0,a:"Produite par le <b>foie</b>, stockée dans la vésicule biliaire, déversée dans le duodénum."},
+{id:"dig-04",t:"dig",k:"f",q:"Cite les quatre tuniques de la paroi du tube digestif, de l'intérieur vers l'extérieur.",a:"<b>Muqueuse</b> → <b>sous-muqueuse</b> → <b>musculeuse</b> → <b>séreuse</b> (ou adventice)."},
+{id:"dig-05",t:"dig",k:"q",q:"Quelle tunique assure la progression des aliments ?",o:["La musculeuse","La muqueuse","La séreuse","La sous-muqueuse"],c:0,a:"La <b>musculeuse</b> (deux couches de muscle lisse) assure brassage et <b>péristaltisme</b>."},
+{id:"dig-06",t:"dig",k:"f",q:"Quel est le principe de la fibroscopie et ses intérêts ?",a:"Un <b>tube souple</b> muni de fibres optiques, d'une lumière et d'une caméra est introduit par la bouche (ou l'anus) : vision directe de la muqueuse. Intérêts : voir ulcères, polypes, tumeurs, saignements ; faire des <b>biopsies</b> ; parfois traiter (retirer un polype)."},
+{id:"dig-07",t:"dig",k:"q",q:"Un risque de la fibroscopie est :",o:["La perforation de la paroi digestive","L'irradiation","L'échauffement des tissus par le champ magnétique","La destruction des cellules β"],c:0,a:"Risques : <b>perforation</b>, saignement, infection, complications de l'anesthésie. Pas de rayons X."},
+{id:"dig-08",t:"dig",k:"f",q:"Définis la digestion.",a:"La <b>transformation des aliments en nutriments</b> absorbables, par des phénomènes <b>mécaniques</b> (mastication, brassage, péristaltisme) et <b>chimiques</b> (hydrolyse par les enzymes digestives)."},
+{id:"dig-09",t:"dig",k:"f",q:"Quels sont les phénomènes mécaniques de la digestion ?",a:"<b>Mastication</b>, <b>déglutition</b>, <b>brassage</b> gastrique et <b>péristaltisme</b> (contractions qui font avancer le bol alimentaire). Ils fragmentent les aliments et les mélangent aux sucs digestifs."},
+{id:"dig-10",t:"dig",k:"q",q:"Une hydrolyse est :",o:["La coupure d'une molécule avec fixation d'eau","L'absorption de l'eau","La synthèse d'une macromolécule","La sécrétion d'un suc digestif"],c:0,a:"Les enzymes digestives coupent les liaisons entre monomères en fixant de l'<b>eau</b>."},
+{id:"dig-11",t:"dig",k:"q",q:"Le produit final de la digestion de l'amidon est :",o:["Le glucose","Le maltose","Le fructose","Le glycogène"],c:0,a:"Amylases : amidon → maltose ; maltase : maltose → <b>glucose</b>."},
+{id:"dig-12",t:"dig",k:"q",q:"La digestion des protéines commence dans :",o:["L'estomac, grâce à la pepsine","La bouche, grâce à l'amylase","Le côlon","L'œsophage"],c:0,a:"La <b>pepsine</b> agit en milieu acide dans l'estomac ; la digestion se termine dans l'intestin (trypsine, peptidases)."},
+{id:"dig-13",t:"dig",k:"f",q:"Comment les triglycérides sont-ils digérés ?",a:"Dans l'intestin grêle, la <b>bile</b> (sans enzyme) les <b>émulsionne</b> en fines gouttelettes ; la <b>lipase pancréatique</b> les hydrolyse en <b>acides gras et glycérol</b> (et monoglycérides)."},
+{id:"dig-14",t:"dig",k:"f",q:"Donne les produits finaux de la digestion des glucides, protides et lipides.",a:"Glucides → <b>oses</b> (glucose, fructose, galactose)<br>Protides → <b>acides aminés</b><br>Triglycérides → <b>acides gras + glycérol</b>"},
+{id:"dig-15",t:"dig",k:"f",q:"Définis l'absorption intestinale.",a:"Le <b>passage des nutriments</b> de la lumière de l'intestin grêle vers le <b>milieu intérieur</b> (sang ou lymphe), à travers la paroi intestinale."},
+{id:"dig-16",t:"dig",k:"f",q:"Quelles caractéristiques de l'intestin grêle favorisent l'absorption ?",a:"<ul><li><b>Très grande surface</b> (environ 200 m²) : plis, <b>villosités</b>, <b>microvillosités</b></li><li><b>Paroi fine</b> : une seule couche de cellules</li><li>Riche <b>vascularisation</b> sanguine et lymphatique</li><li>Grande longueur (6 m environ)</li></ul>"},
+{id:"dig-17",t:"dig",k:"q",q:"Les acides gras et le glycérol sont absorbés principalement par voie :",o:["Lymphatique (chylifère)","Sanguine directe vers le foie","Urinaire","Nerveuse"],c:0,a:"Reconstitués en triglycérides dans les entérocytes, ils passent dans le <b>chylifère</b>, vaisseau lymphatique de la villosité."},
+{id:"dig-18",t:"dig",k:"q",q:"Le glucose et les acides aminés absorbés gagnent d'abord :",o:["Le foie, par la veine porte","Le cœur, par la veine cave","Les poumons","Les reins"],c:0,a:"Voie <b>sanguine</b> : capillaires des villosités, puis <b>veine porte hépatique</b> vers le foie."},
+{id:"dig-19",t:"dig",k:"f",q:"Comment l'eau est-elle absorbée dans l'intestin ?",a:"Par <b>osmose</b> : l'eau passe du milieu le moins concentré (lumière intestinale) vers le milieu le plus concentré (cellules, sang), entraînée par l'absorption des nutriments et des ions."},
+{id:"dig-20",t:"dig",k:"f",q:"Quels sont les compartiments liquidiens de l'organisme ?",a:"Le <b>liquide intracellulaire</b> (dans les cellules), et le <b>milieu intérieur</b> : liquide <b>interstitiel</b> (autour des cellules), <b>plasma</b>, <b>lymphe</b>."},
+{id:"dig-21",t:"dig",k:"q",q:"L'alactasie est due à l'absence de :",o:["Lactase","Lipase","Amylase","Pepsine"],c:0,a:"Sans <b>lactase</b>, le lactose n'est pas hydrolysé en glucose + galactose, donc pas absorbé."},
+{id:"dig-22",t:"dig",k:"f",q:"Pourquoi l'alactasie provoque-t-elle une diarrhée ?",a:"Le lactose non digéré reste dans l'intestin et augmente la concentration de son contenu : il <b>retient l'eau</b> (osmose), qui n'est plus absorbée. De plus, sa fermentation par les bactéries du côlon produit des <b>gaz</b> (ballonnements, douleurs)."},
+{id:"dig-23",t:"dig",k:"q",q:"Le méléna est :",o:["La présence de sang digéré, noir, dans les selles","Un vomissement de sang","Du sang rouge émis par l'anus","Une difficulté à avaler"],c:0,a:"<b>Méléna</b> : selles noires (sang digéré, saignement haut). Hématémèse : vomissement de sang. Rectorragie : sang rouge par l'anus. Dysphagie : difficulté à avaler."},
+{id:"dig-24",t:"dig",k:"f",q:"Donne le sens de : stéatorrhée, dyspepsie, gastralgie, cholécyst(o).",a:"<b>Stéatorrhée</b> : excès de graisses dans les selles · <b>dyspepsie</b> : digestion difficile · <b>gastralgie</b> : douleur de l'estomac · <b>cholécyst(o)</b> : vésicule biliaire."},
+
+/* --- Le sang, témoin de l'homéostasie --- */
+{id:"sang-01",t:"sang",k:"f",q:"Quelle différence entre examens hématologiques et biochimiques ?",a:"<b>Hématologiques</b> : étudient les <b>éléments figurés</b> du sang (NFS, frottis).<br><b>Biochimiques</b> : dosent les <b>constituants chimiques du plasma</b> (glucose, ions, protéines, lipides, urée…)."},
+{id:"sang-02",t:"sang",k:"f",q:"Quels sont les éléments figurés du sang ?",a:"Les <b>hématies</b> (globules rouges), les <b>leucocytes</b> (globules blancs : granulocytes, lymphocytes, monocytes) et les <b>plaquettes</b> (thrombocytes)."},
+{id:"sang-03",t:"sang",k:"q",q:"Sur un frottis, une cellule sans noyau, rose clair au centre, est :",o:["Une hématie","Un lymphocyte","Un granulocyte neutrophile","Un monocyte"],c:0,a:"Les <b>hématies</b> n'ont pas de noyau chez l'être humain ; leur forme de disque biconcave éclaircit le centre."},
+{id:"sang-04",t:"sang",k:"q",q:"Un leucocyte au noyau découpé en plusieurs lobes est :",o:["Un granulocyte (polynucléaire)","Un lymphocyte","Une hématie","Une plaquette"],c:0,a:"Les <b>granulocytes</b> ont un noyau plurilobé, d'où leur ancien nom de polynucléaires."},
+{id:"sang-05",t:"sang",k:"q",q:"Le nombre normal d'hématies chez l'adulte est d'environ :",o:["4 à 5,5 × 10¹² /L","4 à 10 × 10⁹ /L","150 à 400 × 10⁹ /L","1 à 2 × 10⁶ /L"],c:0,a:"Hématies : <b>4 à 5,5 × 10¹²/L</b>. Leucocytes : 4 à 10 × 10⁹/L. Plaquettes : 150 à 400 × 10⁹/L."},
+{id:"sang-06",t:"sang",k:"q",q:"Le nombre normal de leucocytes chez l'adulte est d'environ :",o:["4 à 10 × 10⁹ /L","4 à 5,5 × 10¹² /L","150 à 400 × 10⁹ /L","50 à 70 × 10⁹ /L"],c:0,a:"<b>4 à 10 G/L</b> (10⁹ par litre)."},
+{id:"sang-07",t:"sang",k:"f",q:"Qu'est-ce qu'une NFS ? Que donne-t-elle ?",a:"La <b>numération formule sanguine</b> (hémogramme). Étude <b>quantitative</b> (nombre d'hématies, de leucocytes, de plaquettes, taux d'hémoglobine, hématocrite) et <b>qualitative</b> (formule leucocytaire en %, taille et teneur en hémoglobine des hématies)."},
+{id:"sang-08",t:"sang",k:"q",q:"Les plaquettes interviennent dans :",o:["La coagulation","Le transport de l'O₂","La phagocytose","La production d'anticorps"],c:0,a:"Les <b>plaquettes</b> participent à l'hémostase : arrêt des saignements, coagulation."},
+{id:"sang-09",t:"sang",k:"q",q:"Une anémie se définit par :",o:["Une baisse du taux d'hémoglobine","Un excès de globules rouges","Une baisse des plaquettes","Un excès de leucocytes"],c:0,a:"<b>Anémie</b> : hémoglobine trop basse (fatigue, pâleur, essoufflement). Excès de globules rouges : polyglobulie."},
+{id:"sang-10",t:"sang",k:"f",q:"Définis : leucocytose, leucopénie, thrombopénie, polyglobulie.",a:"<b>Leucocytose</b> : excès de leucocytes · <b>leucopénie</b> : manque de leucocytes · <b>thrombopénie</b> : manque de plaquettes (risque hémorragique) · <b>polyglobulie</b> : excès d'hématies."},
+{id:"sang-11",t:"sang",k:"q",q:"Une numération de plaquettes à 60 × 10⁹/L indique :",o:["Une thrombopénie","Une thrombocytose","Une anémie","Une leucocytose"],c:0,a:"Inférieure à 150 × 10⁹/L : <b>thrombopénie</b>, avec risque de saignement."},
+{id:"sang-12",t:"sang",k:"f",q:"Qu'est-ce que l'hématocrite ?",a:"Le <b>pourcentage du volume sanguin occupé par les hématies</b>, mesuré après centrifugation : environ 40 à 45 %."},
+{id:"sang-13",t:"sang",k:"f",q:"Quels sont les principaux constituants du plasma ?",a:"<b>Eau</b> (environ 90 %), <b>protéines</b> (albumine, anticorps, fibrinogène), <b>glucose</b>, <b>lipides</b> (cholestérol, triglycérides), <b>ions</b> (Na⁺, K⁺, Ca²⁺, Cl⁻), déchets (urée, créatinine), hormones."},
+{id:"sang-14",t:"sang",k:"q",q:"La kaliémie est la concentration plasmatique de :",o:["Potassium","Sodium","Calcium","Glucose"],c:0,a:"Kali = <b>potassium</b>. Natrémie : sodium ; calcémie : calcium ; glycémie : glucose."},
+{id:"sang-15",t:"sang",k:"q",q:"La valeur normale de la natrémie est d'environ :",o:["135 à 145 mmol/L","3,5 à 5 mmol/L","2,2 à 2,6 mmol/L","0,7 à 1,1 g/L"],c:0,a:"Natrémie : <b>135 à 145 mmol/L</b>. 3,5 à 5 mmol/L : kaliémie ; 2,2 à 2,6 mmol/L : calcémie."},
+{id:"sang-16",t:"sang",k:"q",q:"Une protidémie de 45 g/L (normale : 60 à 80 g/L) est :",o:["Une hypoprotéinémie","Une hyperprotéinémie","Une hypoglycémie","Une valeur normale"],c:0,a:"Valeur sous la normale : <b>hypo</b>protéinémie (dénutrition, maladie du foie ou du rein…)."},
+{id:"sang-17",t:"sang",k:"f",q:"Que signifient les préfixes et suffixes hyper-, hypo-, -émie, -cytose, -pénie ?",a:"<b>Hyper-</b> : excès · <b>hypo-</b> : insuffisance · <b>-émie</b> : dans le sang · <b>-cytose</b> : excès de cellules · <b>-pénie</b> : manque."},
+{id:"sang-18",t:"sang",k:"f",q:"Définis le milieu intérieur.",a:"L'ensemble des <b>liquides qui baignent les cellules</b> : plasma, lymphe, liquide interstitiel."},
+{id:"sang-19",t:"sang",k:"f",q:"Définis l'homéostasie.",a:"Le <b>maintien</b> des paramètres du milieu intérieur (glycémie, température, pH, ions…) dans des <b>limites étroites</b> autour d'une valeur de référence, malgré les variations de l'environnement : un <b>équilibre dynamique</b> assuré par des systèmes de régulation."},
+{id:"sang-20",t:"sang",k:"q",q:"Pourquoi dit-on que le sang est un témoin de l'homéostasie ?",o:["Ses constituants restent dans des valeurs stables ; un écart signale un dérèglement","Il ne change jamais de composition","Il fabrique toutes les hormones","Il contient les neurones"],c:0,a:"Une valeur <b>hors des normes</b> révèle une rupture de l'homéostasie, souvent une maladie."},
+{id:"sang-21",t:"sang",k:"q",q:"Que signifie la racine « érythr(o) » ?",o:["Rouge","Blanc","Sang","Caillot"],c:0,a:"Érythr(o) = <b>rouge</b> (érythrocyte = hématie). Leuc(o) = blanc ; hémat(o) = sang ; thromb(o) = caillot."},
+{id:"sang-22",t:"sang",k:"f",q:"Que signifient hématurie, anurie et diurèse ?",a:"<b>Hématurie</b> : sang dans l'urine · <b>anurie</b> : absence d'urine · <b>diurèse</b> : volume d'urine émis (par 24 h)."},
+
+/* --- Glycémie et diabètes --- */
+{id:"gly-01",t:"gly",k:"q",q:"La glycémie normale à jeun est d'environ :",o:["0,7 à 1,1 g/L","1,26 à 2 g/L","0,1 à 0,3 g/L","3 à 5 g/L"],c:0,a:"Entre <b>0,7 et 1,1 g/L</b> environ (soit 3,9 à 6,1 mmol/L)."},
+{id:"gly-02",t:"gly",k:"f",q:"Qu'est-ce que la glycémie post-prandiale ? Comment évolue-t-elle ?",a:"La glycémie <b>après un repas</b>. Elle monte modérément (jusqu'à 1,4 g/L environ) puis revient à sa valeur de référence en 2 heures environ, grâce à l'insuline."},
+{id:"gly-03",t:"gly",k:"f",q:"Quelle expérience montre que le pancréas régule la glycémie par voie sanguine ?",a:"L'<b>ablation du pancréas</b> provoque hyperglycémie et glycosurie ; une <b>greffe</b> de pancréas sous la peau, reliée seulement aux vaisseaux sanguins, corrige ces troubles : le pancréas agit par des <b>hormones</b> transportées par le sang."},
+{id:"gly-04",t:"gly",k:"f",q:"Définis glande endocrine et hormone.",a:"<b>Glande endocrine</b> : glande qui déverse ses sécrétions (hormones) directement dans le <b>sang</b>.<br><b>Hormone</b> : messager chimique, transporté par le sang, qui agit à faible dose sur des <b>cellules cibles</b>."},
+{id:"gly-05",t:"gly",k:"f",q:"Définis cellule cible et récepteur spécifique.",a:"<b>Cellule cible</b> : cellule qui répond à une hormone car elle possède son <b>récepteur</b>.<br><b>Récepteur spécifique</b> : protéine sur laquelle seule cette hormone peut se fixer (comme une clé dans une serrure)."},
+{id:"gly-06",t:"gly",k:"q",q:"L'insuline est sécrétée par :",o:["Les cellules β des îlots de Langerhans","Les cellules α des îlots de Langerhans","Les hépatocytes","Les cellules de l'estomac"],c:0,a:"Cellules <b>β (bêta)</b> → insuline. Cellules α → glucagon."},
+{id:"gly-07",t:"gly",k:"q",q:"L'insuline est une hormone :",o:["Hypoglycémiante","Hyperglycémiante","Digestive","Sans effet sur la glycémie"],c:0,a:"Elle fait <b>baisser</b> la glycémie : c'est la seule hormone hypoglycémiante."},
+{id:"gly-08",t:"gly",k:"f",q:"Quels sont les effets de l'insuline ?",a:"Elle favorise l'<b>entrée du glucose</b> dans les cellules et son <b>stockage</b> : <b>glycogénogenèse</b> (glucose → glycogène) dans le foie et les muscles, synthèse de triglycérides dans le tissu adipeux. Résultat : la glycémie baisse."},
+{id:"gly-09",t:"gly",k:"q",q:"Quelle est la principale cellule cible du glucagon ?",o:["L'hépatocyte (cellule du foie)","La fibre musculaire","Le neurone","L'hématie"],c:0,a:"Le <b>foie</b> : seul organe qui libère du glucose dans le sang à partir de son glycogène."},
+{id:"gly-10",t:"gly",k:"f",q:"Quels sont les effets du glucagon ?",a:"Il fait <b>monter</b> la glycémie : <b>glycogénolyse</b> (glycogène → glucose) et <b>néoglucogenèse</b> dans le foie, qui libère le glucose dans le sang ; il favorise aussi la <b>lipolyse</b>."},
+{id:"gly-11",t:"gly",k:"q",q:"La glycogénolyse est :",o:["La dégradation du glycogène en glucose","La synthèse de glycogène","La fabrication de glucose à partir d'acides aminés","La dégradation des graisses"],c:0,a:"-lyse = <b>coupure</b>. Glycogénogenèse : synthèse de glycogène. Néoglucogenèse : synthèse de glucose à partir de molécules non glucidiques. Lipolyse : dégradation des graisses."},
+{id:"gly-12",t:"gly",k:"f",q:"Décris la boucle de régulation après un repas riche en sucres.",a:"Glycémie ↑ → les <b>cellules β</b> du pancréas détectent la hausse et sécrètent l'<b>insuline</b> → elle agit sur le <b>foie</b>, les <b>muscles</b> et le <b>tissu adipeux</b>, qui captent et stockent le glucose → la glycémie revient vers 1 g/L, la sécrétion d'insuline diminue."},
+{id:"gly-13",t:"gly",k:"q",q:"Le diabète est défini par une glycémie à jeun :",o:["Supérieure ou égale à 1,26 g/L, à deux reprises","Supérieure à 1 g/L une fois","Inférieure à 0,7 g/L","Supérieure à 0,5 g/L"],c:0,a:"Glycémie à jeun ≥ <b>1,26 g/L</b> (7 mmol/L) à deux dosages."},
+{id:"gly-14",t:"gly",k:"f",q:"Relie hyperglycémie, glycosurie, polyurie et polydipsie.",a:"<b>Hyperglycémie</b> → au-delà d'environ 1,8 g/L, le rein ne réabsorbe plus tout le glucose : <b>glycosurie</b> → le glucose entraîne de l'eau dans l'urine : <b>polyurie</b> → déshydratation et soif intense : <b>polydipsie</b>."},
+{id:"gly-15",t:"gly",k:"q",q:"La polydipsie est :",o:["Une soif excessive","Une émission abondante d'urine","Une faim excessive","Du glucose dans l'urine"],c:0,a:"-dipsie : <b>soif</b>. Polyurie : urines abondantes ; polyphagie : faim excessive ; glycosurie : glucose dans l'urine."},
+{id:"gly-16",t:"gly",k:"f",q:"Quelle est la cause du diabète de type 1 ?",a:"Une <b>maladie auto-immune</b> : des lymphocytes T détruisent les <b>cellules β</b> des îlots de Langerhans. Il n'y a plus d'insuline (<b>hypoinsulinémie</b>) : diabète insulinodépendant."},
+{id:"gly-17",t:"gly",k:"q",q:"Sur une coupe de pancréas d'un diabétique de type 1 récent, on observe :",o:["Des îlots infiltrés de lymphocytes, avec peu de cellules β","Des îlots plus gros que la normale","Des cellules α détruites","Un pancréas normal"],c:0,a:"L'infiltration lymphocytaire (insulite) traduit l'attaque <b>auto-immune</b> des cellules β."},
+{id:"gly-18",t:"gly",k:"f",q:"Quelle est la cause du diabète de type 2 ?",a:"Une <b>insulinorésistance</b> : les cellules cibles répondent mal à l'insuline, puis le pancréas s'épuise. Elle est favorisée par l'<b>apport excessif de glucides et de lipides</b>, le surpoids, la sédentarité et l'hérédité."},
+{id:"gly-19",t:"gly",k:"q",q:"Quel type de diabète est le plus fréquent ?",o:["Le type 2 (environ 90 %)","Le type 1 (environ 90 %)","Les deux sont aussi fréquents","Le diabète gestationnel"],c:0,a:"Le <b>type 2</b> représente environ 90 % des diabètes."},
+{id:"gly-20",t:"gly",k:"f",q:"Compare le début et le traitement des diabètes de type 1 et 2.",a:"<b>Type 1</b> : enfant ou jeune adulte, début <b>brutal</b> (polyurie, polydipsie, amaigrissement) ; traitement : <b>insuline</b> à vie.<br><b>Type 2</b> : adulte, début <b>progressif et silencieux</b> ; traitement : <b>mesures hygiéno-diététiques</b>, puis antidiabétiques oraux, puis insuline si besoin."},
+{id:"gly-21",t:"gly",k:"q",q:"Quel est le point commun aux deux types de diabète ?",o:["L'hyperglycémie","L'origine auto-immune","L'insulinorésistance","Le surpoids"],c:0,a:"Manque d'insuline (type 1) ou insuline inefficace (type 2) : dans les deux cas, <b>hyperglycémie</b>."},
+{id:"gly-22",t:"gly",k:"f",q:"Quelles sont les complications chroniques du diabète ?",a:"Atteinte des <b>petits vaisseaux</b> : <b>rétinopathie</b> (cécité), <b>néphropathie</b> (insuffisance rénale), <b>neuropathie</b>. Des <b>gros vaisseaux</b> : infarctus, AVC, artérite. Pied diabétique (plaies, amputation)."},
+{id:"gly-23",t:"gly",k:"q",q:"L'hémoglobine glyquée (HbA1c) renseigne sur :",o:["La glycémie moyenne des 3 derniers mois","La glycémie du moment","Le nombre d'hématies","La quantité d'insuline injectée"],c:0,a:"C'est l'examen de <b>suivi</b> de l'équilibre du diabète sur environ 3 mois."},
+{id:"gly-24",t:"gly",k:"f",q:"Comment prévenir le diabète de type 2 ?",a:"Par l'<b>hygiène alimentaire</b> (limiter sucres rapides et graisses, plus de fibres, fruits et légumes), une <b>activité physique</b> régulière, le maintien d'un poids normal et le dépistage des personnes à risque."},
+{id:"gly-25",t:"gly",k:"q",q:"Un diabétique traité par insuline fait un malaise avec sueurs et tremblements après avoir sauté un repas. Il s'agit probablement :",o:["D'une hypoglycémie : il faut lui donner du sucre","D'une hyperglycémie : il faut injecter de l'insuline","D'une allergie à l'insuline","D'une crise d'épilepsie sans lien"],c:0,a:"Insuline sans apport de glucose : <b>hypoglycémie</b>. Resucrage immédiat s'il est conscient."},
+{id:"org-24",t:"org",k:"f",q:"Compare le tissu épithélial et le tissu conjonctif.",a:"<b>Épithélial</b> : cellules <b>jointives</b>, très peu de matrice, pas de vaisseaux ; rôle de <b>revêtement</b> et de <b>sécrétion</b> (épiderme, muqueuses).<br><b>Conjonctif</b> : cellules <b>dispersées</b> dans une abondante <b>matrice extracellulaire</b> (fibres de collagène), souvent vascularisé ; rôle de <b>soutien</b> et de liaison (derme, tendons, os, cartilage, tissu adipeux)."},
+{id:"org-25",t:"org",k:"q",q:"Un tissu formé de cellules serrées les unes contre les autres, qui tapisse une cavité, est :",o:["Un tissu épithélial","Un tissu conjonctif","Un tissu musculaire","Un tissu osseux"],c:0,a:"Cellules <b>jointives</b>, rôle de revêtement : tissu <b>épithélial</b>."},
+{id:"org-26",t:"org",k:"f",q:"Quelle technique d'exploration pour chaque niveau d'organisation ?",a:"<ul><li>Organes : <b>imagerie médicale</b> (radiographie, scanner, IRM, échographie)</li><li>Tissus et cellules : <b>microscopie</b> (sur biopsie)</li><li>Molécules : <b>analyses biochimiques</b> (dosages sanguins ou urinaires)</li></ul>"},
+{id:"nerf-23",t:"nerf",k:"f",q:"Qu'est-ce qu'un AVC ? Quels en sont les deux types ?",a:"L'arrêt brutal de la circulation dans une partie de l'encéphale : les neurones privés d'O<sub>2</sub> meurent.<br><b>Ischémique</b> (environ 80 %) : artère bouchée par un caillot.<br><b>Hémorragique</b> : rupture d'une artère."},
+{id:"nerf-24",t:"nerf",k:"q",q:"Un AVC touchant l'aire motrice de l'hémisphère droit provoque :",o:["Une hémiplégie gauche","Une hémiplégie droite","Une paraplégie","Une tétraplégie"],c:0,a:"Les voies motrices se croisent : lésion à droite, paralysie de la moitié <b>gauche</b> du corps."},
+{id:"nerf-25",t:"nerf",k:"f",q:"Pourquoi les conséquences d'un AVC varient-elles d'un patient à l'autre ?",a:"Elles dépendent de la <b>zone</b> de l'encéphale atteinte (et de son étendue) : aire motrice → hémiplégie ; aire sensitive → perte de sensibilité, paresthésies ; aires du langage → aphasie ; zones de la mémoire → amnésie ; aire visuelle → troubles de la vision."},
+{id:"nerf-26",t:"nerf",k:"q",q:"Pourquoi fait-on un scanner ou une IRM en urgence devant un AVC ?",o:["Pour distinguer un AVC ischémique d'un AVC hémorragique avant de traiter","Pour mesurer la glycémie","Pour voir les fractures du crâne uniquement","Ce n'est pas utile"],c:0,a:"La <b>thrombolyse</b> dissout le caillot d'un AVC ischémique, mais elle aggraverait un AVC hémorragique."},
+{id:"nerf-27",t:"nerf",k:"f",q:"Quels sont les signes d'alerte d'un AVC et la conduite à tenir ?",a:"<b>V</b>isage paralysé (bouche déviée), <b>I</b>nertie (faiblesse) d'un membre, <b>T</b>rouble de la parole : <b>E</b>n urgence, appeler le <b>15</b>. Chaque minute compte."},
+{id:"nerf-28",t:"nerf",k:"f",q:"Définis paresthésie, aphasie, amnésie.",a:"<b>Paresthésie</b> : sensation anormale (fourmillements, picotements, engourdissement) · <b>aphasie</b> : trouble du langage · <b>amnésie</b> : perte de mémoire."},
+{id:"nerf-29",t:"nerf",k:"f",q:"Quels sont les traitements d'un AVC ischémique ?",a:"En urgence : <b>thrombolyse</b> (médicament qui dissout le caillot, dans les 4 h 30) ou <b>thrombectomie</b> (retrait du caillot par cathéter). Puis <b>rééducation</b> (kiné, orthophonie) et prévention des récidives : antiagrégants plaquettaires, contrôle de la tension, arrêt du tabac."},
+{id:"neu-18",t:"neu",k:"q",q:"La transmission à la synapse neuromusculaire est :",o:["Chimique et à sens unique","Électrique et dans les deux sens","Hormonale","Mécanique"],c:0,a:"Par un <b>neurotransmetteur</b> (acétylcholine) libéré par le neurone et reçu par la fibre musculaire : un seul sens, avec un petit délai synaptique."},
+{id:"neu-19",t:"neu",k:"f",q:"Quels sont les constituants de la jonction neuromusculaire ?",a:"La <b>terminaison du motoneurone</b> (élément présynaptique, avec des vésicules d'acétylcholine), la <b>fente synaptique</b>, et la <b>membrane de la fibre musculaire</b> (élément postsynaptique, avec les récepteurs à l'acétylcholine)."},
+{id:"ali-26",t:"ali",k:"f",q:"Qu'est-ce que le bilan énergétique ? Que se passe-t-il s'il est positif ?",a:"<b>Bilan = apports − dépenses</b> (métabolisme de base, activité physique, digestion, croissance). S'il est durablement <b>positif</b>, l'excès est stocké sous forme de <b>graisses</b> : prise de poids, jusqu'à l'obésité."},
+{id:"ali-27",t:"ali",k:"q",q:"Un repas apporte 50 g de glucides, 20 g de lipides et 30 g de protides. Son apport énergétique est d'environ :",o:["500 kcal","400 kcal","900 kcal","100 kcal"],c:0,a:"50×4 + 20×9 + 30×4 = 200 + 180 + 120 = <b>500 kcal</b>."},
+{id:"dig-25",t:"dig",k:"f",q:"Qu'est-ce qu'une malabsorption ? Donne deux causes possibles.",a:"Un <b>défaut d'absorption</b> intestinale d'un ou plusieurs nutriments. Causes : un défaut de <b>digestion</b> (enzyme absente, comme la lactase dans l'intolérance au lactose) ou une atteinte de la <b>muqueuse</b> (villosités détruites, comme dans la maladie cœliaque)."},
+{id:"dig-26",t:"dig",k:"f",q:"Que sont un polype et un ulcère ?",a:"<b>Polype</b> : excroissance de la muqueuse (côlon par exemple), qui peut devenir cancéreuse : on le retire lors d'une coloscopie.<br><b>Ulcère</b> : perte de substance (plaie) de la muqueuse, par exemple de l'estomac ou du duodénum."},
+
+/* --- Cœur et circulation --- */
+{id:"car-01",t:"car",k:"f",q:"Quelles sont les quatre cavités du cœur et leur rôle ?",a:"Deux <b>oreillettes</b> (en haut), qui reçoivent le sang des <b>veines</b> ; deux <b>ventricules</b> (en bas), qui l'éjectent dans les <b>artères</b>. Le <b>septum</b> sépare le cœur droit du cœur gauche."},
+{id:"car-02",t:"car",k:"q",q:"Quelle cavité a la paroi la plus épaisse ?",o:["Le ventricule gauche","Le ventricule droit","L'oreillette droite","L'oreillette gauche"],c:0,a:"Le <b>ventricule gauche</b> propulse le sang dans tout le corps (grande circulation), à haute pression."},
+{id:"car-03",t:"car",k:"q",q:"L'aorte part :",o:["Du ventricule gauche","Du ventricule droit","De l'oreillette gauche","De l'oreillette droite"],c:0,a:"<b>Ventricule gauche → aorte</b> ; ventricule droit → artère pulmonaire."},
+{id:"car-04",t:"car",k:"f",q:"Quel est le rôle des valvules cardiaques ?",a:"Imposer au sang un <b>sens unique</b> : les valvules <b>auriculo-ventriculaires</b> (tricuspide, mitrale) empêchent le retour vers les oreillettes ; les valvules <b>sigmoïdes</b> empêchent le retour des artères vers les ventricules."},
+{id:"car-05",t:"car",k:"q",q:"Les artères qui nourrissent le myocarde sont :",o:["Les artères coronaires","Les artères pulmonaires","Les veines caves","Les carotides"],c:0,a:"Les <b>coronaires</b> naissent de l'aorte et irriguent le muscle cardiaque."},
+{id:"car-06",t:"car",k:"f",q:"Décris les trois phases de la révolution cardiaque.",a:"<ol><li><b>Systole auriculaire</b> : contraction des oreillettes, remplissage final des ventricules</li><li><b>Systole ventriculaire</b> : contraction des ventricules, fermeture des valvules auriculo-ventriculaires, éjection dans les artères</li><li><b>Diastole générale</b> : relâchement, remplissage du cœur</li></ol>"},
+{id:"car-07",t:"car",k:"q",q:"Pendant la systole ventriculaire :",o:["Les valvules auriculo-ventriculaires sont fermées et les sigmoïdes ouvertes","Toutes les valvules sont ouvertes","Les sigmoïdes sont fermées","Les oreillettes se contractent"],c:0,a:"Le sang ne peut pas remonter vers les oreillettes ; il sort par les <b>sigmoïdes</b> vers l'aorte et l'artère pulmonaire."},
+{id:"car-08",t:"car",k:"f",q:"Comment calcule-t-on le débit cardiaque ?",a:"<b>DC = fC × VES</b> (fréquence cardiaque × volume d'éjection systolique). Au repos : 70 battements/min × 70 mL ≈ <b>5 L/min</b>."},
+{id:"car-09",t:"car",k:"q",q:"Un cœur bat 80 fois par minute avec un VES de 75 mL. Son débit est de :",o:["6 L/min","5 L/min","155 mL/min","60 L/min"],c:0,a:"80 × 75 = 6 000 mL/min = <b>6 L/min</b>."},
+{id:"car-10",t:"car",k:"f",q:"Comment détermine-t-on le volume d'éjection systolique ?",a:"<b>VES = volume du ventricule en fin de diastole − volume en fin de systole</b>. Exemple : 120 mL − 50 mL = 70 mL."},
+{id:"car-11",t:"car",k:"f",q:"Qu'est-ce que l'automatisme cardiaque ? Où naît-il ?",a:"Le cœur se contracte <b>seul</b>, rythmiquement, même isolé du corps. Le rythme naît dans le <b>tissu nodal</b>, d'abord dans le <b>nœud sinusal</b> (oreillette droite), le pacemaker naturel."},
+{id:"car-12",t:"car",k:"q",q:"Dans quel ordre l'excitation parcourt-elle le tissu nodal ?",o:["Nœud sinusal, nœud auriculo-ventriculaire, faisceau de His, réseau de Purkinje","Faisceau de His, nœud sinusal, réseau de Purkinje, nœud auriculo-ventriculaire","Réseau de Purkinje, faisceau de His, nœud sinusal","Nœud auriculo-ventriculaire, nœud sinusal, faisceau de His"],c:0,a:"Des oreillettes vers les ventricules : <b>sinusal → auriculo-ventriculaire → His → Purkinje</b>."},
+{id:"car-13",t:"car",k:"f",q:"Décris la petite et la grande circulation.",a:"<b>Petite (pulmonaire)</b> : ventricule droit → artère pulmonaire → poumons → veines pulmonaires → oreillette gauche.<br><b>Grande (générale)</b> : ventricule gauche → aorte → organes → veines caves → oreillette droite."},
+{id:"car-14",t:"car",k:"q",q:"L'artère pulmonaire transporte du sang :",o:["Pauvre en O₂, du cœur vers les poumons","Riche en O₂, des poumons vers le cœur","Riche en O₂, vers les organes","Pauvre en O₂, des organes vers le cœur"],c:0,a:"Une artère part du cœur, quel que soit son contenu : l'artère pulmonaire amène le sang <b>pauvre en O₂</b> aux poumons."},
+{id:"car-15",t:"car",k:"f",q:"Compare la paroi des artères, des veines et des capillaires.",a:"<b>Artères</b> : paroi épaisse, élastique et musculaire (haute pression).<br><b>Veines</b> : paroi plus fine, peu élastique, avec des <b>valvules</b> (retour au cœur).<br><b>Capillaires</b> : une seule couche de cellules, très fine, adaptée aux <b>échanges</b>."},
+{id:"car-16",t:"car",k:"q",q:"Les échanges entre le sang et les cellules se font au niveau :",o:["Des capillaires","Des artères","Des veines","Du cœur"],c:0,a:"Leur paroi d'une seule couche de cellules permet le passage de l'O₂, des nutriments et des déchets."},
+{id:"car-17",t:"car",k:"f",q:"Que représentent les deux chiffres de la tension artérielle ?",a:"La <b>pression systolique</b> (maximale, pendant la contraction des ventricules), environ 12 cmHg, et la <b>pression diastolique</b> (minimale, pendant le relâchement), environ 8 cmHg : 12/8."},
+{id:"car-18",t:"car",k:"q",q:"Une tension de 16/10 mesurée à plusieurs reprises indique :",o:["Une hypertension artérielle","Une hypotension","Une tension normale","Une tachycardie"],c:0,a:"Hypertension : <b>14/9 ou plus</b> de façon répétée."},
+{id:"car-19",t:"car",k:"f",q:"Décris l'arc réflexe qui corrige une baisse de pression après une hémorragie.",a:"<b>Barorécepteurs</b> (crosse aortique, sinus carotidiens) détectent la baisse → <b>nerfs sensitifs</b> → <b>centre bulbaire</b> → moins d'activité du nerf vague (parasympathique), plus d'activité <b>orthosympathique</b> → le cœur accélère et se contracte plus fort, les vaisseaux se resserrent → la pression remonte."},
+{id:"car-20",t:"car",k:"q",q:"Les barorécepteurs sont sensibles :",o:["À la pression artérielle","Au taux de glucose","À la lumière","Au taux de CO₂ seulement"],c:0,a:"Bar(o) = <b>pression</b>. Ils sont situés dans la crosse aortique et les sinus carotidiens."},
+{id:"car-21",t:"car",k:"q",q:"La stimulation du nerf vague provoque :",o:["Un ralentissement du cœur","Une accélération du cœur","Une hausse de la tension","Une contraction des muscles squelettiques"],c:0,a:"Le nerf vague (parasympathique) est <b>cardiomodérateur</b> ; l'orthosympathique est cardioaccélérateur."},
+{id:"car-22",t:"car",k:"f",q:"Donne le sens de : angi(o), phléb(o), artéri(o), vas(o), bar(o).",a:"Angi(o) : <b>vaisseau</b> · phléb(o) : <b>veine</b> · artéri(o) : <b>artère</b> · vas(o) : <b>vaisseau</b> · bar(o) : <b>pression</b>."},
+
+/* --- Explorations et pathologies cardiovasculaires --- */
+{id:"cvp-01",t:"cvp",k:"f",q:"Que représentent l'onde P, le complexe QRS et l'onde T d'un ECG ?",a:"<b>P</b> : dépolarisation des oreillettes (avant leur systole).<br><b>QRS</b> : dépolarisation des ventricules (avant leur systole).<br><b>T</b> : repolarisation des ventricules."},
+{id:"cvp-02",t:"cvp",k:"q",q:"Sur un ECG, l'intervalle entre deux ondes R est de 0,6 s. La fréquence cardiaque est de :",o:["100 battements/min","60 battements/min","36 battements/min","120 battements/min"],c:0,a:"fC = 60 ÷ 0,6 = <b>100</b> battements/min."},
+{id:"cvp-03",t:"cvp",k:"q",q:"L'ECG enregistre :",o:["L'activité électrique du cœur","Le débit sanguin","Les bruits du cœur","La forme des cavités"],c:0,a:"Des électrodes cutanées captent l'<b>activité électrique</b> du cœur."},
+{id:"cvp-04",t:"cvp",k:"f",q:"Quel est le principe de l'échographie ?",a:"Une sonde émet des <b>ultrasons</b> ; ils sont réfléchis (échos) différemment selon les tissus, et transformés en images. Examen <b>sans danger</b> (pas de rayonnement ionisant), même pendant la grossesse."},
+{id:"cvp-05",t:"cvp",k:"q",q:"Le Doppler permet de mesurer :",o:["La vitesse et le sens du flux sanguin","L'activité électrique du cœur","La radioactivité du myocarde","La glycémie"],c:0,a:"Il repère une <b>sténose</b> (accélération du flux), un reflux ou une thrombose."},
+{id:"cvp-06",t:"cvp",k:"f",q:"Quel est le principe de l'angiographie ? Quel est son intérêt ?",a:"Une <b>radiographie</b> réalisée après injection d'un <b>produit de contraste iodé</b> dans les vaisseaux. Elle montre leur lumière : localisation d'une <b>sténose</b> ou d'une occlusion (coronarographie). On peut traiter dans le même temps (angioplastie, stent)."},
+{id:"cvp-07",t:"cvp",k:"f",q:"Quel est le principe de la scintigraphie myocardique ?",a:"On injecte un <b>traceur faiblement radioactif</b> qui se fixe sur le myocarde bien irrigué ; une <b>gamma-caméra</b> détecte le rayonnement. Les zones mal irriguées (ischémie, nécrose) apparaissent peu marquées."},
+{id:"cvp-08",t:"cvp",k:"f",q:"Décris les étapes de la formation d'une plaque d'athérome.",a:"<ol><li>Lésion de l'<b>endothélium</b>, entrée du <b>LDL-cholestérol</b> dans la paroi</li><li>Entrée de <b>monocytes</b> → macrophages gorgés de lipides : <b>cellules spumeuses</b></li><li>Formation d'une <b>chape fibreuse</b> : la plaque grossit, l'artère se rétrécit (sténose)</li><li>Rupture possible : <b>thrombose</b></li></ol>"},
+{id:"cvp-09",t:"cvp",k:"q",q:"Les cellules spumeuses de la plaque d'athérome sont :",o:["Des macrophages gorgés de cholestérol","Des hématies déformées","Des plaquettes","Des cellules cancéreuses"],c:0,a:"Des <b>monocytes</b> devenus macrophages, remplis de LDL oxydé."},
+{id:"cvp-10",t:"cvp",k:"f",q:"Quelles sont les conséquences de l'athérosclérose selon l'artère atteinte ?",a:"<ul><li>Coronaires : <b>angor</b>, <b>infarctus du myocarde</b></li><li>Artères cérébrales, carotides : <b>AVC</b></li><li>Artères des jambes : <b>artérite</b> (douleur à la marche)</li><li>Aorte : <b>anévrisme</b></li></ul>"},
+{id:"cvp-11",t:"cvp",k:"f",q:"Cite les principaux facteurs de risque de l'athérosclérose et les mesures de prévention.",a:"<b>Facteurs</b> : tabac, hypercholestérolémie, hypertension, diabète, obésité, sédentarité, âge, sexe masculin, hérédité.<br><b>Prévention</b> : arrêt du tabac, alimentation pauvre en graisses saturées, activité physique, contrôle de la tension, du cholestérol et de la glycémie."},
+{id:"cvp-12",t:"cvp",k:"q",q:"Quelle différence entre angor et infarctus du myocarde ?",o:["Angor : ischémie transitoire ; infarctus : nécrose du myocarde par une coronaire bouchée","Ce sont des synonymes","Angor : coronaire bouchée ; infarctus : coronaire rétrécie","Angor : maladie des valvules"],c:0,a:"Dans l'angor, la coronaire est <b>rétrécie</b> ; dans l'infarctus, elle est <b>bouchée</b> et le myocarde meurt."},
+{id:"cvp-13",t:"cvp",k:"f",q:"Compare la douleur de l'angor et celle de l'infarctus.",a:"<b>Angor</b> : douleur thoracique en étau, <b>à l'effort</b>, qui cède au <b>repos</b> et à la trinitrine en quelques minutes.<br><b>Infarctus</b> : même siège (irradiant bras gauche, mâchoire), plus intense, <b>prolongée</b> (plus de 20 min), même au repos, <b>ne cède pas</b> à la trinitrine ; sueurs, angoisse."},
+{id:"cvp-14",t:"cvp",k:"f",q:"Quels examens confirment un infarctus du myocarde ?",a:"L'<b>ECG</b> (sus-décalage du segment ST, puis onde Q) et le dosage sanguin des <b>marqueurs cardiaques</b> (troponine, enzymes cardiaques) libérés par les cellules nécrosées."},
+{id:"cvp-15",t:"cvp",k:"q",q:"Pourquoi la troponine augmente-t-elle dans le sang lors d'un infarctus ?",o:["Elle est libérée par les cellules du myocarde qui meurent","Elle est fabriquée par le foie en réponse au stress","Elle vient des plaquettes du caillot","Elle est sécrétée par le pancréas"],c:0,a:"Les cellules <b>nécrosées</b> libèrent leur contenu, dont la troponine."},
+{id:"cvp-16",t:"cvp",k:"f",q:"Quels sont les traitements de l'infarctus du myocarde ?",a:"Urgence (15) : rouvrir l'artère par <b>angioplastie</b> avec pose d'un <b>stent</b>, ou par <b>thrombolyse</b> ; antiagrégants plaquettaires, anticoagulants ; parfois <b>pontage</b>. Ensuite réadaptation et contrôle des facteurs de risque."},
+{id:"cvp-17",t:"cvp",k:"q",q:"Un stent est :",o:["Un petit ressort qui maintient une artère ouverte","Un médicament qui dissout le caillot","Un pacemaker","Une valve cardiaque artificielle"],c:0,a:"Posé lors d'une <b>angioplastie</b>, il empêche l'artère de se refermer."},
+{id:"cvp-18",t:"cvp",k:"f",q:"Définis ischémie, nécrose, sténose, thrombose et embolie.",a:"<b>Ischémie</b> : manque d'apport sanguin · <b>nécrose</b> : mort de cellules · <b>sténose</b> : rétrécissement · <b>thrombose</b> : formation d'un caillot dans un vaisseau · <b>embolie</b> : obstruction par un caillot venu d'ailleurs."},
+{id:"cvp-19",t:"cvp",k:"q",q:"Un anévrisme est :",o:["Une dilatation localisée d'une artère","Un rétrécissement d'une artère","Un caillot","Un rythme cardiaque irrégulier"],c:0,a:"Une <b>dilatation</b> qui risque de se rompre. Rétrécissement : sténose ; rythme irrégulier : arythmie."},
+{id:"cvp-20",t:"cvp",k:"f",q:"Définis fibrose, sclérose et arythmie.",a:"<b>Fibrose</b> : remplacement d'un tissu par du tissu fibreux (cicatrice d'infarctus) · <b>sclérose</b> : durcissement d'un tissu · <b>arythmie</b> : rythme cardiaque irrégulier."},
+
+/* --- Appareil respiratoire --- */
+{id:"res-01",t:"res",k:"f",q:"Cite dans l'ordre les voies aériennes, du nez aux alvéoles.",a:"Fosses nasales → pharynx → larynx → <b>trachée</b> → <b>bronches</b> → <b>bronchioles</b> → <b>alvéoles pulmonaires</b>."},
+{id:"res-02",t:"res",k:"q",q:"Les échanges gazeux se font au niveau :",o:["Des alvéoles pulmonaires","De la trachée","Des bronches","Du larynx"],c:0,a:"Les <b>alvéoles</b>, entourées de capillaires."},
+{id:"res-03",t:"res",k:"f",q:"Quel est le rôle du cartilage, du mucus et des cils dans la trachée et les bronches ?",a:"Le <b>cartilage</b> maintient le conduit ouvert. Le <b>mucus</b> piège poussières et microbes, que les <b>cils</b> remontent vers le pharynx : c'est l'escalator mucociliaire, une barrière de défense."},
+{id:"res-04",t:"res",k:"q",q:"La paroi des bronchioles se distingue de celle des bronches par :",o:["L'absence de cartilage et un muscle lisse abondant","La présence d'anneaux de cartilage","L'absence de muscle","Une paroi beaucoup plus épaisse"],c:0,a:"Le <b>muscle lisse</b> règle leur diamètre : c'est lui qui se contracte dans l'asthme."},
+{id:"res-05",t:"res",k:"f",q:"Quelles caractéristiques de la barrière alvéolo-capillaire favorisent les échanges ?",a:"Une paroi <b>très fine</b> (moins de 1 µm : épithélium alvéolaire + endothélium), une <b>surface immense</b> (environ 100 à 150 m²) et un réseau de <b>capillaires</b> très dense."},
+{id:"res-06",t:"res",k:"q",q:"Aux poumons, l'O₂ passe de l'air alvéolaire au sang car :",o:["Sa pression partielle est plus élevée dans l'air alvéolaire que dans le sang","Il est pompé par les hématies","Sa pression est plus élevée dans le sang","Le cœur l'aspire"],c:0,a:"Les gaz <b>diffusent</b> de la zone de pression partielle la plus élevée vers la plus faible."},
+{id:"res-07",t:"res",k:"f",q:"Dans quel sens se font les échanges de gaz aux tissus ? Pourquoi ?",a:"L'<b>O₂</b> passe du sang aux cellules et le <b>CO₂</b> des cellules au sang : les cellules consomment l'O₂ et produisent du CO₂ (respiration cellulaire), donc leurs pressions partielles y sont respectivement faible et élevée."},
+{id:"res-08",t:"res",k:"q",q:"Le dioxygène est transporté dans le sang principalement :",o:["Fixé sur l'hémoglobine des hématies","Dissous dans le plasma","Sous forme d'hydrogénocarbonate","Fixé sur les plaquettes"],c:0,a:"Environ <b>98 %</b> sur l'hémoglobine (oxyhémoglobine), 2 % dissous."},
+{id:"res-09",t:"res",k:"f",q:"Décris la structure de l'hémoglobine et le site de fixation de l'O₂.",a:"Une protéine de <b>4 chaînes</b> (globines), chacune associée à un <b>hème</b> contenant un atome de <b>fer</b>. Chaque fer fixe une molécule d'O₂ : <b>4 O₂</b> par hémoglobine."},
+{id:"res-10",t:"res",k:"q",q:"Quels facteurs diminuent l'affinité de l'hémoglobine pour l'O₂ ?",o:["Hausse du CO₂, baisse du pH, hausse de la température","Baisse du CO₂, hausse du pH, baisse de la température","Uniquement la hausse du glucose","Aucun facteur"],c:0,a:"Ce sont les conditions d'un <b>muscle actif</b> : l'hémoglobine y libère davantage d'O₂."},
+{id:"res-11",t:"res",k:"f",q:"Pourquoi la modulation de l'affinité de l'hémoglobine est-elle utile pendant un effort ?",a:"Le muscle actif produit du <b>CO₂</b>, s'<b>acidifie</b> et se <b>réchauffe</b> : l'hémoglobine y lâche plus facilement son O₂. Le muscle reçoit donc <b>plus d'O₂</b> quand il en a le plus besoin."},
+{id:"res-12",t:"res",k:"q",q:"Le CO₂ est transporté dans le sang surtout :",o:["Sous forme d'ions hydrogénocarbonate dans le plasma","Fixé sur le fer de l'hémoglobine","Dans les plaquettes","Sous forme de glucose"],c:0,a:"Environ 70 % en <b>HCO₃⁻</b> dans le plasma, 20 % sur l'hémoglobine, le reste dissous."},
+{id:"res-13",t:"res",k:"f",q:"Écris le bilan de la respiration cellulaire et donne sa localisation.",a:"<b>Glucose + O₂ → CO₂ + H₂O + énergie (ATP)</b>, dans les <b>mitochondries</b>."},
+{id:"res-14",t:"res",k:"f",q:"Qu'est-ce que la capacité vitale ? Comment la calcule-t-on ?",a:"Le volume maximal d'air mobilisable en une respiration forcée. <b>CV = VRI + VC + VRE</b> (environ 4 à 5 L chez l'adulte)."},
+{id:"res-15",t:"res",k:"q",q:"Le volume courant au repos est d'environ :",o:["0,5 L","2,5 L","5 L","1,2 L"],c:0,a:"<b>0,5 L</b> par respiration au repos."},
+{id:"res-16",t:"res",k:"q",q:"Sur un spirogramme, VRI = 3 L, VC = 0,5 L, VRE = 1,2 L. La capacité vitale vaut :",o:["4,7 L","3,5 L","5,9 L","1,7 L"],c:0,a:"3 + 0,5 + 1,2 = <b>4,7 L</b>."},
+{id:"res-17",t:"res",k:"f",q:"Qu'est-ce que le VEMS ? Quand diminue-t-il ?",a:"Le <b>volume expiré maximal en une seconde</b> lors d'une expiration forcée (environ 80 % de la CV). Il diminue quand les bronches sont <b>rétrécies</b> : asthme, BPCO."},
+{id:"res-18",t:"res",k:"f",q:"Quels sont les signes cliniques d'une crise d'asthme ?",a:"<b>Gêne respiratoire</b> (dyspnée) surtout à l'expiration, <b>sifflements</b>, toux, oppression thoracique, souvent la nuit ; dans les crises graves, cyanose."},
+{id:"res-19",t:"res",k:"f",q:"Quels mécanismes réduisent le calibre des bronches dans l'asthme ?",a:"<b>Bronchoconstriction</b> (contraction du muscle lisse), <b>œdème</b> de la muqueuse inflammatoire et excès de <b>mucus</b>, sur fond d'<b>inflammation chronique</b>."},
+{id:"res-20",t:"res",k:"q",q:"Le traitement de la crise d'asthme repose sur :",o:["Un bronchodilatateur inhalé","Un antibiotique","Une insuline","Un anticoagulant"],c:0,a:"Le <b>bronchodilatateur</b> relâche le muscle lisse bronchique ; le traitement de fond repose sur les corticoïdes inhalés (anti-inflammatoires)."},
+{id:"res-21",t:"res",k:"f",q:"Cite des facteurs déclenchants de l'asthme et des mesures de prévention.",a:"<b>Facteurs</b> : allergènes (acariens, pollens, poils), tabac, pollution, infections, effort, froid.<br><b>Prévention</b> : éviter les allergènes et le tabac (aérer, housses anti-acariens), traitement de fond régulier."},
+{id:"res-22",t:"res",k:"f",q:"Cite les principaux constituants de la fumée de tabac et leurs effets.",a:"<ul><li><b>Nicotine</b> : dépendance, vasoconstriction, accélération du cœur</li><li><b>Monoxyde de carbone</b> : se fixe sur l'hémoglobine à la place de l'O₂</li><li><b>Goudrons</b> : cancérigènes</li><li><b>Irritants</b> : paralysent les cils, bronchite chronique, BPCO</li></ul>"},
+{id:"res-23",t:"res",k:"q",q:"Quel constituant de la fumée de tabac réduit le transport d'O₂ ?",o:["Le monoxyde de carbone","La nicotine","Les goudrons","La vapeur d'eau"],c:0,a:"Le <b>CO</b> se fixe sur l'hémoglobine bien plus fortement que l'O₂."},
+{id:"res-24",t:"res",k:"q",q:"La substance du tabac responsable de la dépendance est :",o:["La nicotine","Le monoxyde de carbone","Les goudrons","Le dioxyde de carbone"],c:0,a:"La <b>nicotine</b>."},
+{id:"res-25",t:"res",k:"f",q:"Définis cyanose, hémoptysie, expectorations, dyspnée.",a:"<b>Cyanose</b> : coloration bleue de la peau et des lèvres (manque d'O₂) · <b>hémoptysie</b> : crachat de sang d'origine respiratoire · <b>expectorations</b> : crachats · <b>dyspnée</b> : difficulté à respirer."},
+{id:"res-26",t:"res",k:"q",q:"Que désigne la racine « rhin(o) » ?",o:["Le nez","Le rein","La gorge","La trachée"],c:0,a:"Rhin(o) = <b>nez</b> (rhinite). Rein : néphr(o) ; trachée : traché(o) ; larynx : laryng(o)."}
 
 ];
 
@@ -1020,7 +2039,40 @@ const DIAG = [
 {t:"grin",q:"Le virus de la grippe se transmet surtout :",o:["Par voie aérienne et par les mains","Par la nourriture","Par le sang","Par les piqûres de moustiques"],c:0,a:"Gouttelettes, aérosols et mains contaminées : d'où l'intérêt des <b>gestes barrières</b>."},
 {t:"grac",q:"Les anticorps sont sécrétés par :",o:["Les plasmocytes","Les lymphocytes T8","Les macrophages","Les mastocytes"],c:0,a:"Les <b>plasmocytes</b> proviennent de la différenciation des lymphocytes B activés."},
 {t:"grac",q:"Les cellules infectées par un virus sont détruites par :",o:["Les lymphocytes T cytotoxiques","Les anticorps seuls","Les hématies","Les lymphocytes B"],c:0,a:"Les <b>LT cytotoxiques</b>, issus des LT8, provoquent la cytolyse des cellules infectées."},
-{t:"grac",q:"La vaccination repose sur :",o:["La mémoire immunitaire","La réaction inflammatoire","Les antibiotiques","La phagocytose seule"],c:0,a:"Le vaccin provoque une réponse primaire et la formation de <b>cellules mémoire</b>."}
+{t:"grac",q:"La vaccination repose sur :",o:["La mémoire immunitaire","La réaction inflammatoire","Les antibiotiques","La phagocytose seule"],c:0,a:"Le vaccin provoque une réponse primaire et la formation de <b>cellules mémoire</b>."},
+{t:"org",q:"Le plan de coupe qui sépare le haut et le bas du corps est le plan :",o:["Transversal (axial)","Sagittal","Frontal","Médian"],c:0,a:"Le plan <b>transversal</b> est horizontal ; c'est celui des coupes de scanner."},
+{t:"org",q:"Un tissu est :",o:["Un ensemble de cellules semblables qui assurent une même fonction","Un ensemble d'organes","Un organite de la cellule","Une molécule"],c:0,a:"Plusieurs <b>tissus</b> forment un organe ; plusieurs organes, un appareil."},
+{t:"org",q:"Les ribosomes assurent :",o:["La synthèse des protéines","La production d'énergie","La digestion intracellulaire","Le stockage de l'ADN"],c:0,a:"<b>Ribosomes</b> : synthèse des protéines. Mitochondries : énergie. Lysosomes : digestion. Noyau : ADN."},
+{t:"loc",q:"Sur une radiographie, les os apparaissent :",o:["Blancs, car ils absorbent les rayons X","Noirs, car ils laissent passer les rayons X","Invisibles","Gris comme les muscles"],c:0,a:"Denses et riches en calcium, les os sont <b>radio-opaques</b>."},
+{t:"loc",q:"Ce qui relie un muscle à un os est :",o:["Un tendon","Un ligament","Un cartilage","La capsule articulaire"],c:0,a:"<b>Tendon</b> : muscle → os. <b>Ligament</b> : os → os."},
+{t:"loc",q:"La coxarthrose est :",o:["Une usure dégénérative du cartilage de la hanche","Une infection du genou","Une fracture du col du fémur","Une inflammation d'un tendon"],c:0,a:"Arthrose (maladie <b>dégénérative</b>) de la hanche (cox-)."},
+{t:"nerf",q:"Le système nerveux central comprend :",o:["L'encéphale et la moelle épinière","Les nerfs et les ganglions","Le cerveau seul","La moelle osseuse et les nerfs"],c:0,a:"SNC : <b>encéphale + moelle épinière</b>. Les nerfs forment le SNP."},
+{t:"nerf",q:"Quel examen d'imagerie n'utilise pas de rayons X ?",o:["L'IRM","Le scanner","La radiographie","La mammographie"],c:0,a:"L'<b>IRM</b> utilise un champ magnétique et des ondes radio."},
+{t:"nerf",q:"Une section de la moelle épinière au niveau lombaire provoque :",o:["Une paraplégie","Une tétraplégie","Une hémiplégie","Une aphasie"],c:0,a:"Paralysie des membres <b>inférieurs</b> : paraplégie."},
+{t:"neu",q:"Sur un axone, au-dessus du seuil, l'amplitude du potentiel d'action :",o:["Est toujours la même","Augmente avec l'intensité de stimulation","Diminue avec la distance","Dépend de la durée de stimulation"],c:0,a:"Loi du <b>tout ou rien</b> ; l'intensité est codée en fréquence."},
+{t:"neu",q:"Lors de la contraction, le sarcomère raccourcit car :",o:["L'actine glisse entre les filaments de myosine","Les filaments de myosine se raccourcissent","Les fibres musculaires se divisent","Les tendons se contractent"],c:0,a:"<b>Glissement</b> des filaments, qui gardent leur longueur."},
+{t:"neu",q:"Le neurotransmetteur de la plaque motrice est :",o:["L'acétylcholine","Le glucagon","Le calcium","La dystrophine"],c:0,a:"L'<b>acétylcholine</b>, dégradée ensuite par l'acétylcholinestérase."},
+{t:"ali",q:"Lequel est un polymère ?",o:["L'amidon","Le glucose","Le saccharose","Le glycérol"],c:0,a:"L'<b>amidon</b> est un enchaînement de nombreuses molécules de glucose. Le saccharose est un dimère."},
+{t:"ali",q:"Une personne de 1,60 m et 64 kg a un IMC de :",o:["25","40","20","32"],c:0,a:"64 ÷ (1,6 × 1,6) = 64 ÷ 2,56 = <b>25</b>."},
+{t:"ali",q:"Un triglycéride est formé de :",o:["Un glycérol et trois acides gras","Trois glucoses","Trois acides aminés","Un glucose et trois acides gras"],c:0,a:"<b>Glycérol + 3 acides gras</b> ; c'est un lipide hydrophobe."},
+{t:"dig",q:"Le produit final de la digestion des protéines est :",o:["Les acides aminés","Le glucose","Les acides gras","Le glycérol"],c:0,a:"Protéines → <b>acides aminés</b>."},
+{t:"dig",q:"L'absorption des nutriments se fait surtout dans :",o:["L'intestin grêle","L'estomac","L'œsophage","Le rectum"],c:0,a:"L'<b>intestin grêle</b>, grâce à ses villosités et sa grande surface."},
+{t:"dig",q:"Dans l'alactasie, le symptôme principal après avoir bu du lait est :",o:["Une diarrhée","Une constipation","Une hypoglycémie","Une fièvre"],c:0,a:"Le lactose non absorbé retient l'eau dans l'intestin : <b>diarrhée</b>, avec ballonnements."},
+{t:"sang",q:"Une baisse du nombre de leucocytes s'appelle :",o:["Une leucopénie","Une leucocytose","Une anémie","Une thrombopénie"],c:0,a:"-pénie : <b>manque</b>. Leucocytose : excès."},
+{t:"sang",q:"Le dosage du glucose et des ions du plasma est un examen :",o:["Biochimique","Hématologique","Radiologique","Histologique"],c:0,a:"Les constituants chimiques du plasma relèvent des examens <b>biochimiques</b>."},
+{t:"sang",q:"L'homéostasie est :",o:["Le maintien des paramètres du milieu intérieur autour de valeurs stables","L'arrêt d'un saignement","La production des cellules sanguines","La digestion des aliments"],c:0,a:"Un <b>équilibre dynamique</b> du milieu intérieur, assuré par des régulations."},
+{t:"gly",q:"L'hormone qui fait baisser la glycémie est :",o:["L'insuline","Le glucagon","L'adrénaline","Le cortisol"],c:0,a:"L'<b>insuline</b>, sécrétée par les cellules β du pancréas."},
+{t:"gly",q:"Le diabète de type 1 est dû à :",o:["La destruction auto-immune des cellules β","Une insulinorésistance liée au surpoids","Un excès de glucagon","Un manque de lactase"],c:0,a:"Maladie <b>auto-immune</b> : plus d'insuline."},
+{t:"gly",q:"La présence de glucose dans l'urine s'appelle :",o:["Glycosurie","Glycémie","Polyurie","Polydipsie"],c:0,a:"<b>Glycosurie</b> : quand la glycémie dépasse environ 1,8 g/L."},
+{t:"car",q:"Le sang riche en O₂ revient des poumons au cœur par :",o:["Les veines pulmonaires, vers l'oreillette gauche","L'artère pulmonaire, vers le ventricule droit","Les veines caves, vers l'oreillette droite","L'aorte, vers le ventricule gauche"],c:0,a:"Petite circulation : poumons → <b>veines pulmonaires</b> → oreillette gauche."},
+{t:"car",q:"Le débit cardiaque se calcule par :",o:["Fréquence cardiaque × volume d'éjection systolique","Pression systolique − pression diastolique","Fréquence cardiaque ÷ 60","Volume sanguin × 2"],c:0,a:"<b>DC = fC × VES</b>, environ 5 L/min au repos."},
+{t:"car",q:"Le rythme cardiaque naît dans :",o:["Le nœud sinusal","Le ventricule gauche","Le bulbe rachidien","L'aorte"],c:0,a:"Le <b>nœud sinusal</b> du tissu nodal, dans l'oreillette droite : c'est l'automatisme cardiaque."},
+{t:"cvp",q:"Sur un ECG, le complexe QRS correspond à :",o:["La dépolarisation des ventricules","La dépolarisation des oreillettes","La repolarisation des oreillettes","La fermeture des valvules"],c:0,a:"P : oreillettes ; <b>QRS : ventricules</b> ; T : repolarisation des ventricules."},
+{t:"cvp",q:"Une plaque d'athérome est surtout formée de :",o:["Lipides (cholestérol) et d'une chape fibreuse","Calcium uniquement","Bactéries","Glucose"],c:0,a:"Un dépôt de <b>cholestérol</b> dans la paroi artérielle, recouvert d'une chape fibreuse."},
+{t:"cvp",q:"Une douleur thoracique de plus de 20 minutes, au repos, qui ne cède pas à la trinitrine évoque :",o:["Un infarctus du myocarde","Un angor stable","Une crise d'asthme","Un AVC"],c:0,a:"Urgence : <b>infarctus</b> du myocarde, appeler le 15."},
+{t:"res",q:"La barrière alvéolo-capillaire est efficace car elle est :",o:["Très fine et de très grande surface","Épaisse et cartilagineuse","Recouverte de cils","Peu vascularisée"],c:0,a:"Moins de 1 µm d'épaisseur, environ 100 m² de surface, très vascularisée."},
+{t:"res",q:"La capacité vitale est égale à :",o:["VRI + VC + VRE","VC + VR","VRE + VR","VEMS × 2"],c:0,a:"<b>CV = VRI + VC + VRE</b>."},
+{t:"res",q:"Dans une crise d'asthme, le diamètre des bronches diminue surtout à cause :",o:["De la contraction du muscle lisse des bronchioles","D'un caillot sanguin","De la destruction du cartilage","D'une infection bactérienne"],c:0,a:"<b>Bronchoconstriction</b>, avec œdème et excès de mucus."}
 ];
 
 {
@@ -1057,6 +2109,10 @@ const groupOf = th => GROUPS.find(g=>g.id===th.g);
 const colOf = th => groupOf(th).col;
 const hasCards = tid => CARDS.some(k=>k.t===tid);
 const hasCourse = tid => !!document.getElementById("cours-"+tid);
+// Classe de l'élève : "bph1" (première), "bphT" (terminale) ou "all". Filtre les nouvelles cartes, le diagnostic et les listes.
+const lvl = () => state.settings.level;
+const inLevel = th => !lvl() || lvl()==="all" || th.g===lvl();
+const LEVEL_NAMES = {bph1:"première", bphT:"terminale", all:"première et terminale"};
 
 /* ===================== PLANIFICATION (SM-2 simplifié) ===================== */
 function nextInterval(c, g){
@@ -1084,7 +2140,7 @@ const isMastered = c => c && c.reps>=3 && c.interval>=10;
 const DAILY_CAP = 30;
 function diagScore(tid){ const r = state.diag && state.diag.scores[tid]; return r ? r[0] : null; }
 function themesByPriority(){
-  const withCards = THEMES.filter(th => hasCards(th.id));
+  const withCards = THEMES.filter(th => hasCards(th.id) && inLevel(th));
   if(!state.diag) return withCards;
   return withCards.slice().sort((a,b)=>(diagScore(a.id)??9)-(diagScore(b.id)??9));
 }
@@ -1125,7 +2181,7 @@ function startSession(cards, label){
   show("session"); renderCard();
 }
 // Thèmes dont le diagnostic manque (nouveaux thèmes ajoutés après le premier test)
-const diagThemes = () => [...new Set(DIAG.map(d=>d.t))].filter(hasCards);
+const diagThemes = () => [...new Set(DIAG.map(d=>d.t))].filter(t=>hasCards(t) && inLevel(themeOf(t)));
 const missingDiag = () => diagThemes().filter(t=>!(state.diag && state.diag.scores[t]));
 function startDiag(all){
   const keep = all ? diagThemes() : missingDiag();
@@ -1370,7 +2426,9 @@ function renderHome(){
     btn.disabled = true; btn.textContent = "Commencer la session du jour";
   }
   // Diagnostic : premier test, ou mini-test sur les thèmes ajoutés depuis
-  const miss = missingDiag();
+  // Choix de la classe (nouvel élève), avant tout diagnostic
+  $("level-box").hidden = !!lvl();
+  const miss = lvl() ? missingDiag() : [];
   $("diag-box").hidden = !miss.length;
   if(miss.length){
     const first = !state.diag;
@@ -1379,7 +2437,7 @@ function renderHome(){
     $("btn-diag").textContent = first ? "Faire le test diagnostique" : "Faire le mini-test";
   }
   const box = $("themes"); box.innerHTML = "";
-  for(const g of GROUPS){
+  for(const g of GROUPS.filter(g=>!lvl() || lvl()==="all" || g.id===lvl())){
     const ths = THEMES.filter(x=>x.g===g.id);
     const ready = ths.filter(x=>hasCards(x.id)), soon = ths.filter(x=>!hasCards(x.id));
     box.appendChild(groupHead(g));
@@ -1399,6 +2457,7 @@ function renderHome(){
   }
   $("set-new").value = String(state.settings.newPerDay);
   $("set-exam").value = state.settings.examDate;
+  $("set-level").value = lvl() || "all";
   $("set-name").value = state.profile.name || "";
   $("set-class").value = state.profile.cls || "";
   setSaveState();
@@ -1408,7 +2467,7 @@ function renderHome(){
 let currentCourse = null;
 function renderCourses(){
   const box = $("course-list"); box.innerHTML = "";
-  const ready = THEMES.filter(th=>hasCourse(th.id));
+  const ready = THEMES.filter(th=>hasCourse(th.id) && inLevel(th));
   const order = state.diag ? ready.slice().sort((a,b)=>(diagScore(a.id)??9)-(diagScore(b.id)??9)) : ready;
   for(const th of order){
     const b = document.createElement("button"); b.className = "theme";
@@ -1418,7 +2477,7 @@ function renderCourses(){
     b.addEventListener("click", ()=>openCourse(th.id));
     box.appendChild(b);
   }
-  for(const g of GROUPS){
+  for(const g of GROUPS.filter(g=>!lvl() || lvl()==="all" || g.id===lvl())){
     const soon = THEMES.filter(x=>x.g===g.id && !hasCourse(x.id));
     if(!soon.length) continue;
     const d = soonLine(soon); d.textContent = g.name+", à venir : "+soon.map(t=>t.name).join(" ; ")+".";
@@ -1449,7 +2508,7 @@ function progressSummary(){
   for(const x of THEMES){ const list = CARDS.filter(k=>k.t===x.id); if(!list.length) continue;
     th[x.id] = [list.filter(k=>isMastered(cs(k.id))).length, list.filter(k=>cs(k.id)&&!isMastered(cs(k.id))).length, list.length]; }
   const dg = {}; if(state.diag) for(const [k,v] of Object.entries(state.diag.scores)) dg[k]=v[0];
-  return {v:1, n:state.profile.name||"", c:state.profile.cls||"", d:t, s:computeStreak(), a30, r7, ok:rev30?Math.round(100*ok30/rev30):null, dd:state.diag?state.diag.date:null, dg, th};
+  return {v:1, n:state.profile.name||"", c:state.profile.cls||"", lv:lvl()||"", d:t, s:computeStreak(), a30, r7, ok:rev30?Math.round(100*ok30/rev30):null, dd:state.diag?state.diag.date:null, dg, th};
 }
 function makeCode(){ const p = b64e(JSON.stringify(progressSummary())); return "ST2S-"+p+"-"+hash4(p); }
 function readCodes(text){
@@ -1503,7 +2562,7 @@ function renderProf(){
     const card = document.createElement("div"); card.className = "stu";
     card.innerHTML = '<div class="stu-head"><b></b><span class="stu-meta"></span></div><div class="stu-meta reg"></div>';
     card.querySelector("b").textContent = (o.n||"Sans nom")+(o.c?" ("+o.c+")":"");
-    card.querySelector(".stu-head .stu-meta").textContent = "code du "+frDate(o.d);
+    card.querySelector(".stu-head .stu-meta").textContent = (o.lv&&LEVEL_NAMES[o.lv]?LEVEL_NAMES[o.lv]+" · ":"")+"code du "+frDate(o.d);
     card.querySelector(".reg").textContent = "Actif "+o.a30+" jour"+(o.a30>1?"s":"")+" sur 30 · série "+o.s+" j · "+o.r7+" cartes cette semaine"+(o.ok!=null?" · "+o.ok+" % de réussite":"")+(o.dd?"":" · diagnostic non fait");
     for(const id of THEMES.map(t=>t.id).filter(id=>o.th[id])){
       const [m,s,n] = o.th[id];
@@ -1563,6 +2622,9 @@ $("btn-course-back").addEventListener("click", ()=>show("courses"));
 $("btn-course-study").addEventListener("click", ()=>{ if(currentCourse) startSession(buildTheme(currentCourse), "theme"); });
 $("btn-home").addEventListener("click", ()=>show("home"));
 $("set-new").addEventListener("change", e=>{ state.settings.newPerDay=+e.target.value; save(); renderHome(); });
+function setLevel(v){ state.settings.level=v; save(); renderHome(); }
+$("set-level").addEventListener("change", e=>setLevel(e.target.value));
+document.querySelectorAll("[data-level]").forEach(b=>b.addEventListener("click", ()=>setLevel(b.dataset.level)));
 $("set-exam").addEventListener("change", e=>{ if(e.target.value){ state.settings.examDate=e.target.value; save(); renderHome(); } });
 $("set-name").addEventListener("change", e=>{ state.profile.name=e.target.value.trim(); save(); });
 $("set-class").addEventListener("change", e=>{ state.profile.cls=e.target.value.trim(); save(); });
@@ -1628,6 +2690,8 @@ function adopt(s){
     state = Object.assign(state, s);
     state.settings = Object.assign({newPerDay:20, examDate:DEFAULT_EXAM}, s.settings||{});
     state.profile = Object.assign({name:"",cls:""}, s.profile||{});
+    // Élèves qui utilisaient l'appli avant l'ajout de la première : ils étaient en terminale
+    if(!state.settings.level && (state.diag || Object.keys(state.cards||{}).length)) state.settings.level = "bphT";
   }
 }
 adopt(lsRead());
