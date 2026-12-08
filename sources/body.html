@@ -13,7 +13,7 @@
       </div>
       <div class="stats">
         <div class="stat"><b id="st-countdown" class="num">–</b><span>avant le bac</span></div>
-        <div class="stat"><b id="st-streak" class="num">0</b><span>jours d'affilée</span></div>
+        <div class="stat flame-stat" id="flame-stat"><b class="num"><span id="st-flame"></span><span id="st-streak">0</span></b><span id="st-streak-lab">jour de flamme</span></div>
       </div>
     </div>
 
@@ -23,6 +23,11 @@
       <div id="today-done" class="done-msg" hidden>Session du jour terminée. Reviens demain, ou fais une session ciblée sur un thème.</div>
       <button id="btn-start" class="btn btn-primary big" disabled>Commencer</button>
       <span id="save-state" class="save-state"></span>
+    </div>
+
+    <div class="flame-card" id="flame-card">
+      <div class="flame-week" id="flame-week" aria-label="Tes 7 derniers jours"></div>
+      <p id="flame-hint" class="flame-hint"></p>
     </div>
 
     <div class="today diag-card" id="diag-box" hidden>
@@ -133,6 +138,7 @@
   <!-- BILAN -->
   <section id="end" class="wrap summary" hidden>
     <div class="eyebrow">Session terminée</div>
+    <div id="end-flame" class="end-flame" hidden></div>
     <h1 id="end-title">Bravo</h1>
     <p id="end-desc" style="margin:0"></p>
     <div id="end-res" class="res" hidden></div>
