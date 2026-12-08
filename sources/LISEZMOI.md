@@ -12,4 +12,9 @@ Règles pour ajouter du contenu sans perdre la progression des élèves :
 - ajouter 3 questions `DIAG` pour chaque nouveau thème : les élèves déjà testés se voient proposer un mini-test ;
 - reconstruire (`python3 build.py`), republier l'artifact et remplacer les fichiers du site hébergé à la même adresse.
 
-Contenu au 30/11/2026 : agents pathogènes, antibiotiques et antibiorésistance, soi et non-soi, grippe (immunité innée), grippe (immunité adaptative et vaccination). 131 cartes, 15 questions de diagnostic.
+Contenu au 08/12/2026 :
+- terminale : agents pathogènes, antibiotiques et antibiorésistance, soi et non-soi, grippe (immunité innée), grippe (immunité adaptative et vaccination) ;
+- première (programme BPH de première fourni par Chloé) : organisation du corps humain, squelette et radiographie, système nerveux et imagerie, influx nerveux et contraction musculaire, aliments et équilibre alimentaire, appareil digestif, le sang, glycémie et diabètes.
+319 cartes, 39 questions de diagnostic.
+
+Classe de l'élève : réglage `settings.level` (`bph1`, `bphT` ou `all`). Un nouvel élève choisit à la première ouverture ; un élève qui avait déjà de la progression est mis en terminale. Les nouvelles cartes, le diagnostic et les listes de thèmes suivent ce choix ; les cartes déjà commencées continuent d'être revues.

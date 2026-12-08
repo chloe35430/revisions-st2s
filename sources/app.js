@@ -32,6 +32,10 @@ const groupOf = th => GROUPS.find(g=>g.id===th.g);
 const colOf = th => groupOf(th).col;
 const hasCards = tid => CARDS.some(k=>k.t===tid);
 const hasCourse = tid => !!document.getElementById("cours-"+tid);
+// Classe de l'élève : "bph1" (première), "bphT" (terminale) ou "all". Filtre les nouvelles cartes, le diagnostic et les listes.
+const lvl = () => state.settings.level;
+const inLevel = th => !lvl() || lvl()==="all" || th.g===lvl();
+const LEVEL_NAMES = {bph1:"première", bphT:"terminale", all:"première et terminale"};
 
 /* ===================== PLANIFICATION (SM-2 simplifié) ===================== */
 function nextInterval(c, g){
@@ -59,7 +63,7 @@ const isMastered = c => c && c.reps>=3 && c.interval>=10;
 const DAILY_CAP = 30;
 function diagScore(tid){ const r = state.diag && state.diag.scores[tid]; return r ? r[0] : null; }
 function themesByPriority(){
-  const withCards = THEMES.filter(th => hasCards(th.id));
+  const withCards = THEMES.filter(th => hasCards(th.id) && inLevel(th));
   if(!state.diag) return withCards;
   return withCards.slice().sort((a,b)=>(diagScore(a.id)??9)-(diagScore(b.id)??9));
 }
@@ -100,7 +104,7 @@ function startSession(cards, label){
   show("session"); renderCard();
 }
 // Thèmes dont le diagnostic manque (nouveaux thèmes ajoutés après le premier test)
-const diagThemes = () => [...new Set(DIAG.map(d=>d.t))].filter(hasCards);
+const diagThemes = () => [...new Set(DIAG.map(d=>d.t))].filter(t=>hasCards(t) && inLevel(themeOf(t)));
 const missingDiag = () => diagThemes().filter(t=>!(state.diag && state.diag.scores[t]));
 function startDiag(all){
   const keep = all ? diagThemes() : missingDiag();
@@ -345,7 +349,9 @@ function renderHome(){
     btn.disabled = true; btn.textContent = "Commencer la session du jour";
   }
   // Diagnostic : premier test, ou mini-test sur les thèmes ajoutés depuis
-  const miss = missingDiag();
+  // Choix de la classe (nouvel élève), avant tout diagnostic
+  $("level-box").hidden = !!lvl();
+  const miss = lvl() ? missingDiag() : [];
   $("diag-box").hidden = !miss.length;
   if(miss.length){
     const first = !state.diag;
@@ -354,7 +360,7 @@ function renderHome(){
     $("btn-diag").textContent = first ? "Faire le test diagnostique" : "Faire le mini-test";
   }
   const box = $("themes"); box.innerHTML = "";
-  for(const g of GROUPS){
+  for(const g of GROUPS.filter(g=>!lvl() || lvl()==="all" || g.id===lvl())){
     const ths = THEMES.filter(x=>x.g===g.id);
     const ready = ths.filter(x=>hasCards(x.id)), soon = ths.filter(x=>!hasCards(x.id));
     box.appendChild(groupHead(g));
@@ -374,6 +380,7 @@ function renderHome(){
   }
   $("set-new").value = String(state.settings.newPerDay);
   $("set-exam").value = state.settings.examDate;
+  $("set-level").value = lvl() || "all";
   $("set-name").value = state.profile.name || "";
   $("set-class").value = state.profile.cls || "";
   setSaveState();
@@ -383,7 +390,7 @@ function renderHome(){
 let currentCourse = null;
 function renderCourses(){
   const box = $("course-list"); box.innerHTML = "";
-  const ready = THEMES.filter(th=>hasCourse(th.id));
+  const ready = THEMES.filter(th=>hasCourse(th.id) && inLevel(th));
   const order = state.diag ? ready.slice().sort((a,b)=>(diagScore(a.id)??9)-(diagScore(b.id)??9)) : ready;
   for(const th of order){
     const b = document.createElement("button"); b.className = "theme";
@@ -393,7 +400,7 @@ function renderCourses(){
     b.addEventListener("click", ()=>openCourse(th.id));
     box.appendChild(b);
   }
-  for(const g of GROUPS){
+  for(const g of GROUPS.filter(g=>!lvl() || lvl()==="all" || g.id===lvl())){
     const soon = THEMES.filter(x=>x.g===g.id && !hasCourse(x.id));
     if(!soon.length) continue;
     const d = soonLine(soon); d.textContent = g.name+", à venir : "+soon.map(t=>t.name).join(" ; ")+".";
@@ -424,7 +431,7 @@ function progressSummary(){
   for(const x of THEMES){ const list = CARDS.filter(k=>k.t===x.id); if(!list.length) continue;
     th[x.id] = [list.filter(k=>isMastered(cs(k.id))).length, list.filter(k=>cs(k.id)&&!isMastered(cs(k.id))).length, list.length]; }
   const dg = {}; if(state.diag) for(const [k,v] of Object.entries(state.diag.scores)) dg[k]=v[0];
-  return {v:1, n:state.profile.name||"", c:state.profile.cls||"", d:t, s:computeStreak(), a30, r7, ok:rev30?Math.round(100*ok30/rev30):null, dd:state.diag?state.diag.date:null, dg, th};
+  return {v:1, n:state.profile.name||"", c:state.profile.cls||"", lv:lvl()||"", d:t, s:computeStreak(), a30, r7, ok:rev30?Math.round(100*ok30/rev30):null, dd:state.diag?state.diag.date:null, dg, th};
 }
 function makeCode(){ const p = b64e(JSON.stringify(progressSummary())); return "ST2S-"+p+"-"+hash4(p); }
 function readCodes(text){
@@ -478,7 +485,7 @@ function renderProf(){
     const card = document.createElement("div"); card.className = "stu";
     card.innerHTML = '<div class="stu-head"><b></b><span class="stu-meta"></span></div><div class="stu-meta reg"></div>';
     card.querySelector("b").textContent = (o.n||"Sans nom")+(o.c?" ("+o.c+")":"");
-    card.querySelector(".stu-head .stu-meta").textContent = "code du "+frDate(o.d);
+    card.querySelector(".stu-head .stu-meta").textContent = (o.lv&&LEVEL_NAMES[o.lv]?LEVEL_NAMES[o.lv]+" · ":"")+"code du "+frDate(o.d);
     card.querySelector(".reg").textContent = "Actif "+o.a30+" jour"+(o.a30>1?"s":"")+" sur 30 · série "+o.s+" j · "+o.r7+" cartes cette semaine"+(o.ok!=null?" · "+o.ok+" % de réussite":"")+(o.dd?"":" · diagnostic non fait");
     for(const id of THEMES.map(t=>t.id).filter(id=>o.th[id])){
       const [m,s,n] = o.th[id];
@@ -538,6 +545,9 @@ $("btn-course-back").addEventListener("click", ()=>show("courses"));
 $("btn-course-study").addEventListener("click", ()=>{ if(currentCourse) startSession(buildTheme(currentCourse), "theme"); });
 $("btn-home").addEventListener("click", ()=>show("home"));
 $("set-new").addEventListener("change", e=>{ state.settings.newPerDay=+e.target.value; save(); renderHome(); });
+function setLevel(v){ state.settings.level=v; save(); renderHome(); }
+$("set-level").addEventListener("change", e=>setLevel(e.target.value));
+document.querySelectorAll("[data-level]").forEach(b=>b.addEventListener("click", ()=>setLevel(b.dataset.level)));
 $("set-exam").addEventListener("change", e=>{ if(e.target.value){ state.settings.examDate=e.target.value; save(); renderHome(); } });
 $("set-name").addEventListener("change", e=>{ state.profile.name=e.target.value.trim(); save(); });
 $("set-class").addEventListener("change", e=>{ state.profile.cls=e.target.value.trim(); save(); });
@@ -603,6 +613,8 @@ function adopt(s){
     state = Object.assign(state, s);
     state.settings = Object.assign({newPerDay:20, examDate:DEFAULT_EXAM}, s.settings||{});
     state.profile = Object.assign({name:"",cls:""}, s.profile||{});
+    // Élèves qui utilisaient l'appli avant l'ajout de la première : ils étaient en terminale
+    if(!state.settings.level && (state.diag || Object.keys(state.cards||{}).length)) state.settings.level = "bphT";
   }
 }
 adopt(lsRead());

@@ -1,0 +1,67 @@
+<h3>1. Le message nerveux le long d'un axone</h3>
+<p>On enregistre la différence de potentiel entre l'intérieur et l'extérieur de l'axone avec deux électrodes reliées à un oscilloscope.</p>
+<ul>
+<li>Au repos, l'intérieur est <b>négatif</b> par rapport à l'extérieur : c'est le <b>potentiel de repos</b>, environ <b>−70 mV</b>.</li>
+<li>Une stimulation suffisante (au moins égale au <b>seuil</b>) déclenche un <b>potentiel d'action</b> (PA) : brève inversion de polarité (jusqu'à +30 mV environ), en 1 à 2 ms, puis retour au repos.</li>
+</ul>
+<figure class="fig">
+<svg viewBox="0 0 600 240" role="img" aria-label="Potentiel d'action enregistré sur un axone">
+<path class="lnm" d="M70 20 V210 H560"/>
+<g class="mut" text-anchor="end"><text x="64" y="44">+30</text><text x="64" y="104">0</text><text x="64" y="174">−70</text></g>
+<text class="mut" x="70" y="14">mV</text><text class="mut" x="556" y="230" text-anchor="end">temps (ms)</text>
+<path class="lnm dash" d="M70 100 H560"/>
+<path class="lnacc" stroke-width="3" d="M70 170 H200 L206 160 C214 130 218 60 226 40 C234 60 240 150 250 182 C258 196 270 178 290 170 H560"/>
+<path class="lnbad" stroke-width="2" d="M200 212 V196"/><path class="fbad" d="M195 196 L200 186 L205 196z"/>
+<g class="lnm"><path d="M120 170 V140"/><path d="M226 40 H300"/><path d="M214 80 L150 80"/><path d="M236 80 L320 80"/><path d="M260 186 L330 200"/></g>
+<g class="ink"><text x="120" y="134" text-anchor="middle">potentiel de repos</text><text x="306" y="44">potentiel d'action</text><text x="146" y="84" text-anchor="end">dépolarisation</text><text x="326" y="84">repolarisation</text><text x="336" y="204">hyperpolarisation</text><text class="tbad" x="200" y="230" text-anchor="middle">stimulation</text></g>
+</svg>
+<figcaption>Un potentiel d'action enregistré en un point de l'axone.</figcaption>
+</figure>
+<div class="key"><b>Propriétés du message nerveux sur un axone</b><br>Loi du <b>tout ou rien</b> : sous le seuil, pas de PA ; au-dessus, le PA a toujours la <b>même amplitude</b>.<br>L'intensité de la stimulation est codée par la <b>fréquence</b> des PA (codage en fréquence), pas par leur amplitude.<br>Le PA se <b>propage</b> le long de l'axone sans s'affaiblir, plus vite sur une fibre myélinisée (conduction de nœud en nœud) et de gros diamètre.</div>
+
+<h3>2. Le message nerveux dans un nerf</h3>
+<p>Un nerf contient des fibres de <b>seuils différents</b>. Quand on augmente l'intensité de stimulation, on <b>recrute</b> de plus en plus de fibres : l'amplitude de la réponse globale du nerf (potentiel global) <b>augmente progressivement</b>, jusqu'à un maximum quand toutes les fibres sont recrutées.</p>
+<p>Le nerf ne suit donc pas la loi du tout ou rien, contrairement à un axone isolé : sa réponse est <b>graduable</b>.</p>
+
+<h3>3. Du muscle à la myofibrille</h3>
+<p>Organisation hiérarchisée : <b>muscle</b> (entouré d'un fascia, attaché aux os par des tendons) → <b>faisceaux</b> → <b>fibres musculaires</b> (cellules très longues, à plusieurs noyaux) → <b>myofibrilles</b> → <b>sarcomères</b> → myofilaments d'<b>actine</b> (fins) et de <b>myosine</b> (épais).</p>
+<figure class="fig">
+<svg viewBox="0 0 600 250" role="img" aria-label="Sarcomère au repos et contracté">
+<g class="mut"><text x="20" y="64">Repos</text><text x="20" y="184">Contracté</text></g>
+<g class="lnbad" stroke-width="4"><path d="M110 20 V110"/><path d="M510 20 V110"/><path d="M160 140 V230"/><path d="M460 140 V230"/></g>
+<g class="lnacc" stroke-width="3"><path d="M110 40 H270"/><path d="M110 65 H270"/><path d="M110 90 H270"/><path d="M510 40 H350"/><path d="M510 65 H350"/><path d="M510 90 H350"/>
+<path d="M160 160 H306"/><path d="M160 185 H306"/><path d="M160 210 H306"/><path d="M460 160 H314"/><path d="M460 185 H314"/><path d="M460 210 H314"/></g>
+<g class="ln2" stroke-width="8"><path d="M200 52 H420"/><path d="M200 78 H420"/><path d="M200 172 H420"/><path d="M200 198 H420"/></g>
+<g class="lnm"><path d="M510 20 L540 14"/><path d="M420 52 L540 40"/><path d="M350 90 L540 90"/></g>
+<g class="ink"><text x="546" y="18" class="tbad" font-weight="700">Strie Z</text><text x="546" y="44" class="acc2" font-weight="700">Myosine</text><text x="546" y="94" class="acc" font-weight="700">Actine</text></g>
+<path class="lnm" d="M110 122 H510"/><text class="mut" x="310" y="134" text-anchor="middle">un sarcomère</text>
+</svg>
+<figcaption>Lors de la contraction, les filaments d'actine glissent entre ceux de myosine : le sarcomère raccourcit, la longueur des filaments ne change pas.</figcaption>
+</figure>
+<p><b>Mécanisme simplifié</b> : les têtes de myosine se fixent sur l'actine, pivotent et tirent les filaments d'actine vers le centre du sarcomère, puis se détachent et recommencent. Cela nécessite des ions <b>calcium</b> (Ca<sup>2+</sup>, libérés dans la fibre après la stimulation) et de l'énergie sous forme d'<b>ATP</b>.</p>
+
+<h3>4. La jonction neuromusculaire</h3>
+<p>La <b>synapse neuromusculaire</b> (plaque motrice) relie la terminaison d'un motoneurone à une fibre musculaire. Chronologie :</p>
+<ol>
+<li>Un potentiel d'action arrive à la terminaison de l'axone (élément présynaptique).</li>
+<li>Des vésicules libèrent par exocytose un <b>neurotransmetteur</b>, l'<b>acétylcholine</b>, dans la fente synaptique.</li>
+<li>L'acétylcholine se fixe sur des <b>récepteurs</b> spécifiques de la membrane de la fibre musculaire (élément postsynaptique).</li>
+<li>Cela déclenche un potentiel d'action musculaire, qui se propage et provoque la libération de calcium dans la fibre : c'est le <b>couplage excitation-contraction</b>, la fibre se contracte.</li>
+<li>L'acétylcholine est rapidement dégradée par une enzyme, l'<b>acétylcholinestérase</b> : le message s'arrête.</li>
+</ol>
+<p>La transmission est <b>chimique</b> et à sens unique : elle introduit un petit <b>délai synaptique</b>.</p>
+
+<h3>5. La myopathie de Duchenne</h3>
+<ul>
+<li><b>Origine</b> : maladie <b>génétique héréditaire</b>, due à la mutation d'un gène porté par le chromosome X. La protéine <b>dystrophine</b>, qui stabilise la membrane des fibres musculaires, est absente : les fibres dégénèrent. Elle touche presque uniquement les <b>garçons</b> (un seul chromosome X).</li>
+<li><b>Symptômes</b> : faiblesse musculaire dès l'enfance (chutes, difficulté à se relever ou à monter un escalier), fonte musculaire (<b>amyotrophie</b>), perte de la marche vers 10-12 ans, puis atteintes respiratoire et cardiaque.</li>
+</ul>
+
+<h3>6. La maladie d'Alzheimer</h3>
+<p>Maladie <b>neurodégénérative</b> : les neurones (d'abord ceux de l'hippocampe, siège de la mémoire, puis du cortex) dégénèrent et meurent progressivement.</p>
+<ul>
+<li><b>Signes</b> : troubles de la <b>mémoire</b> récente (<b>amnésie</b>), puis troubles du langage (<b>aphasie</b>), des gestes, de l'orientation dans le temps et l'espace, du comportement ; perte d'autonomie.</li>
+<li><b>Lésions</b> : <b>plaques amyloïdes</b> (dépôts de protéine bêta-amyloïde entre les neurones) et <b>dégénérescence neurofibrillaire</b> (protéine tau anormale dans les neurones). L'imagerie montre une <b>atrophie</b> du cerveau.</li>
+<li>Principal facteur de risque : l'<b>âge</b>. Pas de traitement curatif ; prise en charge, stimulation cognitive, aide aux aidants.</li>
+</ul>
+<p class="vocab">Racines : my(o) muscle, neur(o) nerf. Myalgie : douleur musculaire ; amyotrophie : diminution du volume des muscles ; amnésie : perte de mémoire ; aphasie : trouble du langage ; dégénérescence : altération progressive d'un tissu.</p>
