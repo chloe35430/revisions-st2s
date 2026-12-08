@@ -166,6 +166,7 @@ function diagAnswer(g){
   if(S.queue.length) renderCard(); else endDiag();
 }
 function endDiag(){
+  $("end-flame").hidden = true;
   const old = (state.diag && state.diag.scores) || {};
   state.diag = {date: today(), scores: Object.assign({}, old, S.scores)};
   save();
@@ -204,13 +205,26 @@ function endSession(){
   $("end-res").hidden = true;
   const t = S.day || today();
   const h = state.history[t] || (state.history[t] = {reviews:0, ok:0, newSeen:0, sessions:0});
+  const wasLit = !!h.sessions, wasDailyDone = !!h.dailyDone, oldBest = bestStreak();
   h.sessions++; if(S.label==="daily") h.dailyDone = true;
   save();
   const streak = computeStreak();
-  $("end-title").textContent = S.label==="daily" ? "Session du jour terminée" : "Session ciblée terminée";
+  const grew = !wasLit, milestone = grew && MILESTONES.includes(streak), record = grew && streak>1 && streak>oldBest;
+  $("end-title").textContent = milestone ? streak+" jours de flamme !" : S.label==="daily" ? "Session du jour terminée" : "Session ciblée terminée";
   $("end-desc").textContent = S.total+" cartes révisées, "+S.ko+" à reprendre pendant la session. " +
-    (streak>1 ? "Tu tiens le rythme depuis "+streak+" jours." : "Premier jour de série : reviens demain pour la prolonger.");
+    (grew ? (streak>1 ? "Ta flamme grandit : reviens demain pour la garder allumée." : "Ta flamme est allumée : reviens demain pour la faire grandir.")
+          : "Ta flamme est déjà allumée pour aujourd'hui.");
+  const ef = $("end-flame");
+  ef.innerHTML = flameSvg(true)+'<div><b class="num"></b><span class="lab"></span></div>';
+  ef.querySelector("b").textContent = streak;
+  if(grew && streak>1){ const pl=document.createElement("span"); pl.className="plus"; pl.textContent="+1"; ef.querySelector("b").appendChild(pl); }
+  ef.querySelector(".lab").textContent = streak>1 ? "jours de flamme d'affilée" : "jour de flamme";
+  if(milestone || record){ const bd=document.createElement("span"); bd.className="badge"; bd.textContent = milestone ? "Nouveau palier" : "Nouveau record"; ef.querySelector("div").appendChild(document.createElement("br")); ef.querySelector("div").appendChild(bd); }
+  ef.hidden = false;
+  const label = S.label;
   S = null; show("end");
+  // Confettis : à la fin de la session du jour (une fois par jour), et pour chaque palier ou record de flamme
+  if((label==="daily" && !wasDailyDone) || milestone || record) confetti(milestone || record ? 260 : 150);
 }
 function quit(){ if(S) save(); S=null; show("home"); }
 
@@ -220,6 +234,80 @@ function computeStreak(){
   if(!(state.history[d]||{}).sessions) d = addDays(d,-1);
   while((state.history[d]||{}).sessions){ n++; d=addDays(d,-1); }
   return n;
+}
+// Flamme : allumée chaque jour où au moins une session est terminée (journée qui commence à 4 h).
+const MILESTONES = [3,7,14,21,30,50,75,100,150,200,250,300,365];
+const litOn = d => !!(state.history[d]||{}).sessions;
+function bestStreak(){
+  let best=0, run=0, prev=null;
+  for(const d of Object.keys(state.history).filter(litOn).sort()){
+    run = (prev && addDays(prev,1)===d) ? run+1 : 1; prev=d; if(run>best) best=run;
+  }
+  return best;
+}
+const FLAME_PATH_O = "M12 1c1.2 6 8 9.5 8 18a8 8 0 0 1-16 0c0-4.2 2.2-7 4.4-8.6-.2 3 1.2 5.2 3.2 5.6C10 11.3 9.6 6 12 1z";
+const FLAME_PATH_I = "M12.4 16c.9 2.6 4 4 4 7.6a4.4 4.4 0 0 1-8.8 0c0-2.2 1.3-3.6 2.4-4.3.1 1.4.8 2.4 1.8 2.6-.7-2-.4-4 .6-5.9z";
+const flameSvg = on => '<svg class="flame-ico'+(on?"":" off")+'" viewBox="0 0 24 32" aria-hidden="true"><path class="fo" d="'+FLAME_PATH_O+'"/><path class="fi" d="'+FLAME_PATH_I+'"/></svg>';
+function renderFlame(){
+  const t = today(), n = computeStreak(), lit = litOn(t), best = bestStreak();
+  $("st-flame").innerHTML = flameSvg(lit);
+  $("st-streak").textContent = n;
+  $("st-streak-lab").textContent = n>1 ? "jours de flamme" : "jour de flamme";
+  $("flame-stat").classList.toggle("lit", lit);
+  $("flame-stat").title = lit ? "Flamme allumée aujourd'hui" : "Fais une session aujourd'hui pour allumer ta flamme";
+  const week = $("flame-week"); week.innerHTML = "";
+  const L = ["D","L","M","M","J","V","S"];
+  for(let i=6;i>=0;i--){
+    const d = addDays(t,-i), el = document.createElement("div");
+    el.className = "flame-day"+(i===0?" is-today":"");
+    el.innerHTML = flameSvg(litOn(d))+"<span></span>";
+    el.querySelector("span").textContent = i===0 ? "auj." : L[parse(d).getDay()];
+    el.title = frDate(d)+(litOn(d)?" : flamme allumée":"");
+    week.appendChild(el);
+  }
+  const hint = $("flame-hint"); let txt, warn = false;
+  if(lit){
+    const next = MILESTONES.find(m=>m>n);
+    txt = "Flamme allumée pour aujourd'hui."+(next ? " Encore "+(next-n)+" jour"+(next-n>1?"s":"")+" pour atteindre "+next+" jours." : "")+(best>1 ? " Record : "+best+" jours." : "");
+  } else if(n>0){
+    txt = "Ta flamme tient depuis "+n+" jour"+(n>1?"s":"")+". Fais une session aujourd'hui pour qu'elle ne s'éteigne pas !"; warn = true;
+  } else if(best>0){
+    txt = "Ta flamme s'est éteinte. Rallume-la avec une session aujourd'hui (ton record : "+best+" jour"+(best>1?"s":"")+")."; warn = true;
+  } else {
+    txt = "Termine une session pour allumer ta flamme, puis reviens chaque jour pour la faire grandir.";
+  }
+  hint.textContent = txt; hint.classList.toggle("warn", warn);
+}
+
+/* ===================== CONFETTIS (sans bibliothèque, fonctionne hors ligne) ===================== */
+function confetti(n){
+  try{
+    if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cv = document.createElement("canvas"); cv.className = "confetti"; document.body.appendChild(cv);
+    const ctx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio||1);
+    const W = innerWidth, H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.scale(dpr,dpr);
+    const cols = ["#f2a531","#e2541d","#2f7d4f","#1f5e74","#6fb8d1","#e0a167","#b43c3c","#f7d046"];
+    const ps = [];
+    for(let i=0;i<n;i++){
+      const left = i%2===0, a = (left ? -60 : -120) + (Math.random()*40-20);
+      const v = 9 + Math.random()*9, r = a*Math.PI/180;
+      ps.push({x: left ? -10 : W+10, y: H*0.75, vx: Math.cos(r)*v*(W<500?.75:1), vy: Math.sin(r)*v, w: 6+Math.random()*6, h: 4+Math.random()*5,
+        rot: Math.random()*6.28, vr: Math.random()*.3-.15, c: cols[i%cols.length], sh: Math.random()<.25, ph: Math.random()*6.28});
+    }
+    const t0 = performance.now();
+    (function frame(now){
+      const el = now - t0; ctx.clearRect(0,0,W,H);
+      for(const p of ps){
+        p.vy += .28; p.vx *= .985; p.vy *= .985; p.x += p.vx + Math.sin(el/300+p.ph)*.6; p.y += p.vy; p.rot += p.vr;
+        ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, (3600-el)/800));
+        ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c;
+        if(p.sh){ ctx.beginPath(); ctx.arc(0,0,p.h/1.6,0,6.28); ctx.fill(); }
+        else ctx.fillRect(-p.w/2,-p.h/2*Math.abs(Math.cos(el/150+p.ph)),p.w,p.h*Math.abs(Math.cos(el/150+p.ph))+.5);
+        ctx.restore();
+      }
+      if(el < 3600) requestAnimationFrame(frame); else cv.remove();
+    })(t0);
+  }catch(e){}
 }
 function chipFor(el, tid){
   const sc = diagScore(tid); if(sc===null) return;
@@ -238,7 +326,7 @@ function renderHome(){
   const t = today();
   const left = diffDays(t, state.settings.examDate);
   $("st-countdown").textContent = left>=0 ? "J-"+left : "—";
-  $("st-streak").textContent = computeStreak();
+  renderFlame();
   const daily = buildDaily();
   const nDue = daily.filter(k=>cs(k.id)).length, nNew = daily.length-nDue;
   const done = (state.history[t]||{}).dailyDone;
