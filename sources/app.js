@@ -36,6 +36,11 @@ const hasCourse = tid => !!document.getElementById("cours-"+tid);
 const lvl = () => state.settings.level;
 const inLevel = th => !lvl() || lvl()==="all" || th.g===lvl();
 const LEVEL_NAMES = {bph1:"première", bphT:"terminale", all:"première et terminale"};
+// Programme officiel : grand thème > sous-thème > notion (BO, dans data.js). Chaque carte porte sa notion (k.n).
+const NOTIONS = {};
+BO.forEach((gt,gi)=>gt.subs.forEach(st=>st.notions.forEach(([id,name])=>{ NOTIONS[id] = {id, name, st, gt, num:gi+1}; })));
+const cardsOfNotions = ids => { const set = new Set(ids); return CARDS.filter(k=>set.has(k.n)); };
+const gtInLevel = gt => !lvl() || lvl()==="all" || gt.g===lvl();
 
 /* ===================== PLANIFICATION (SM-2 simplifié) ===================== */
 function nextInterval(c, g){
@@ -97,6 +102,20 @@ function buildTheme(tid){
   return [...due, ...fresh, ...rest].slice(0,15);
 }
 
+// Session « à la carte » : notions cochées par l'élève. Cartes à revoir d'abord, puis nouvelles (une notion après l'autre), puis les autres.
+const PICK_SIZE = 20;
+function buildPick(ids){
+  const t = today();
+  const list = cardsOfNotions(ids);
+  const due = list.filter(k=>cs(k.id) && cs(k.id).due<=t).sort((a,b)=>cs(a.id).due.localeCompare(cs(b.id).due));
+  const byNotion = ids.map(n=>list.filter(k=>k.n===n && !cs(k.id))).filter(l=>l.length);
+  const fresh = [];
+  while(byNotion.some(l=>l.length)) for(const l of byNotion) if(l.length) fresh.push(l.shift());
+  const rest = list.filter(k=>cs(k.id) && cs(k.id).due>t).sort((a,b)=>cs(a.id).due.localeCompare(cs(b.id).due));
+  const out = [...due, ...fresh, ...rest].slice(0, PICK_SIZE);
+  return out.sort(()=>Math.random()-.5);
+}
+
 let S = null, qcmGrade = null;
 function startSession(cards, label){
   if(!cards.length) return;
@@ -115,7 +134,7 @@ const current = () => S.queue[0];
 function renderCard(){
   qcmGrade = null;
   const k = current().card; const th = themeOf(k.t);
-  const tag = $("c-tag"); tag.textContent = th.name; tag.className = "tag "+colOf(th);
+  const tag = $("c-tag"); tag.textContent = NOTIONS[k.n] ? NOTIONS[k.n].name : th.name; tag.className = "tag "+colOf(th);
   $("c-q").innerHTML = k.q;
   const a = $("c-a"); a.innerHTML = k.a; a.hidden = true;
   $("c-verdict").hidden = true;
@@ -322,10 +341,81 @@ function groupHead(g){
   head.innerHTML = '<span class="dot" style="background:var(--'+g.col+')"></span><h2></h2>';
   head.querySelector("h2").textContent = g.name; return head;
 }
-function soonLine(list){
-  const d = document.createElement("div"); d.className = "soon";
-  d.textContent = "À venir : "+list.map(t=>t.name).join(" ; ")+"."; return d;
+/* ===================== PROGRAMME ET SÉLECTION « À LA CARTE » ===================== */
+// Sélection gardée sur l'appareil (state.pick = ids de notions), pour la retrouver d'une fois sur l'autre.
+const pickSet = () => new Set((state.pick||[]).filter(id=>NOTIONS[id]));
+const openGT = new Set();
+function stats(list){
+  const m = list.filter(k=>isMastered(cs(k.id))).length, s = list.filter(k=>cs(k.id) && !isMastered(cs(k.id))).length;
+  return {m, s, n:list.length};
 }
+function pickRow(cls, ids, name, st, extra){
+  // Dans l'en-tête d'un grand thème, seul le clic sur la case coche : le reste du titre ouvre ou ferme le thème.
+  const row = document.createElement(cls==="gt-row" ? "div" : "label"); row.className = "pk "+cls;
+  row.innerHTML = '<input type="checkbox"><span class="name"></span><span class="count num"></span>'+(st.n?bar(st.m,st.s,st.n):"");
+  const cb = row.querySelector("input"); cb.dataset.ids = ids.join(" "); cb.disabled = !ids.length;
+  row.querySelector(".name").textContent = name; if(extra) extra(row.querySelector(".name"));
+  row.querySelector(".count").textContent = st.n ? st.m+"/"+st.n : "à venir";
+  if(!ids.length) row.classList.add("off");
+  return row;
+}
+function renderPicker(){
+  const box = $("themes"); box.innerHTML = "";
+  for(const g of GROUPS.slice().reverse().filter(g=>!lvl() || lvl()==="all" || g.id===lvl())){
+    box.appendChild(groupHead(g));
+    BO.forEach((gt,gi)=>{
+      if(gt.g!==g.id) return;
+      const allIds = gt.subs.flatMap(st=>st.notions.map(n=>n[0])).filter(id=>cardsOfNotions([id]).length);
+      const d = document.createElement("details"); d.className = "gt"; d.dataset.gt = gt.id;
+      d.open = openGT.has(gt.id);
+      d.addEventListener("toggle", ()=>{ d.open ? openGT.add(gt.id) : openGT.delete(gt.id); });
+      const sum = document.createElement("summary");
+      const head = pickRow("gt-row", allIds, gt.name, stats(cardsOfNotions(allIds)), el=>{
+        const e = document.createElement("span"); e.className = "gt-num"; e.textContent = "Thème "+(gi+1); el.prepend(e);
+      });
+      sum.appendChild(head); d.appendChild(sum);
+      const inner = document.createElement("div"); inner.className = "gt-body";
+      for(const st of gt.subs){
+        const ids = st.notions.map(n=>n[0]).filter(id=>cardsOfNotions([id]).length);
+        const sub = document.createElement("div"); sub.className = "st";
+        sub.appendChild(pickRow("st-row", ids, st.name, stats(cardsOfNotions(ids))));
+        for(const [id,name] of st.notions){
+          const list = cardsOfNotions([id]);
+          sub.appendChild(pickRow("nt-row", list.length?[id]:[], name, stats(list), el=>{
+            const ts = [...new Set(list.map(k=>k.t))]; if(ts.length===1 && (diagScore(ts[0])??9)<=1) chipFor(el, ts[0]);
+          }));
+        }
+        inner.appendChild(sub);
+      }
+      d.appendChild(inner); box.appendChild(d);
+    });
+  }
+  box.querySelectorAll("input[data-ids]").forEach(cb=>cb.addEventListener("change", ()=>{
+    const sel = pickSet(); const ids = cb.dataset.ids.split(" ").filter(Boolean);
+    for(const id of ids) cb.checked ? sel.add(id) : sel.delete(id);
+    state.pick = [...sel]; save(); syncPick();
+  }));
+  syncPick();
+  $("btn-pick-open").textContent = openGT.size ? "Tout replier" : "Tout déplier";
+}
+function syncPick(){
+  const sel = pickSet();
+  $("themes").querySelectorAll("input[data-ids]").forEach(cb=>{
+    const ids = cb.dataset.ids.split(" ").filter(Boolean); const n = ids.filter(id=>sel.has(id)).length;
+    cb.checked = !!ids.length && n===ids.length; cb.indeterminate = n>0 && n<ids.length;
+  });
+  // Ne garder que les notions visibles pour la classe choisie
+  const ids = [...sel].filter(id=>gtInLevel(NOTIONS[id].gt) && cardsOfNotions([id]).length);
+  const n = cardsOfNotions(ids).length;
+  $("pick-bar").hidden = !ids.length;
+  $("pick-txt").textContent = ids.length+" notion"+(ids.length>1?"s":"")+" cochée"+(ids.length>1?"s":"")+" · "+n+" carte"+(n>1?"s":"");
+  $("btn-pick").textContent = "Réviser ("+Math.min(n,PICK_SIZE)+" cartes)";
+}
+function startPick(){
+  const ids = (state.pick||[]).filter(id=>NOTIONS[id] && gtInLevel(NOTIONS[id].gt));
+  startSession(buildPick(ids), "pick");
+}
+
 function renderHome(){
   const t = today();
   const left = diffDays(t, state.settings.examDate);
@@ -359,25 +449,7 @@ function renderHome(){
     $("diag-desc").textContent = (first ? "" : miss.map(x=>themeOf(x).name).join(", ")+". ") + miss.length*3+" questions, environ "+Math.max(2,miss.length*2)+" min. Réponds « Je ne sais pas » plutôt que de deviner : le résultat sera plus juste, et l'appli donnera la priorité à tes thèmes les plus faibles.";
     $("btn-diag").textContent = first ? "Faire le test diagnostique" : "Faire le mini-test";
   }
-  const box = $("themes"); box.innerHTML = "";
-  for(const g of GROUPS.filter(g=>!lvl() || lvl()==="all" || g.id===lvl())){
-    const ths = THEMES.filter(x=>x.g===g.id);
-    const ready = ths.filter(x=>hasCards(x.id)), soon = ths.filter(x=>!hasCards(x.id));
-    box.appendChild(groupHead(g));
-    for(const th of ready){
-      const list = CARDS.filter(k=>k.t===th.id);
-      const m = list.filter(k=>isMastered(cs(k.id))).length;
-      const s = list.filter(k=>cs(k.id) && !isMastered(cs(k.id))).length;
-      const b = document.createElement("button"); b.className="theme";
-      b.innerHTML = '<span class="name"></span><span class="count num"></span><span class="bar"><i style="width:'+(100*m/list.length)+'%;background:var(--accent)"></i><i style="width:'+(100*s/list.length)+'%;background:var(--accent-soft)"></i></span>';
-      b.querySelector(".name").textContent = th.name; chipFor(b.querySelector(".name"), th.id);
-      b.querySelector(".count").textContent = m+"/"+list.length;
-      b.title = "Session ciblée sur ce thème";
-      b.addEventListener("click", ()=>startSession(buildTheme(th.id), "theme"));
-      box.appendChild(b);
-    }
-    if(soon.length) box.appendChild(soonLine(soon));
-  }
+  renderPicker();
   $("set-new").value = String(state.settings.newPerDay);
   $("set-exam").value = state.settings.examDate;
   $("set-level").value = lvl() || "all";
@@ -390,21 +462,26 @@ function renderHome(){
 let currentCourse = null;
 function renderCourses(){
   const box = $("course-list"); box.innerHTML = "";
-  const ready = THEMES.filter(th=>hasCourse(th.id) && inLevel(th));
-  const order = state.diag ? ready.slice().sort((a,b)=>(diagScore(a.id)??9)-(diagScore(b.id)??9)) : ready;
-  for(const th of order){
-    const b = document.createElement("button"); b.className = "theme";
-    b.innerHTML = '<span class="name"></span><span class="count"></span>';
-    b.querySelector(".name").textContent = th.name; chipFor(b.querySelector(".name"), th.id);
-    b.querySelector(".count").textContent = (state.read||{})[th.id] ? "lu" : "à lire";
-    b.addEventListener("click", ()=>openCourse(th.id));
-    box.appendChild(b);
-  }
-  for(const g of GROUPS.filter(g=>!lvl() || lvl()==="all" || g.id===lvl())){
-    const soon = THEMES.filter(x=>x.g===g.id && !hasCourse(x.id));
-    if(!soon.length) continue;
-    const d = soonLine(soon); d.textContent = g.name+", à venir : "+soon.map(t=>t.name).join(" ; ")+".";
-    box.appendChild(d);
+  for(const g of GROUPS.slice().reverse().filter(g=>!lvl() || lvl()==="all" || g.id===lvl())){
+    box.appendChild(groupHead(g));
+    BO.forEach((gt,gi)=>{
+      if(gt.g!==g.id) return;
+      const h = document.createElement("div"); h.className = "course-gt";
+      h.innerHTML = '<span class="gt-num"></span><span></span>';
+      h.firstChild.textContent = "Thème "+(gi+1); h.lastChild.textContent = gt.name;
+      box.appendChild(h);
+      const ths = THEMES.filter(th=>th.bo===gt.id && hasCourse(th.id));
+      const order = state.diag ? ths.slice().sort((a,b)=>(diagScore(a.id)??9)-(diagScore(b.id)??9)) : ths;
+      for(const th of order){
+        const b = document.createElement("button"); b.className = "theme";
+        b.innerHTML = '<span class="name"></span><span class="count"></span>';
+        b.querySelector(".name").textContent = th.name; chipFor(b.querySelector(".name"), th.id);
+        b.querySelector(".count").textContent = (state.read||{})[th.id] ? "lu" : "à lire";
+        b.addEventListener("click", ()=>openCourse(th.id));
+        box.appendChild(b);
+      }
+      if(!ths.length){ const d = document.createElement("div"); d.className = "soon"; d.textContent = "Cours à venir."; box.appendChild(d); }
+    });
   }
 }
 function openCourse(tid){
@@ -531,6 +608,12 @@ function show(v){
   window.scrollTo(0,0);
 }
 $("btn-start").addEventListener("click", ()=>startSession(buildDaily(), "daily"));
+$("btn-pick").addEventListener("click", startPick);
+$("btn-pick-clear").addEventListener("click", ()=>{ state.pick = []; save(); syncPick(); });
+$("btn-pick-open").addEventListener("click", ()=>{
+  const open = openGT.size===0; $("themes").querySelectorAll("details.gt").forEach(d=>d.open = open);
+  $("btn-pick-open").textContent = open ? "Tout replier" : "Tout déplier";
+});
 $("btn-reveal").addEventListener("click", reveal);
 $("btn-diag").addEventListener("click", ()=>startDiag(false));
 $("btn-rediag").addEventListener("click", ()=>startDiag(true));

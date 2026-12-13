@@ -21,6 +21,13 @@ core = f"<style>\n{css}</style>\n\n{body}\n{''.join(courses)}\n<script>\n{data}\
 # Vérifs simples : ids uniques
 ids = re.findall(r'\{id:"([a-z0-9-]+)",t:', data)
 assert len(ids) == len(set(ids)), "id de carte en double"
+# Chaque carte est rangée dans une notion du programme (BO)
+notions = re.findall(r'\["([a-z0-9]+-[a-z0-9]+)","', data)
+assert len(notions) == len(set(notions)), "id de notion en double"
+card_n = re.findall(r'\{id:"([a-z0-9-]+)",t:"[a-z]+",n:"([a-z0-9-]+)"', data)
+assert len(card_n) == len(ids), "carte sans notion (ajouter n:\"…\")"
+bad = [c for c, n in card_n if n not in notions]
+assert not bad, f"notion inconnue pour : {bad}"
 
 (DIST/"artifact.html").write_text('<title>Révisions ST2S</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n' + FONTS + "\n" + core)
 
