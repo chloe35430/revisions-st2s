@@ -26,7 +26,7 @@
     <div class="today">
       <h2 id="today-title">Ta session du jour</h2>
       <p id="today-desc">Chargement…</p>
-      <div id="today-done" class="done-msg" hidden>Session du jour terminée. Reviens demain, ou fais une session ciblée sur un thème.</div>
+      <div id="today-done" class="done-msg" hidden>Session du jour terminée. Reviens demain, ou révise à la carte les notions de ton choix.</div>
       <button id="btn-start" class="btn btn-primary big" disabled>Commencer</button>
       <span id="save-state" class="save-state"></span>
     </div>
@@ -42,7 +42,19 @@
       <button id="btn-diag" class="btn btn-primary big">Faire le test diagnostique</button>
     </div>
 
+    <div class="pick-head">
+      <div>
+        <h2>Réviser à la carte</h2>
+        <p class="hint">Le programme officiel, thème par thème. Coche une ou plusieurs notions (ou un sous-thème entier), puis lance ta révision.</p>
+      </div>
+      <button id="btn-pick-open" class="linkbtn">Tout déplier</button>
+    </div>
     <div class="themes" id="themes"></div>
+    <div class="pick-bar" id="pick-bar" hidden>
+      <span id="pick-txt" class="pick-txt"></span>
+      <button id="btn-pick-clear" class="btn btn-ghost btn-sm">Tout décocher</button>
+      <button id="btn-pick" class="btn btn-primary btn-sm">Réviser</button>
+    </div>
     <div class="legend">
       <span><i style="background:var(--accent)"></i>Maîtrisées</span>
       <span><i style="background:var(--accent-soft);outline:1px solid var(--accent)"></i>En cours</span>
@@ -132,7 +144,7 @@
       <div class="eyebrow">Apprendre</div>
       <h1>Lire avant de réviser</h1>
     </div>
-    <p class="hint">Un cours de synthèse par thème, à lire avant les cartes du même thème. Si tu as fait le test diagnostique, tes thèmes les plus fragiles sont en tête.</p>
+    <p class="hint">Les cours sont rangés comme le programme officiel. Lis un cours avant de réviser ses cartes. Si tu as fait le test diagnostique, tes chapitres les plus fragiles sont en tête de chaque thème.</p>
     <div class="themes" id="course-list"></div>
   </section>
 
